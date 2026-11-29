@@ -1,0 +1,1317 @@
+// ==========================================
+// INMOSEC C.A. - RIF: J-408040522
+// Catálogo Oficial basado en Instagram @inmosecc.a
+// Maracaibo, Venezuela
+// ==========================================
+
+const PRODUCTS = [
+  // --- CERCOS ELÉCTRICOS ---
+  {
+    id: 'cerco-energizador-linseg',
+    category: 'cercos',
+    name: 'Energizador Linseg MAX 1 RF con Llave y Control',
+    description: 'Equipo original Linseg instalado por nuestro equipo técnico en Maracaibo. Alta potencia disuasiva con receptor inalámbrico RF.',
+    price: 135.00,
+    unit: 'Unidad instalada / equipo',
+    badge: 'Equipo Original Linseg',
+    image: 'assets/post_6.jpg',
+    specs: ['Marca oficial: LINSEG MAX 1 RF', 'Voltaje de choque: 10.000V - 12.000V', 'LEDs indicadores de estado y retorno a tierra', 'Control remoto inalámbrico para encendido']
+  },
+  {
+    id: 'cerco-instalacion-mantenimiento',
+    category: 'cercos',
+    name: 'Instalación y Mantenimiento de Cerco Eléctrico',
+    description: 'Postes templadores reforzados, aisladores UV negros de alta resistencia, alambre acerado y aviso de PELIGRO RIESGO ELÉCTRICO.',
+    price: 295.00,
+    unit: 'Kit estándar hasta 30m',
+    badge: 'Trabajo Garantizado',
+    image: 'assets/post_5.jpg',
+    specs: ['Postes galvanizados anticorrosivos', 'Aisladores de paso y templadores', 'Avisos reglamentarios de advertencia', 'Tensado y calibración técnica en sitio']
+  },
+  {
+    id: 'cerco-bateria-respaldo',
+    category: 'cercos',
+    name: 'Batería de Respaldo 12V 7Ah (Autonomía Sin Luz)',
+    description: 'Batería de gel libre de mantenimiento para mantener el cerco y la alarma activos durante fluctuaciones y cortes eléctricos.',
+    price: 24.00,
+    unit: 'Unidad',
+    badge: 'Autonomía 24h',
+    image: 'assets/bateria_12v.jpg',
+    specs: ['12 Voltios / 7 Amperios', 'Garantiza protección continua ante apagones', 'Compatible con Linseg y Hagroy', 'Vida útil prolongada']
+  },
+
+  // --- CCTV / CÁMARAS DE SEGURIDAD ---
+  {
+    id: 'cctv-instalacion-exterior',
+    category: 'cctv',
+    name: 'Sistema CCTV Exterior con Tubería Conduit',
+    description: 'Instalación técnica certificada como en nuestras publicaciones de Instagram. Cámaras bullet de alta definición con cajetines estancos.',
+    price: 220.00,
+    unit: 'Kit 4 Cámaras instaladas',
+    badge: 'Cero Cables Expuestos',
+    image: 'assets/post_4.jpg',
+    specs: ['Resolución Full HD 1080p Día/Noche', 'Tubería metálica / PVC conduit rígido', 'Cajetines estancos contra agua y sol', 'Monitoreo en vivo desde tu celular']
+  },
+  {
+    id: 'cctv-camara-ptz-comercial',
+    category: 'cctv',
+    name: 'Cámara Robótica PTZ 360° para Comercios y Negocios',
+    description: 'Instalación aérea en locales comerciales y farmacias. Rotación motorizada, zoom y audio para supervisión de cajas y clientes.',
+    price: 110.00,
+    unit: 'Unidad instalada',
+    badge: 'Cobertura Total 360°',
+    image: 'assets/post_1.jpg',
+    specs: ['Rotación 355° y seguimiento inteligente', 'Visión nocturna a color y luz auxiliar', 'Audio bidireccional (habla y escucha)', 'Conexión Wi-Fi / Cableada a red local']
+  },
+  {
+    id: 'cctv-kit-8cam-dvr',
+    category: 'cctv',
+    name: 'Kit de 8 Cámaras CCTV de Alta Definición + DVR + 2TB',
+    description: 'Solución perimetral integral para galpones, quintas y locales comerciales en Maracaibo y Zulia.',
+    price: 360.00,
+    unit: 'Kit 8 Canales',
+    badge: 'Empresarial',
+    image: 'assets/kit_8_camaras.jpg',
+    specs: ['8 Cámaras para interior y exterior IP67', 'Grabador DVR con disco 2TB instalado', 'Visualización remota sin costo mensual', 'Detección inteligente de movimiento']
+  },
+
+  // --- PORTONES ELÉCTRICOS ---
+  {
+    id: 'porton-motor-corredizo-inmosec',
+    category: 'portones',
+    name: 'Instalación de Motor para Portón Corredizo',
+    description: 'Fijación profesional con base metálica nivelada, cremalleras de acero soldadas y final de carrera como en nuestros proyectos de Instagram.',
+    price: 295.00,
+    unit: 'Kit motor con instalación base',
+    badge: 'Instalación Limpia',
+    image: 'assets/post_3.jpg',
+    specs: ['Para portones de hasta 600 kg', 'Incluye 3 metros de cremallera metálica', '2 Controles remotos programados', 'Destrabe manual de emergencia con llave']
+  },
+  {
+    id: 'porton-motor-batiente-brazos',
+    category: 'portones',
+    name: 'Kit Motor Batiente Doble Brazo Electromecánico',
+    description: 'Brazos reforzados para portones de 2 hojas en conjuntos residenciales y quintas. Apertura suave y silenciosa.',
+    price: 460.00,
+    unit: 'Kit 2 Brazos',
+    badge: 'Alta Resistencia',
+    image: 'assets/motor_batiente.jpg',
+    specs: ['Soporta hojas de hasta 2.5 metros', 'Cierre automático temporizado', 'Llave de liberación para corte eléctrico', '2 Controles remotos incluidos']
+  },
+  {
+    id: 'porton-controles-adicionales',
+    category: 'portones',
+    name: 'Controles Remotos Programados para Portón Eléctrico',
+    description: 'Controles de repuesto con frecuencia segura anti-clonación codificados por nuestro equipo.',
+    price: 15.00,
+    unit: 'Unidad',
+    badge: 'Entrega en Maracaibo',
+    image: 'assets/controles_remotos.jpg?v=2',
+    specs: ['Frecuencia 433.92 MHz', '4 Canales independientes', 'Batería incluida', 'Programación incluida en sitio']
+  },
+
+  // --- ALARMAS Y SENSORES ---
+  {
+    id: 'alarma-central-monitoreada',
+    category: 'alarmas',
+    name: 'Central de Alarma Monitoreada con Notificación Móvil',
+    description: 'Sistema anti-intrusión con módulo GSM/Wi-Fi. Te notifica al instante a tu celular y a nuestra central.',
+    price: 150.00,
+    unit: 'Kit Central',
+    badge: 'Monitoreada 24/7',
+    image: 'assets/central_alarma.jpg',
+    specs: ['Llamada y SMS de alerta inmediata', 'Conexión directa a app móvil', 'Batería interna de emergencia', 'Compatible con sirenas y estrobos']
+  },
+  {
+    id: 'alarma-sensores-movimiento',
+    category: 'alarmas',
+    name: 'Sensores Infrarrojos de Movimiento Antimascotas',
+    description: 'Detectores PIR que discriminan el movimiento de mascotas para evitar falsas alarmas en patios y salas.',
+    price: 20.00,
+    unit: 'Unidad',
+    badge: 'Anti-Falsas Alarmas',
+    image: 'assets/sensor_movimiento.jpg',
+    specs: ['Inmunidad a mascotas hasta 20 kg', 'Cobertura 12 metros a 110 grados', 'Tecnología digital de compensación térmica', 'Instalación en pared o esquina']
+  },
+
+  // --- MONITOREO 24/7 ---
+  {
+    id: 'monitoreo-residencial-maracaibo',
+    category: 'monitoreo',
+    name: 'Plan de Monitoreo Residencial 24/7 (Mensualidad)',
+    description: 'Vigilancia electrónica constante de cerco y alarma desde la central Inmosec en Maracaibo.',
+    price: 25.00,
+    unit: 'Mensual',
+    badge: 'Servicio Continuo',
+    image: 'assets/monitoreo_residencial.jpg',
+    specs: ['Central de operadores 24 horas al día', 'Verificación inmediata de eventos', 'Enlace directo con cuadrilla técnica', 'Reportes de aperturas y cierres']
+  },
+  {
+    id: 'monitoreo-comercial-maracaibo',
+    category: 'monitoreo',
+    name: 'Plan de Monitoreo Comercial y Galpones 24/7',
+    description: 'Protocolo de alta seguridad para empresas, depósitos y comercios con soporte prioritario.',
+    price: 45.00,
+    unit: 'Mensual',
+    badge: 'Prioridad Comercial',
+    image: 'assets/monitoreo_comercial.jpg',
+    specs: ['Verificación con cámaras CCTV', 'Aviso inmediato a dueños y policía', 'Inspección técnica periódica', 'Bitácora de seguridad mensual']
+  }
+];
+
+// Estado del Carrito
+let cart = JSON.parse(localStorage.getItem('inmosec_cart')) || [];
+let activeCategory = 'todos';
+let searchQuery = '';
+
+// ==========================================
+// FILTRADO DE CATÁLOGO POR CATEGORÍA
+// ==========================================
+function filterCatalog(category) {
+  activeCategory = category;
+  document.querySelectorAll('.cat-btn').forEach(b => {
+    if (b.getAttribute('data-category') === category) {
+      b.className = 'cat-btn px-4 py-2 rounded-xl bg-brand-cyan text-slate-950 font-bold whitespace-nowrap transition-all shadow-sm';
+    } else {
+      b.className = 'cat-btn px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 font-medium whitespace-nowrap transition-all border border-slate-800';
+    }
+  });
+  renderProducts();
+  const catSection = document.getElementById('catalogo');
+  if (catSection) {
+    catSection.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+window.filterCatalog = filterCatalog;
+
+// ==========================================
+// RENDERIZADO DEL CATÁLOGO
+// ==========================================
+
+// ==========================================
+// ENLACES CONTEXTUALES DE WHATSAPP
+// ==========================================
+function getWhatsAppProductUrl(product) {
+  let message = '';
+  if (product.category === 'portones') {
+    message = 'Hola Inmosec, solicito presupuesto para la instalación/mantenimiento de un Motor de Portón en mi propiedad.';
+  } else if (product.category === 'cercos') {
+    message = 'Hola Inmosec, solicito presupuesto para la instalación/mantenimiento de un Cerco Eléctrico Linseg en mi propiedad.';
+  } else if (product.category === 'cctv') {
+    message = 'Hola Inmosec, solicito presupuesto para la instalación/mantenimiento de un Sistema de Cámaras CCTV en mi propiedad.';
+  } else if (product.category === 'alarmas') {
+    message = 'Hola Inmosec, solicito presupuesto para Sistema de Alarmas Monitoreadas en mi propiedad.';
+  } else if (product.category === 'monitoreo') {
+    message = `Hola Inmosec, solicito información y contratación del ${product.name} en Maracaibo.`;
+  } else {
+    message = `Hola Inmosec, solicito cotización para ${product.name} ($${product.price.toFixed(2)}) en mi propiedad en Maracaibo.`;
+  }
+  return `https://wa.me/584121089607?text=${encodeURIComponent(message)}`;
+}
+
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  const noResults = document.getElementById('noResults');
+  const feedback = document.getElementById('searchResultFeedback');
+  const clearBtn = document.getElementById('clearSearchBtn');
+  grid.innerHTML = '';
+
+  const cleanQuery = searchQuery.trim().toLowerCase();
+
+  // Control del botón de limpiar búsqueda
+  if (clearBtn) {
+    if (cleanQuery.length > 0) {
+      clearBtn.classList.remove('hidden');
+    } else {
+      clearBtn.classList.add('hidden');
+    }
+  }
+
+  const filtered = PRODUCTS.filter(p => {
+    const matchesCat = activeCategory === 'todos' || p.category === activeCategory;
+    const matchesSearch = cleanQuery === '' ||
+                          p.name.toLowerCase().includes(cleanQuery) || 
+                          p.description.toLowerCase().includes(cleanQuery) ||
+                          (p.badge && p.badge.toLowerCase().includes(cleanQuery)) ||
+                          p.specs.some(s => s.toLowerCase().includes(cleanQuery));
+    return matchesCat && matchesSearch;
+  });
+
+  // Feedback del buscador
+  if (feedback) {
+    if (cleanQuery.length > 0) {
+      feedback.textContent = `Mostrando ${filtered.length} equipo(s) para "${searchQuery}"`;
+      feedback.classList.remove('hidden');
+    } else {
+      feedback.textContent = '';
+      feedback.classList.add('hidden');
+    }
+  }
+
+  if (filtered.length === 0) {
+    noResults.classList.remove('hidden');
+    return;
+  }
+  noResults.classList.add('hidden');
+
+  filtered.forEach(product => {
+    const card = document.createElement('div');
+    card.className = 'bg-brand-card border border-slate-800 rounded-2xl overflow-hidden hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-950/20 transition-all flex flex-col group';
+
+    const specsHtml = product.specs.map(spec => `
+      <li class="flex items-center gap-1.5 text-[11px] text-slate-300">
+        <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-brand-cyan shrink-0"></i>
+        <span>${spec}</span>
+      </li>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="relative h-52 overflow-hidden bg-slate-900 cursor-pointer" onclick="openProductModal('${product.id}')">
+        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-95">
+        <div class="absolute top-3 left-3 bg-slate-950/85 backdrop-blur-md border border-cyan-500/30 text-brand-cyan text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full">
+          ${product.badge}
+        </div>
+        <div class="absolute bottom-2 right-2 bg-slate-950/90 text-slate-300 text-[10px] px-2 py-0.5 rounded-md font-mono">
+          ${product.unit}
+        </div>
+      </div>
+
+      <div class="p-5 flex-1 flex flex-col">
+        <h3 class="text-base font-bold text-white group-hover:text-brand-cyan transition-colors leading-snug cursor-pointer" onclick="openProductModal('${product.id}')">
+          ${product.name}
+        </h3>
+        <p class="text-xs text-slate-400 mt-2 line-clamp-2 leading-relaxed">
+          ${product.description}
+        </p>
+
+        <ul class="my-4 space-y-1.5 border-t border-b border-slate-800/80 py-3">
+          ${specsHtml}
+        </ul>
+
+        <div class="mt-auto pt-3 border-t border-slate-800/80 space-y-2.5">
+          <div class="flex items-baseline justify-between">
+            <div>
+              <span class="text-[10px] text-slate-500 font-mono block">Inmosec C.A.</span>
+              <span class="text-xl sm:text-2xl font-black text-white font-mono">$${product.price.toFixed(2)}</span>
+            </div>
+            <button onclick="openProductModal('${product.id}')" class="text-xs text-brand-cyan hover:text-cyan-300 font-semibold flex items-center gap-1 py-1 px-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-cyan-500/40 transition-all cursor-pointer shadow-sm active:scale-95" title="Ver ficha técnica completa">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>Detalles</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <a href="${getWhatsAppProductUrl(product)}" target="_blank" class="bg-slate-900 hover:bg-slate-800 border border-emerald-500/50 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-sm active:scale-95" title="Cotizar por WhatsApp">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+              <span>Cotizar</span>
+            </a>
+            <button onclick="addToCart('${product.id}')" class="bg-gradient-to-r from-brand-blue to-brand-cyan hover:from-cyan-500 hover:to-blue-600 text-slate-950 font-bold py-2 px-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer">
+              <i data-lucide="shopping-cart" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>Añadir</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    grid.appendChild(card);
+  });
+
+  lucide.createIcons();
+}
+
+// ==========================================
+// FUNCIONES DEL CARRITO DE COMPRAS
+// ==========================================
+function updateCartBadge() {
+  const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const badge = document.getElementById('cartCountBadge');
+  badge.textContent = totalCount;
+  
+  if (totalCount > 0) {
+    badge.classList.remove('bg-slate-700');
+    badge.classList.add('from-cyan-500', 'to-blue-600');
+  }
+}
+
+function saveCart() {
+  localStorage.setItem('inmosec_cart', JSON.stringify(cart));
+  updateCartBadge();
+  renderCartDrawer();
+}
+
+function addToCart(productId, quantity = 1) {
+  const product = PRODUCTS.find(p => p.id === productId);
+  if (!product) return;
+
+  const existingIndex = cart.findIndex(item => item.id === productId);
+  if (existingIndex > -1) {
+    cart[existingIndex].quantity += quantity;
+  } else {
+    cart.push({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: product.image,
+      quantity: quantity
+    });
+  }
+
+  saveCart();
+  showToast(`¡${product.name} agregado al carrito!`);
+}
+
+function updateCartQuantity(productId, delta) {
+  const index = cart.findIndex(item => item.id === productId);
+  if (index === -1) return;
+
+  cart[index].quantity += delta;
+  if (cart[index].quantity <= 0) {
+    cart.splice(index, 1);
+  }
+  saveCart();
+}
+
+function removeFromCart(productId) {
+  cart = cart.filter(item => item.id !== productId);
+  saveCart();
+}
+
+function renderCartDrawer() {
+  const list = document.getElementById('cartItemsList');
+  const emptyView = document.getElementById('emptyCartView');
+  const footer = document.getElementById('cartFooter');
+  const totalPriceElem = document.getElementById('cartTotalPrice');
+
+  list.innerHTML = '';
+
+  if (cart.length === 0) {
+    emptyView.classList.remove('hidden');
+    footer.classList.add('hidden');
+    totalPriceElem.textContent = '$0.00';
+    return;
+  }
+
+  emptyView.classList.add('hidden');
+  footer.classList.remove('hidden');
+
+  let total = 0;
+
+  cart.forEach(item => {
+    const itemTotal = item.price * item.quantity;
+    total += itemTotal;
+
+    const row = document.createElement('div');
+    row.className = 'bg-slate-900 border border-slate-800 rounded-xl p-3 flex items-center gap-3';
+    row.innerHTML = `
+      <img src="${item.image}" alt="${item.name}" class="w-14 h-14 object-cover rounded-lg bg-slate-950 shrink-0">
+      <div class="flex-1 min-w-0">
+        <h4 class="text-xs font-bold text-white truncate">${item.name}</h4>
+        <div class="text-[11px] text-brand-cyan font-mono mt-0.5">$${item.price.toFixed(2)} c/u</div>
+        
+        <div class="flex items-center gap-2 mt-2">
+          <div class="flex items-center border border-slate-700 bg-slate-950 rounded-lg">
+            <button onclick="updateCartQuantity('${item.id}', -1)" class="px-2 py-0.5 text-slate-400 hover:text-white transition-colors">-</button>
+            <span class="px-2 py-0.5 text-xs font-mono font-bold text-white">${item.quantity}</span>
+            <button onclick="updateCartQuantity('${item.id}', 1)" class="px-2 py-0.5 text-slate-400 hover:text-white transition-colors">+</button>
+          </div>
+          <span class="text-xs font-mono font-bold text-slate-300 ml-auto">$${itemTotal.toFixed(2)}</span>
+        </div>
+      </div>
+      <button onclick="removeFromCart('${item.id}')" class="text-slate-500 hover:text-red-400 p-1.5 transition-colors" title="Eliminar">
+        <i data-lucide="trash-2" class="w-4 h-4"></i>
+      </button>
+    `;
+    list.appendChild(row);
+  });
+
+  totalPriceElem.textContent = `$${total.toFixed(2)}`;
+  lucide.createIcons();
+}
+
+function openCart() {
+  document.getElementById('cartDrawer').classList.remove('hidden');
+  renderCartDrawer();
+}
+
+function closeCart() {
+  document.getElementById('cartDrawer').classList.add('hidden');
+}
+
+// ==========================================
+// COMPLETAR PEDIDO POR WHATSAPP
+// ==========================================
+function checkoutViaWhatsApp() {
+  if (cart.length === 0) {
+    alert('Tu carrito está vacío.');
+    return;
+  }
+
+  const clientName = document.getElementById('clientName').value.trim() || 'Cliente Web';
+  const targetNumber = document.getElementById('waTargetNumber').value;
+  
+  let total = 0;
+  let itemsListText = '';
+
+  cart.forEach((item) => {
+    const itemTotal = item.price * item.quantity;
+    total += itemTotal;
+    itemsListText += `▪️ *${item.quantity}x* ${item.name} - $${itemTotal.toFixed(2)}\n`;
+  });
+
+  const message = 
+`🛡️ *SOLICITUD DE PEDIDO / COTIZACIÓN - INMOSEC C.A.*
+📍 *Maracaibo, Venezuela* (RIF: J-408040522)
+---------------------------------------
+👤 *Cliente:* ${clientName}
+📅 *Fecha:* ${new Date().toLocaleDateString('es-VE')}
+
+📦 *PRODUCTOS / SERVICIOS SOLICITADOS:*
+${itemsListText}
+💰 *TOTAL ESTIMADO:* $${total.toFixed(2)} USD
+---------------------------------------
+✅ *Por favor indíquenme disponibilidad para coordinar visita técnica o instalación en sitio.*`;
+
+  const encodedUrl = `https://wa.me/${targetNumber}?text=${encodeURIComponent(message)}`;
+  window.open(encodedUrl, '_blank');
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  const toastMsg = document.getElementById('toastMsg');
+  toastMsg.textContent = msg;
+
+  toast.classList.remove('translate-y-20', 'opacity-0');
+  toast.classList.add('translate-y-0', 'opacity-100');
+
+  setTimeout(() => {
+    toast.classList.remove('translate-y-0', 'opacity-100');
+    toast.classList.add('translate-y-20', 'opacity-0');
+  }, 2200);
+}
+
+// ==========================================
+// CALCULADORA DE CERCO
+// ==========================================
+function setupFenceCalculator() {
+  const input = document.getElementById('fenceMeters');
+  const priceDisplay = document.getElementById('fenceEstimatedPrice');
+  const addBtn = document.getElementById('addFenceToCartBtn');
+  const waBtn = document.getElementById('fenceWhatsAppBtn');
+  const metersBtnTxt = document.getElementById('fenceMetersBtnTxt');
+
+  function calculate() {
+    let meters = parseInt(input.value) || 30;
+    if (meters < 5) meters = 5;
+    
+    // Energizador Linseg base ($150) + $6.50 por metro lineal instalado con postes y alambre
+    const total = 150 + (meters * 6.50);
+    const formattedPrice = `$${total.toFixed(2)}`;
+    priceDisplay.textContent = formattedPrice;
+    if (metersBtnTxt) metersBtnTxt.textContent = meters;
+
+    if (waBtn) {
+      const msg = `Hola Inmosec, calculé un cerco eléctrico Linseg de ${meters} metros lineales (${formattedPrice}). Deseo coordinar la inspección técnica gratuita en mi propiedad en Maracaibo.`;
+      waBtn.href = `https://wa.me/584121089607?text=${encodeURIComponent(msg)}`;
+    }
+  }
+
+  input.addEventListener('input', calculate);
+
+  addBtn.addEventListener('click', () => {
+    let meters = parseInt(input.value) || 30;
+    if (meters < 5) meters = 5;
+    const total = 150 + (meters * 6.50);
+    
+    const customFenceItem = {
+      id: `cerco-linseg-${meters}m`,
+      name: `Instalación Cerco Eléctrico Linseg (${meters} metros lineales)`,
+      price: total,
+      image: 'assets/post_5.jpg',
+      quantity: 1
+    };
+
+    const existingIndex = cart.findIndex(i => i.id === customFenceItem.id);
+    if (existingIndex > -1) {
+      cart[existingIndex].quantity += 1;
+    } else {
+      cart.push(customFenceItem);
+    }
+
+    saveCart();
+    showToast(`¡Cerco Linseg de ${meters}m añadido al carrito!`);
+    openCart();
+  });
+
+  calculate();
+}
+
+// ==========================================
+// CAROUSEL DINÁMICO SPLIT (ROTACIÓN RÁPIDA 3.2s)
+// ==========================================
+let currentSlide = 0;
+let slideInterval = null;
+const ROTATION_SPEED = 3200; // 3.2 segundos (rotación más rápida como solicitó el usuario)
+
+function showSlide(index) {
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.carousel-dot');
+  
+  if (slides.length === 0) return;
+
+  if (index >= slides.length) index = 0;
+  if (index < 0) index = slides.length - 1;
+  currentSlide = index;
+
+  slides.forEach((slide, i) => {
+    if (i === currentSlide) {
+      slide.classList.remove('opacity-0', 'pointer-events-none', 'z-0', 'absolute');
+      slide.classList.add('opacity-100', 'pointer-events-auto', 'z-10', 'relative');
+    } else {
+      slide.classList.remove('opacity-100', 'pointer-events-auto', 'z-10', 'relative');
+      slide.classList.add('opacity-0', 'pointer-events-none', 'z-0', 'absolute');
+    }
+  });
+
+  dots.forEach((dot, i) => {
+    if (i === currentSlide) {
+      dot.className = 'carousel-dot w-7 h-2 rounded-full bg-brand-cyan transition-all';
+    } else {
+      dot.className = 'carousel-dot w-2 h-2 rounded-full bg-slate-700 hover:bg-slate-500 transition-all';
+    }
+  });
+}
+
+function nextSlide() {
+  showSlide(currentSlide + 1);
+}
+
+function prevSlide() {
+  showSlide(currentSlide - 1);
+}
+
+function startCarousel() {
+  stopCarousel();
+  slideInterval = setInterval(nextSlide, ROTATION_SPEED);
+}
+
+function stopCarousel() {
+  if (slideInterval) {
+    clearInterval(slideInterval);
+    slideInterval = null;
+  }
+}
+
+function setupCarousel() {
+  const prevBtn = document.getElementById('prevSlideBtn');
+  const nextBtn = document.getElementById('nextSlideBtn');
+  const dots = document.querySelectorAll('.carousel-dot');
+  const container = document.getElementById('carouselContainer');
+
+  if (prevBtn) prevBtn.addEventListener('click', () => { prevSlide(); startCarousel(); });
+  if (nextBtn) nextBtn.addEventListener('click', () => { nextSlide(); startCarousel(); });
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', (e) => {
+      const idx = parseInt(e.target.getAttribute('data-slide'));
+      showSlide(idx);
+      startCarousel();
+    });
+  });
+
+  if (container) {
+    container.addEventListener('mouseenter', stopCarousel);
+    container.addEventListener('mouseleave', startCarousel);
+  }
+
+  showSlide(0);
+  startCarousel();
+}
+
+// ==========================================
+
+
+// ==========================================
+// PACKS «TODO INCLUIDO» CON GARANTÍA OFICIAL
+// ==========================================
+const PACKS_DATA = {
+  'pack-hogar-seguro': {
+    id: 'pack-hogar-seguro',
+    name: 'Pack Hogar Seguro CCTV (4 Cámaras Full HD + DVR + Disco 1TB + Instalación)',
+    price: 260.00,
+    image: 'assets/post_1.jpg',
+    quantity: 1
+  },
+  'pack-cerco-linseg': {
+    id: 'pack-cerco-linseg',
+    name: 'Pack Perímetro Cerco Linseg (Energizador 10k-12kV + 30m + Sirena + Batería)',
+    price: 340.00,
+    image: 'assets/post_5.jpg',
+    quantity: 1
+  },
+  'pack-porton-confort': {
+    id: 'pack-porton-confort',
+    name: 'Pack Portón Automático Confort (Motor 600kg + 3m Cremalleras + 2 Controles)',
+    price: 295.00,
+    image: 'assets/motor_corredizo.jpg',
+    quantity: 1
+  },
+  'pack-comercio-total': {
+    id: 'pack-comercio-total',
+    name: 'Pack Comercio & Condominio (Cerco Linseg 40m + 8 Cámaras CCTV + Disco 2TB)',
+    price: 590.00,
+    image: 'assets/post_4.jpg',
+    quantity: 1
+  }
+};
+
+function addPackToCart(packId) {
+  const pack = PACKS_DATA[packId];
+  if (!pack) return;
+  
+  const existing = cart.find(i => i.id === pack.id);
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({ ...pack, quantity: 1 });
+  }
+  updateCartBadge();
+  showToast(`¡${pack.name} añadido al carrito!`);
+  openCart();
+}
+
+// ==========================================
+// COTIZADOR INTERACTIVO DE KITS CCTV
+// ==========================================
+let cctvState = {
+  prop: 'hogar',
+  cameras: 4,
+  tech: 'colorvu',
+  storage: '1tb'
+};
+
+function selectCctvProp(prop) {
+  cctvState.prop = prop;
+  updateCctvPlannerUI();
+}
+
+function selectCctvCameras(count) {
+  cctvState.cameras = parseInt(count);
+  updateCctvPlannerUI();
+}
+
+function selectCctvTech(tech) {
+  cctvState.tech = tech;
+  updateCctvPlannerUI();
+}
+
+function selectCctvStorage(storage) {
+  cctvState.storage = storage;
+  updateCctvPlannerUI();
+}
+
+function updateCctvPlannerUI() {
+  const { prop, cameras, tech, storage } = cctvState;
+
+  // 1. Actualizar Botones de Propiedad
+  document.querySelectorAll('.cctv-prop-btn').forEach(btn => {
+    const val = btn.getAttribute('data-prop');
+    const isAct = (val === prop);
+    const check = btn.querySelector('.cctv-check');
+    if (isAct) {
+      btn.className = 'cctv-prop-btn p-3 rounded-xl text-left transition-all flex flex-col gap-1 cursor-pointer border-2 border-cyan-500 bg-cyan-950 text-white shadow-lg shadow-cyan-950/50 ring-2 ring-cyan-500/30';
+      if (check) check.classList.remove('hidden');
+    } else {
+      btn.className = 'cctv-prop-btn p-3 rounded-xl text-left transition-all flex flex-col gap-1 cursor-pointer border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-slate-400';
+      if (check) check.classList.add('hidden');
+    }
+  });
+
+  // 2. Actualizar Botones de Cámaras
+  document.querySelectorAll('.cctv-cam-btn').forEach(btn => {
+    const val = parseInt(btn.getAttribute('data-cameras'));
+    const isAct = (val === cameras);
+    const isPopular = (val === 4);
+    const popularBadge = isPopular ? '<span class="absolute -top-2 left-1/2 -translate-x-1/2 bg-cyan-500 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full uppercase pointer-events-none">Popular</span>' : '';
+    
+    let subtext = 'Accesos clave';
+    if (val === 4) subtext = 'Perímetro base';
+    if (val === 8) subtext = 'Cobertura total';
+    if (val === 16) subtext = 'Corporativo';
+
+    if (isAct) {
+      btn.className = 'cctv-cam-btn p-3 rounded-xl border-2 border-cyan-500 bg-cyan-950 text-center transition-all cursor-pointer relative shadow-lg shadow-cyan-950/50 ring-2 ring-cyan-500/30';
+      btn.innerHTML = `${popularBadge}
+        <span class="block text-lg font-black text-white font-mono pointer-events-none">${val}</span>
+        <span class="block text-[11px] text-white font-semibold pointer-events-none">Cámaras</span>
+        <span class="block text-[10px] text-cyan-200 mt-0.5 pointer-events-none">${subtext}</span>`;
+    } else {
+      btn.className = 'cctv-cam-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-center transition-all cursor-pointer relative';
+      btn.innerHTML = `${popularBadge}
+        <span class="block text-lg font-black text-slate-300 font-mono pointer-events-none">${val}</span>
+        <span class="block text-[11px] text-slate-400 font-semibold pointer-events-none">Cámaras</span>
+        <span class="block text-[10px] text-slate-500 mt-0.5 pointer-events-none">${subtext}</span>`;
+    }
+  });
+
+  // 3. Actualizar Botones de Tecnología
+  document.querySelectorAll('.cctv-tech-btn').forEach(btn => {
+    const val = btn.getAttribute('data-tech');
+    const isAct = (val === tech);
+    const isRecom = (val === 'colorvu');
+    const recomBadge = isRecom ? '<span class="absolute -top-2 right-2 bg-emerald-500 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full uppercase pointer-events-none">Recomendado</span>' : '';
+    
+    let title = 'Full HD 1080p';
+    let icon = 'eye';
+    let iconColor = 'text-slate-400';
+    let desc = 'Infrarrojo nítido hasta 20m en oscuridad.';
+
+    if (val === 'colorvu') {
+      title = 'Full Color 24/7';
+      icon = 'sun';
+      iconColor = 'text-amber-400';
+      desc = 'Imágenes a todo color en noche total y luz disuasiva.';
+    } else if (val === 'ptz') {
+      title = 'Híbrido PTZ 360°';
+      icon = 'rotate-cw';
+      iconColor = 'text-brand-cyan';
+      desc = 'Fijas + 1 Domo robótico 360° desde el celular.';
+    }
+
+    if (isAct) {
+      btn.className = 'cctv-tech-btn p-3 rounded-xl border-2 border-cyan-500 bg-cyan-950 text-left transition-all cursor-pointer relative shadow-lg shadow-cyan-950/50 ring-2 ring-cyan-500/30';
+      btn.innerHTML = `${recomBadge}
+        <div class="flex items-center justify-between pointer-events-none">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-white">
+            <i data-lucide="${icon}" class="w-4 h-4 ${iconColor}"></i> ${title}
+          </div>
+          <span class="cctv-check text-brand-cyan text-xs font-bold">✓</span>
+        </div>
+        <p class="text-[11px] text-slate-200 mt-1 pointer-events-none">${desc}</p>`;
+    } else {
+      btn.className = 'cctv-tech-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-left transition-all cursor-pointer relative';
+      btn.innerHTML = `${recomBadge}
+        <div class="flex items-center justify-between pointer-events-none">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-slate-300">
+            <i data-lucide="${icon}" class="w-4 h-4 text-slate-500"></i> ${title}
+          </div>
+          <span class="cctv-check text-brand-cyan text-xs font-bold hidden">✓</span>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-1 pointer-events-none">${desc}</p>`;
+    }
+  });
+
+  // 4. Actualizar Botones de Almacenamiento
+  document.querySelectorAll('.cctv-storage-btn').forEach(btn => {
+    const val = btn.getAttribute('data-storage');
+    const isAct = (val === storage);
+    let days = '~15 días';
+    if (val === '1tb') days = '~30 días';
+    if (val === '2tb') days = '~60 días';
+
+    if (isAct) {
+      btn.className = 'cctv-storage-btn p-3 rounded-xl border-2 border-cyan-500 bg-cyan-950 text-center transition-all cursor-pointer shadow-lg shadow-cyan-950/50 ring-2 ring-cyan-500/30';
+      btn.innerHTML = `
+        <span class="block text-sm font-bold text-white font-mono pointer-events-none">${val.toUpperCase()}</span>
+        <span class="block text-[10px] text-cyan-200 mt-0.5 pointer-events-none">${days}</span>`;
+    } else {
+      btn.className = 'cctv-storage-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-center transition-all cursor-pointer';
+      btn.innerHTML = `
+        <span class="block text-sm font-bold text-slate-300 font-mono pointer-events-none">${val.toUpperCase()}</span>
+        <span class="block text-[10px] text-slate-500 mt-0.5 pointer-events-none">${days}</span>`;
+    }
+  });
+
+  // Re-crear iconos de Lucide tras cambiar innerHTML
+  if (window.lucide) {
+    lucide.createIcons();
+  }
+
+  // 5. CÁLCULO DE PRECIO Y DESGLOSE
+  const basePrices = { 2: 160, 4: 235, 8: 395, 16: 740 };
+  const techAddons = {
+    fhd: { 2: 0, 4: 0, 8: 0, 16: 0 },
+    colorvu: { 2: 25, 4: 40, 8: 75, 16: 140 },
+    ptz: { 2: 40, 4: 55, 8: 85, 16: 150 }
+  };
+  const storageAddons = { '500gb': 0, '1tb': 25, '2tb': 55 };
+
+  const techNames = {
+    fhd: 'Full HD 1080p',
+    colorvu: 'Full Color 24/7',
+    ptz: 'Híbrido PTZ 360° + HD'
+  };
+
+  const propNames = {
+    hogar: 'Residencial',
+    negocio: 'Comercial',
+    galpon: 'Industrial'
+  };
+
+  const storageDays = {
+    '500gb': '~15 días continuos',
+    '1tb': '~30 días continuos',
+    '2tb': '~60 días continuos'
+  };
+
+  const base = basePrices[cameras] || 235;
+  const techCost = techAddons[tech][cameras] || 0;
+  const storageCost = storageAddons[storage] || 0;
+  const total = base + techCost + storageCost;
+
+  // Actualizar textos en la tarjeta de resumen
+  const countLabel = document.getElementById('cctvCameraCountLabel');
+  const summaryTitle = document.getElementById('cctvSummaryTitle');
+  const summaryImg = document.getElementById('cctvSummaryImg');
+  const detailCameras = document.getElementById('cctvDetailCameras');
+  const detailStorage = document.getElementById('cctvDetailStorage');
+  const priceDisplay = document.getElementById('cctvTotalPrice');
+  const waQuoteBtn = document.getElementById('cctvWhatsAppQuoteBtn');
+
+  if (countLabel) countLabel.textContent = `${cameras} Cámaras seleccionadas`;
+  if (summaryTitle) summaryTitle.textContent = `Kit ${cameras} Cámaras ${techNames[tech]} (${propNames[prop]})`;
+  if (priceDisplay) priceDisplay.textContent = `$${total.toFixed(2)}`;
+
+  // Desglose transparente Equipos vs Mano de Obra
+  const laborByCameras = { 2: 60, 4: 90, 8: 160, 16: 280 };
+  const labor = laborByCameras[cameras] || 90;
+  const equip = Math.max(0, total - labor);
+
+  const equipPriceElem = document.getElementById('cctvEquipPrice');
+  const laborPriceElem = document.getElementById('cctvLaborPrice');
+  if (equipPriceElem) equipPriceElem.textContent = `$${equip.toFixed(2)}`;
+  if (laborPriceElem) laborPriceElem.textContent = `$${labor.toFixed(2)}`;
+
+  if (summaryImg) {
+    summaryImg.src = (tech === 'ptz') ? 'assets/post_4.jpg' : 'assets/post_3.jpg';
+  }
+
+  if (detailCameras) {
+    if (tech === 'colorvu') {
+      detailCameras.innerHTML = `<strong class="text-white">${cameras} Cámaras Full Color 24/7</strong> con visión a color nocturna y luz cálida disuasiva.`;
+    } else if (tech === 'ptz') {
+      detailCameras.innerHTML = `<strong class="text-white">${cameras - 1} Cámaras Full HD fijas + 1 Domo PTZ 360°</strong> motorizado con control desde el celular.`;
+    } else {
+      detailCameras.innerHTML = `<strong class="text-white">${cameras} Cámaras Full HD 1080p</strong> con infrarrojo de alta definición hasta 20m.`;
+    }
+  }
+
+  if (detailStorage) {
+    detailStorage.innerHTML = `DVR Pentahíbrido + <strong class="text-white">Disco Duro ${storage.toUpperCase()}</strong> (almacena ${storageDays[storage]}).`;
+  }
+
+  // Actualizar enlace directo de WhatsApp
+  const waText = encodeURIComponent(
+    `Hola Inmosec C.A., configuré este kit en la web y deseo cotizarlo para mi propiedad en Maracaibo:
+
+` +
+    `📦 *Kit ${cameras} Cámaras ${techNames[tech]}*
+` +
+    `🏢 Tipo de Espacio: ${propNames[prop]}
+` +
+    `💾 Almacenamiento: Disco Duro ${storage.toUpperCase()} (${storageDays[storage]})
+` +
+    `🛠️ Estándar: Tubería metálica EMT + Cajetines estancos contra agua
+` +
+    `💵 Inversión Estimada: $${total.toFixed(2)} USD
+
+` +
+    `¿Podemos agendar el diagnóstico e inspección gratuita en sitio?`
+  );
+  if (waQuoteBtn) {
+    waQuoteBtn.href = `https://wa.me/584121089607?text=${waText}`;
+  }
+}
+
+function addCurrentCctvKitToCart() {
+  const { prop, cameras, tech, storage } = cctvState;
+  const basePrices = { 2: 160, 4: 235, 8: 395, 16: 740 };
+  const techAddons = {
+    fhd: { 2: 0, 4: 0, 8: 0, 16: 0 },
+    colorvu: { 2: 25, 4: 40, 8: 75, 16: 140 },
+    ptz: { 2: 40, 4: 55, 8: 85, 16: 150 }
+  };
+  const storageAddons = { '500gb': 0, '1tb': 25, '2tb': 55 };
+
+  const techNames = {
+    fhd: 'Full HD 1080p',
+    colorvu: 'Full Color 24/7',
+    ptz: 'Híbrido PTZ 360°'
+  };
+
+  const propNames = {
+    hogar: 'Residencial',
+    negocio: 'Comercial',
+    galpon: 'Industrial'
+  };
+
+  const base = basePrices[cameras] || 235;
+  const techCost = techAddons[tech][cameras] || 0;
+  const storageCost = storageAddons[storage] || 0;
+  const total = base + techCost + storageCost;
+
+  const item = {
+    id: `kit-cctv-${cameras}cam-${tech}-${storage}-${prop}`,
+    name: `Kit ${cameras} Cámaras ${techNames[tech]} (${propNames[prop]}) + Disco ${storage.toUpperCase()}`,
+    price: total,
+    image: (tech === 'ptz') ? 'assets/post_4.jpg' : 'assets/post_3.jpg',
+    quantity: 1
+  };
+
+  const existing = cart.find(i => i.id === item.id);
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push(item);
+  }
+  updateCartBadge();
+  showToast(`¡${item.name} agregado al carrito!`);
+  openCart();
+}
+
+function setupCctvPlanner() {
+  // Inicialización de vista
+  updateCctvPlannerUI();
+}
+
+
+// ==========================================
+// FAQ INTERACTIVO (ACORDEÓN Y FILTRADO POR CATEGORÍAS)
+// ==========================================
+function filterFaq(category) {
+  // Actualizar estilos activos de los botones de filtro
+  document.querySelectorAll('#faqFilterTabs .faq-tab-btn').forEach(btn => {
+    const cat = btn.getAttribute('data-faq-cat');
+    if (cat === category) {
+      btn.className = 'faq-tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all duration-200 bg-brand-cyan text-slate-950 border-brand-cyan shadow-md shadow-cyan-500/20';
+    } else {
+      btn.className = 'faq-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all duration-200 bg-slate-900 text-slate-300 border-slate-700 hover:border-cyan-500/50 hover:text-white';
+    }
+  });
+
+  const items = document.querySelectorAll('#faqAccordion .faq-item');
+  let firstVisible = null;
+
+  items.forEach((item) => {
+    const itemCats = (item.getAttribute('data-category') || '').split(' ');
+    const isMatch = (category === 'all') || itemCats.includes(category);
+
+    if (isMatch) {
+      item.classList.remove('hidden');
+      if (!firstVisible) firstVisible = item;
+    } else {
+      item.classList.add('hidden');
+      // Cerrar contenido si estaba abierto
+      const content = item.querySelector('.faq-content');
+      const chevron = item.querySelector('.faq-chevron');
+      if (content) content.classList.add('hidden');
+      if (chevron) {
+        chevron.style.transform = 'rotate(0deg)';
+        chevron.classList.remove('text-brand-cyan', 'border-cyan-500/50');
+        chevron.classList.add('text-slate-400', 'border-slate-700');
+      }
+      item.classList.remove('border-cyan-500/80', 'bg-slate-900', 'shadow-lg', 'shadow-cyan-950/30');
+      item.classList.add('border-slate-800', 'bg-slate-950/90');
+    }
+  });
+
+  // Si hay al menos un elemento visible, abrir el primero para mantener el valor CRO
+  if (firstVisible) {
+    const content = firstVisible.querySelector('.faq-content');
+    const chevron = firstVisible.querySelector('.faq-chevron');
+    if (content) content.classList.remove('hidden');
+    if (chevron) {
+      chevron.style.transform = 'rotate(180deg)';
+      chevron.classList.remove('text-slate-400', 'border-slate-700');
+      chevron.classList.add('text-brand-cyan', 'border-cyan-500/50');
+    }
+    firstVisible.classList.remove('border-slate-800', 'bg-slate-950/90');
+    firstVisible.classList.add('border-cyan-500/80', 'bg-slate-900', 'shadow-lg', 'shadow-cyan-950/30');
+  }
+}
+
+function toggleFaq(index) {
+  const items = document.querySelectorAll('#faqAccordion .faq-item');
+  if (!items || !items[index]) return;
+
+  const currentItem = items[index];
+  const content = currentItem.querySelector('.faq-content');
+  const chevron = currentItem.querySelector('.faq-chevron');
+
+  const isHidden = content.classList.contains('hidden');
+
+  // Cerrar todos los demás para mantener orden
+  items.forEach((item) => {
+    const c = item.querySelector('.faq-content');
+    const ch = item.querySelector('.faq-chevron');
+    if (c) c.classList.add('hidden');
+    if (ch) {
+      ch.style.transform = 'rotate(0deg)';
+      ch.classList.remove('text-brand-cyan', 'border-cyan-500/50');
+      ch.classList.add('text-slate-400', 'border-slate-700');
+    }
+    item.classList.remove('border-cyan-500/80', 'bg-slate-900', 'shadow-lg', 'shadow-cyan-950/30');
+    item.classList.add('border-slate-800', 'bg-slate-950/90');
+  });
+
+  // Si estaba oculto, abrirlo
+  if (isHidden) {
+    content.classList.remove('hidden');
+    if (chevron) {
+      chevron.style.transform = 'rotate(180deg)';
+      chevron.classList.remove('text-slate-400', 'border-slate-700');
+      chevron.classList.add('text-brand-cyan', 'border-cyan-500/50');
+    }
+    currentItem.classList.remove('border-slate-800', 'bg-slate-950/90');
+    currentItem.classList.add('border-cyan-500/80', 'bg-slate-900', 'shadow-lg', 'shadow-cyan-950/30');
+  }
+}
+
+// ==========================================
+// BOTÓN VOLVER ARRIBA (SCROLL TO TOP)
+// ==========================================
+function setupBackToTop() {
+  const btn = document.getElementById('backToTopBtn');
+  if (!btn) return;
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 350) {
+      btn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+      btn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+    } else {
+      btn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+      btn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+    }
+  });
+}
+
+
+// ==========================================
+// COTIZADOR GUIADO DE PORTONES ELÉCTRICOS
+// ==========================================
+let currentGateType = 'corredizo';
+let currentGateWeight = '600';
+
+const GATE_DATA = {
+  corredizo: {
+    '400': {
+      title: 'Motor Corredizo 400Kg Silencioso',
+      badge: 'Residencial Liviano',
+      desc: 'Ideal para portones deslizantes livianos en casas de una sola hoja.',
+      price: 280.00,
+      image: 'assets/motor_corredizo.jpg'
+    },
+    '600': {
+      title: 'Motor Corredizo 600Kg Uso Continuo',
+      badge: 'Recomendado Zulia',
+      desc: 'Apertura suave y potente para residencias, quintas y comercios.',
+      price: 320.00,
+      image: 'assets/motor_corredizo.jpg'
+    },
+    '1200': {
+      title: 'Motor Corredizo 1200Kg Industrial / Condominio',
+      badge: 'Uso Rudo 24/7',
+      desc: 'Alto tráfico para portones pesados en conjuntos residenciales y galpones.',
+      price: 490.00,
+      image: 'assets/motor_corredizo.jpg'
+    }
+  },
+  batiente: {
+    '400': {
+      title: 'Kit Motor Batiente 1 Brazo Electromecánico',
+      badge: '1 Hoja • Casa',
+      desc: 'Accionamiento suave para portones de 1 hoja de hasta 3 metros.',
+      price: 350.00,
+      image: 'assets/motor_batiente.jpg'
+    },
+    '600': {
+      title: 'Kit Motor Batiente Doble Brazo Electromecánico',
+      badge: '2 Hojas • Silencioso',
+      desc: '2 Brazos reforzados para portones residenciales de 2 hojas en quintas.',
+      price: 460.00,
+      image: 'assets/motor_batiente.jpg'
+    },
+    '1200': {
+      title: 'Kit Batiente Hidráulico Alto Tráfico Condominio',
+      badge: 'Condominio / Rudo',
+      desc: 'Pistones de alto desempeño para condominios y accesos principales pesados.',
+      price: 620.00,
+      image: 'assets/motor_batiente.jpg'
+    }
+  }
+};
+
+function selectGateType(type) {
+  currentGateType = type;
+  
+  const btnCorredizo = document.getElementById('gateTypeCorredizo');
+  const btnBatiente = document.getElementById('gateTypeBatiente');
+
+  if (btnCorredizo && btnBatiente) {
+    if (type === 'corredizo') {
+      btnCorredizo.className = 'gate-type-btn p-4 rounded-2xl border transition-all flex flex-col items-center gap-2 text-center bg-cyan-950/60 border-cyan-500/80 text-white shadow-lg shadow-cyan-950/40';
+      btnBatiente.className = 'gate-type-btn p-4 rounded-2xl border transition-all flex flex-col items-center gap-2 text-center bg-slate-950/80 border-slate-800 hover:border-slate-700 text-slate-300';
+    } else {
+      btnBatiente.className = 'gate-type-btn p-4 rounded-2xl border transition-all flex flex-col items-center gap-2 text-center bg-cyan-950/60 border-cyan-500/80 text-white shadow-lg shadow-cyan-950/40';
+      btnCorredizo.className = 'gate-type-btn p-4 rounded-2xl border transition-all flex flex-col items-center gap-2 text-center bg-slate-950/80 border-slate-800 hover:border-slate-700 text-slate-300';
+    }
+  }
+
+  updateGateQuote();
+  lucide.createIcons();
+}
+
+function selectGateWeight(weight) {
+  currentGateWeight = weight;
+
+  ['400', '600', '1200'].forEach(w => {
+    const btn = document.getElementById('gateWeight' + w);
+    if (!btn) return;
+    if (w === weight) {
+      btn.className = 'gate-weight-btn p-3 rounded-xl border text-center transition-all bg-cyan-950/60 border-cyan-500/80 text-white text-xs shadow-md';
+    } else {
+      btn.className = 'gate-weight-btn p-3 rounded-xl border text-center transition-all bg-slate-950/80 border-slate-800 hover:border-slate-700 text-slate-300 text-xs';
+    }
+  });
+
+  updateGateQuote();
+  lucide.createIcons();
+}
+
+function updateGateQuote() {
+  const data = (GATE_DATA[currentGateType] && GATE_DATA[currentGateType][currentGateWeight]) || GATE_DATA['corredizo']['600'];
+
+  const titleEl = document.getElementById('gateResultTitle');
+  const badgeEl = document.getElementById('gateResultBadge');
+  const descEl = document.getElementById('gateResultDesc');
+  const priceEl = document.getElementById('gateResultPrice');
+  const imgEl = document.getElementById('gateResultImg');
+  const btnEl = document.getElementById('gateWhatsAppBtn');
+
+  if (titleEl) titleEl.textContent = data.title;
+  if (badgeEl) badgeEl.textContent = data.badge;
+  if (descEl) descEl.textContent = data.desc;
+  if (priceEl) priceEl.textContent = `$${data.price.toFixed(2)}`;
+  if (imgEl) {
+    imgEl.src = data.image;
+    imgEl.alt = data.title;
+  }
+
+  if (btnEl) {
+    const typeLabel = currentGateType === 'corredizo' ? 'Corredizo' : 'Batiente';
+    const weightLabel = currentGateWeight === '400' ? 'Liviano (400Kg)' : (currentGateWeight === '600' ? 'Medio (600-800Kg)' : 'Pesado (1200+Kg)');
+    const msg = `Hola Inmosec, solicito cotización para ${data.title} ($${data.price.toFixed(2)}) para portón ${typeLabel} de peso ${weightLabel} con instalación en Maracaibo.`;
+    btnEl.href = `https://wa.me/584121089607?text=${encodeURIComponent(msg)}`;
+  }
+}
+
+// ==========================================
+// BUSCADOR EN TIEMPO REAL Y MODAL DE PRODUCTO
+// ==========================================
+function clearSearch() {
+  const input = document.getElementById('searchInput');
+  if (input) input.value = '';
+  searchQuery = '';
+  renderProducts();
+}
+
+function openProductModal(productId) {
+  const product = PRODUCTS.find(p => p.id === productId);
+  if (!product) return;
+
+  const modal = document.getElementById('productDetailModal');
+  if (!modal) return;
+
+  const img = document.getElementById('modalProductImg');
+  const badge = document.getElementById('modalProductBadge');
+  const unit = document.getElementById('modalProductUnit');
+  const cat = document.getElementById('modalProductCat');
+  const name = document.getElementById('modalProductName');
+  const desc = document.getElementById('modalProductDesc');
+  const price = document.getElementById('modalProductPrice');
+  const specs = document.getElementById('modalProductSpecs');
+  const waBtn = document.getElementById('modalWhatsAppBtn');
+  const addBtn = document.getElementById('modalAddToCartBtn');
+
+  if (img) {
+    img.src = product.image;
+    img.alt = product.name;
+  }
+  if (badge) badge.textContent = product.badge;
+  if (unit) unit.textContent = product.unit;
+  if (cat) cat.textContent = `Categoría: ${product.category.toUpperCase()}`;
+  if (name) name.textContent = product.name;
+  if (desc) desc.textContent = product.description;
+  if (price) price.textContent = `$${product.price.toFixed(2)}`;
+
+  if (specs) {
+    specs.innerHTML = product.specs.map(s => `
+      <li class="flex items-start gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-cyan shrink-0 mt-0.5"></i>
+        <span>${s}</span>
+      </li>
+    `).join('');
+  }
+
+  if (waBtn) {
+    waBtn.href = getWhatsAppProductUrl(product);
+  }
+
+  if (addBtn) {
+    addBtn.onclick = () => {
+      addToCart(product.id);
+      closeProductModal();
+    };
+  }
+
+  modal.classList.remove('hidden');
+  document.body.classList.add('overflow-hidden');
+  lucide.createIcons();
+}
+
+function closeProductModal(event) {
+  if (event && event.target && event.target !== event.currentTarget) return;
+  const modal = document.getElementById('productDetailModal');
+  if (modal) {
+    modal.classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
+  }
+}
+
+// Cerrar con Escape
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeProductModal();
+  }
+});
+
+
+// INICIALIZACIÓN
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+  renderProducts();
+  updateCartBadge();
+  setupFenceCalculator();
+  setupCctvPlanner();
+  setupBackToTop();
+  setupCarousel();
+
+  document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const cat = btn.getAttribute('data-category');
+      filterCatalog(cat);
+    });
+  });
+
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    renderProducts();
+  });
+
+  document.getElementById('cartBtn').addEventListener('click', openCart);
+  document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+  document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+  document.getElementById('sendWhatsAppOrderBtn').addEventListener('click', checkoutViaWhatsApp);
+
+  lucide.createIcons();
+});
