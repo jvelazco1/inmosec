@@ -435,36 +435,7 @@
           <i data-lucide="package-check" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i> Packs
         </a>
 
-        <!-- 2. Catálogo -->
-        <a href="#catalogo" class="hover:text-brand-cyan transition-colors flex items-center gap-1 py-1">
-          <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i> Catálogo
-        </a>
-
-        <!-- 3. Trabajos Reales -->
-        <a href="#trabajos" class="hover:text-brand-cyan transition-colors flex items-center gap-1 py-1">
-          <i data-lucide="camera" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i> Trabajos
-        </a>
-
-        <!-- 4. Calidad -->
-        <a href="#calidad" class="hover:text-brand-cyan transition-colors flex items-center gap-1 py-1">
-          <i data-lucide="check-check" class="w-3.5 h-3.5 text-brand-cyan shrink-0"></i> Calidad
-        </a>
-
-        <!-- 5. Testimonios -->
-        <a href="#testimonios" class="hover:text-brand-cyan transition-colors flex items-center gap-1 py-1 text-slate-200">
-          <i data-lucide="star" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i> Testimonios
-        </a>
-
-        <!-- 6. Quiénes Somos (en 2 líneas) -->
-        <a href="#nosotros" class="hover:text-brand-cyan transition-colors flex items-center gap-1.5 py-1 text-left leading-none group">
-          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-brand-cyan shrink-0"></i>
-          <span class="flex flex-col leading-tight">
-            <span class="text-[11px] text-slate-400 group-hover:text-cyan-300">Quiénes</span>
-            <span class="text-xs font-bold text-white group-hover:text-brand-cyan">Somos</span>
-          </span>
-        </a>
-
-        <!-- 7. Cotizador CCTV (en 2 líneas) -->
+        <!-- 2. Cotizador CCTV (en 2 líneas) -->
         <a href="#centro-cotizacion" onclick="switchQuoteTab('cctv', true); return false;" class="hover:text-brand-cyan transition-colors flex items-center gap-1.5 py-1 text-left leading-none group">
           <i data-lucide="video" class="w-3.5 h-3.5 text-brand-cyan shrink-0"></i>
           <span class="flex flex-col leading-tight">
@@ -473,14 +444,43 @@
           </span>
         </a>
 
-        <!-- 8. Cercos -->
+        <!-- 3. Cercos -->
         <a href="#centro-cotizacion" onclick="switchQuoteTab('cercos', true); return false;" class="hover:text-brand-cyan transition-colors flex items-center gap-1 py-1">
           <i data-lucide="calculator" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i> Cercos
         </a>
 
-        <!-- 9. Portones -->
+        <!-- 4. Portones -->
         <a href="#centro-cotizacion" onclick="switchQuoteTab('porton', true); return false;" class="hover:text-brand-cyan transition-colors flex items-center gap-1 py-1">
           <i data-lucide="sliders" class="w-3.5 h-3.5 text-brand-cyan shrink-0"></i> Portones
+        </a>
+
+        <!-- 5. Catálogo -->
+        <a href="#catalogo" class="hover:text-brand-cyan transition-colors flex items-center gap-1 py-1">
+          <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i> Catálogo
+        </a>
+
+        <!-- 6. Trabajos Reales -->
+        <a href="#trabajos" class="hover:text-brand-cyan transition-colors flex items-center gap-1 py-1">
+          <i data-lucide="camera" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i> Trabajos
+        </a>
+
+        <!-- 7. Calidad -->
+        <a href="#calidad" class="hover:text-brand-cyan transition-colors flex items-center gap-1 py-1">
+          <i data-lucide="check-check" class="w-3.5 h-3.5 text-brand-cyan shrink-0"></i> Calidad
+        </a>
+
+        <!-- 8. Testimonios -->
+        <a href="#testimonios" class="hover:text-brand-cyan transition-colors flex items-center gap-1 py-1 text-slate-200">
+          <i data-lucide="star" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i> Testimonios
+        </a>
+
+        <!-- 9. Quiénes Somos (en 2 líneas) -->
+        <a href="#nosotros" class="hover:text-brand-cyan transition-colors flex items-center gap-1.5 py-1 text-left leading-none group">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-brand-cyan shrink-0"></i>
+          <span class="flex flex-col leading-tight">
+            <span class="text-[11px] text-slate-400 group-hover:text-cyan-300">Quiénes</span>
+            <span class="text-xs font-bold text-white group-hover:text-brand-cyan">Somos</span>
+          </span>
         </a>
 
         <!-- 10. Preguntas -->
@@ -515,28 +515,25 @@
 
   <!-- Sub-barra de Navegación Rápida Mobile -->
   <div class="lg:hidden flex items-center gap-3 overflow-x-auto px-4 py-2.5 bg-slate-950/95 border-b border-slate-800 text-xs text-slate-300 font-medium whitespace-nowrap sticky top-[62px] z-20 backdrop-blur-md custom-scrollbar">
-    <a href="#nosotros" class="text-brand-cyan font-bold flex items-center gap-1.5 bg-cyan-950/60 px-3 py-1 rounded-lg border border-cyan-500/30">
-      <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Quiénes Somos
+    <a href="#packs" class="text-emerald-400 font-bold flex items-center gap-1.5 bg-emerald-950/50 px-3 py-1 rounded-lg border border-emerald-500/30">
+      <i data-lucide="package-check" class="w-3.5 h-3.5"></i> Packs
     </a>
-    <a href="#flujo-operativo" class="hover:text-brand-cyan px-2 py-1 flex items-center gap-1">
-      <i data-lucide="git-merge" class="w-3 h-3 text-brand-cyan"></i> Flujo Operativo
-    </a>
-    <a href="#centro-cotizacion" onclick="switchQuoteTab('cctv', true); return false;" class="hover:text-brand-cyan px-2 py-1 flex items-center gap-1 text-brand-cyan">
+    <a href="#centro-cotizacion" onclick="switchQuoteTab('cctv', true); return false;" class="hover:text-brand-cyan px-2 py-1 flex items-center gap-1 text-brand-cyan font-semibold">
       <i data-lucide="video" class="w-3 h-3"></i> Cotizador CCTV
     </a>
-    <a href="#packs" class="hover:text-brand-cyan px-2 py-1 flex items-center gap-1 text-emerald-400 font-semibold">
-      <i data-lucide="package-check" class="w-3 h-3"></i> Packs
-    </a>
+    <a href="#centro-cotizacion" onclick="switchQuoteTab('cercos', true); return false;" class="hover:text-brand-cyan px-2 py-1">Cercos</a>
+    <a href="#centro-cotizacion" onclick="switchQuoteTab('porton', true); return false;" class="hover:text-brand-cyan px-2 py-1">Portones</a>
     <a href="#catalogo" class="hover:text-brand-cyan px-2 py-1">Catálogo</a>
+    <a href="#trabajos" class="hover:text-brand-cyan px-2 py-1">Trabajos Reales</a>
     <a href="#calidad" class="hover:text-brand-cyan px-2 py-1 flex items-center gap-1 text-brand-cyan">
       <i data-lucide="check-check" class="w-3 h-3"></i> Calidad
     </a>
     <a href="#testimonios" class="hover:text-brand-cyan px-2 py-1 flex items-center gap-1 text-amber-400">
       <i data-lucide="star" class="w-3 h-3"></i> Opiniones
     </a>
-    <a href="#trabajos" class="hover:text-brand-cyan px-2 py-1">Trabajos Reales</a>
-    <a href="#centro-cotizacion" onclick="switchQuoteTab('cercos', true); return false;" class="hover:text-brand-cyan px-2 py-1">Cercos</a>
-    <a href="#centro-cotizacion" onclick="switchQuoteTab('porton', true); return false;" class="hover:text-brand-cyan px-2 py-1">Portones</a>
+    <a href="#nosotros" class="hover:text-brand-cyan px-2 py-1 flex items-center gap-1 text-slate-200">
+      <i data-lucide="shield-check" class="w-3 h-3 text-brand-cyan"></i> Quiénes Somos
+    </a>
   </div>
 
   <!-- BANNER HERO DINÁMICO SPLIT (TEXTO LIMPIO A LA IZQUIERDA + IMAGEN DESTACADA A LA DERECHA) -->
@@ -1226,6 +1223,513 @@
 
     </div>
   </section>
+
+  <!-- ======================================================== -->
+  <!-- CENTRO DE COTIZACIÓN INTELIGENTE UNIFICADO (PESTAÑAS) -->
+  <!-- ======================================================== -->
+  <section id="centro-cotizacion" class="py-16 sm:py-20 bg-brand-navy border-t border-b border-slate-800/80 relative overflow-hidden scroll-mt-24">
+    <div class="absolute inset-0 bg-radial-at-c from-cyan-950/20 via-transparent to-transparent pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Encabezado Unificado de la Sección -->
+      <div class="text-center max-w-3xl mx-auto mb-8">
+        <span class="inline-flex items-center gap-1.5 bg-cyan-950/80 text-brand-cyan text-xs font-mono font-bold px-3.5 py-1 rounded-full border border-cyan-500/30 uppercase tracking-wider mb-3 shadow-sm">
+          <i data-lucide="calculator" class="w-3.5 h-3.5"></i> Centro de Cotización Instantánea
+        </span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
+          Calcula tu Seguridad en Segundos
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 mt-2.5">
+          Selecciona el sistema que deseas instalar y obtén un presupuesto estimado llave en mano en Maracaibo y San Francisco.
+        </p>
+      </div>
+
+      <!-- Barra de Pestañas Interactivas (3 en 1) -->
+      <div id="quoteCenterTabs" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10 bg-brand-card/90 border border-slate-800 p-2 rounded-2xl max-w-2xl mx-auto shadow-xl">
+        <button type="button" onclick="switchQuoteTab('cctv')" data-quote-tab="cctv" class="quote-tab-btn flex-1 min-w-[140px] py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer bg-gradient-to-r from-brand-blue to-brand-cyan text-slate-950 shadow-lg shadow-cyan-500/20">
+          <i data-lucide="video" class="quote-tab-icon w-4 h-4 text-slate-950 shrink-0"></i>
+          <span>Cámaras CCTV</span>
+        </button>
+        <button type="button" onclick="switchQuoteTab('cercos')" data-quote-tab="cercos" class="quote-tab-btn flex-1 min-w-[140px] py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer text-slate-300 hover:text-white hover:bg-slate-800/70">
+          <i data-lucide="zap" class="quote-tab-icon w-4 h-4 text-yellow-400 shrink-0"></i>
+          <span>Cerco Eléctrico</span>
+        </button>
+        <button type="button" onclick="switchQuoteTab('porton')" data-quote-tab="porton" class="quote-tab-btn flex-1 min-w-[140px] py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer text-slate-300 hover:text-white hover:bg-slate-800/70">
+          <i data-lucide="sliders" class="quote-tab-icon w-4 h-4 text-emerald-400 shrink-0"></i>
+          <span>Portón Automático</span>
+        </button>
+      </div>
+
+      <!-- PANEL 1: COTIZADOR CCTV -->
+      <div id="quotePanel-cctv" class="quote-panel quote-panel-active">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Controles Interactivos (Columna Izquierda 7 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <!-- Paso 1: Tipo de Propiedad -->
+          <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-lg">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-brand-cyan text-xs font-mono font-bold flex items-center justify-center">1</span>
+              <h4 class="text-sm sm:text-base font-bold text-white">¿Qué espacio deseas proteger?</h4>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5" id="cctvPropertyOptions">
+              <button type="button" onclick="selectCctvProp('hogar')" data-prop="hogar" class="cctv-prop-btn p-3 rounded-xl text-left transition-all flex flex-col gap-1 cursor-pointer border-2 border-cyan-500 bg-cyan-950 text-white shadow-lg shadow-cyan-950/50 ring-2 ring-cyan-500/30">
+                <div class="flex items-center justify-between pointer-events-none">
+                  <i data-lucide="home" class="w-4 h-4 text-brand-cyan"></i>
+                  <span class="cctv-check text-brand-cyan text-xs font-bold">✓</span>
+                </div>
+                <span class="text-xs font-bold text-white pointer-events-none">Hogar / Quinta</span>
+                <span class="text-[10px] text-slate-300 pointer-events-none">Residencial</span>
+              </button>
+              <button type="button" onclick="selectCctvProp('negocio')" data-prop="negocio" class="cctv-prop-btn p-3 rounded-xl text-left transition-all flex flex-col gap-1 cursor-pointer border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-slate-400">
+                <div class="flex items-center justify-between pointer-events-none">
+                  <i data-lucide="store" class="w-4 h-4 text-slate-400"></i>
+                  <span class="cctv-check text-brand-cyan text-xs font-bold hidden">✓</span>
+                </div>
+                <span class="text-xs font-bold text-slate-200 pointer-events-none">Local / Oficina</span>
+                <span class="text-[10px] text-slate-500 pointer-events-none">Comercial</span>
+              </button>
+              <button type="button" onclick="selectCctvProp('galpon')" data-prop="galpon" class="cctv-prop-btn p-3 rounded-xl text-left transition-all flex flex-col gap-1 cursor-pointer border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-slate-400">
+                <div class="flex items-center justify-between pointer-events-none">
+                  <i data-lucide="warehouse" class="w-4 h-4 text-slate-400"></i>
+                  <span class="cctv-check text-brand-cyan text-xs font-bold hidden">✓</span>
+                </div>
+                <span class="text-xs font-bold text-slate-200 pointer-events-none">Galpón / Finca</span>
+                <span class="text-[10px] text-slate-500 pointer-events-none">Industrial</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Paso 2: Cantidad de Cámaras -->
+          <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-lg">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-brand-cyan text-xs font-mono font-bold flex items-center justify-center">2</span>
+                <h4 class="text-sm sm:text-base font-bold text-white">Cantidad de Puntos de Vigilancia</h4>
+              </div>
+              <span class="text-[11px] text-brand-cyan font-mono" id="cctvCameraCountLabel">4 Cámaras seleccionadas</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="cctvCamerasOptions">
+              <button type="button" onclick="selectCctvCameras(2)" data-cameras="2" class="cctv-cam-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-center transition-all cursor-pointer">
+                <span class="block text-lg font-black text-slate-200 font-mono pointer-events-none">2</span>
+                <span class="block text-[11px] text-slate-300 font-semibold pointer-events-none">Cámaras</span>
+                <span class="block text-[10px] text-slate-500 mt-0.5 pointer-events-none">Accesos clave</span>
+              </button>
+              <button type="button" onclick="selectCctvCameras(4)" data-cameras="4" class="cctv-cam-btn p-3 rounded-xl border-2 border-cyan-500 bg-cyan-950 text-center transition-all cursor-pointer relative shadow-lg shadow-cyan-950/50 ring-2 ring-cyan-500/30">
+                <span class="absolute -top-2 left-1/2 -translate-x-1/2 bg-cyan-500 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full uppercase pointer-events-none">Popular</span>
+                <span class="block text-lg font-black text-white font-mono pointer-events-none">4</span>
+                <span class="block text-[11px] text-white font-semibold pointer-events-none">Cámaras</span>
+                <span class="block text-[10px] text-cyan-200 mt-0.5 pointer-events-none">Perímetro base</span>
+              </button>
+              <button type="button" onclick="selectCctvCameras(8)" data-cameras="8" class="cctv-cam-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-center transition-all cursor-pointer">
+                <span class="block text-lg font-black text-slate-200 font-mono pointer-events-none">8</span>
+                <span class="block text-[11px] text-slate-300 font-semibold pointer-events-none">Cámaras</span>
+                <span class="block text-[10px] text-slate-500 mt-0.5 pointer-events-none">Cobertura total</span>
+              </button>
+              <button type="button" onclick="selectCctvCameras(16)" data-cameras="16" class="cctv-cam-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-center transition-all cursor-pointer">
+                <span class="block text-lg font-black text-slate-200 font-mono pointer-events-none">16</span>
+                <span class="block text-[11px] text-slate-300 font-semibold pointer-events-none">Cámaras</span>
+                <span class="block text-[10px] text-slate-500 mt-0.5 pointer-events-none">Corporativo</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Paso 3: Tecnología y Visión Nocturna -->
+          <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-lg">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-brand-cyan text-xs font-mono font-bold flex items-center justify-center">3</span>
+              <h4 class="text-sm sm:text-base font-bold text-white">Tipo de Visión y Tecnología</h4>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="cctvTechOptions">
+              <button type="button" onclick="selectCctvTech('fhd')" data-tech="fhd" class="cctv-tech-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-left transition-all cursor-pointer">
+                <div class="flex items-center justify-between pointer-events-none">
+                  <div class="flex items-center gap-1.5 text-xs font-bold text-slate-200">
+                    <i data-lucide="eye" class="w-4 h-4 text-slate-400"></i> Full HD 1080p
+                  </div>
+                  <span class="cctv-check text-brand-cyan text-xs font-bold hidden">✓</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-1 pointer-events-none">Infrarrojo nítido hasta 20m en oscuridad.</p>
+              </button>
+              <button type="button" onclick="selectCctvTech('colorvu')" data-tech="colorvu" class="cctv-tech-btn p-3 rounded-xl border-2 border-cyan-500 bg-cyan-950 text-left transition-all cursor-pointer relative shadow-lg shadow-cyan-950/50 ring-2 ring-cyan-500/30">
+                <span class="absolute -top-2 right-2 bg-emerald-500 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full uppercase pointer-events-none">Recomendado</span>
+                <div class="flex items-center justify-between pointer-events-none">
+                  <div class="flex items-center gap-1.5 text-xs font-bold text-white">
+                    <i data-lucide="sun" class="w-4 h-4 text-amber-400"></i> Full Color 24/7
+                  </div>
+                  <span class="cctv-check text-brand-cyan text-xs font-bold">✓</span>
+                </div>
+                <p class="text-[11px] text-slate-200 mt-1 pointer-events-none">Imágenes a todo color en noche total y luz disuasiva.</p>
+              </button>
+              <button type="button" onclick="selectCctvTech('ptz')" data-tech="ptz" class="cctv-tech-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-left transition-all cursor-pointer">
+                <div class="flex items-center justify-between pointer-events-none">
+                  <div class="flex items-center gap-1.5 text-xs font-bold text-slate-200">
+                    <i data-lucide="rotate-cw" class="w-4 h-4 text-brand-cyan"></i> Híbrido PTZ 360°
+                  </div>
+                  <span class="cctv-check text-brand-cyan text-xs font-bold hidden">✓</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-1 pointer-events-none">Fijas + 1 Domo robótico 360° desde el celular.</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Paso 4: Capacidad de Grabación (Disco Duro) -->
+          <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-lg">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-brand-cyan text-xs font-mono font-bold flex items-center justify-center">4</span>
+                <h4 class="text-sm sm:text-base font-bold text-white">Almacenamiento y Grabación</h4>
+              </div>
+              <span class="text-[11px] text-slate-400 font-mono">Discos Grado Vigilancia</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5" id="cctvStorageOptions">
+              <button type="button" onclick="selectCctvStorage('500gb')" data-storage="500gb" class="cctv-storage-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-center transition-all cursor-pointer">
+                <span class="block text-sm font-bold text-slate-200 font-mono pointer-events-none">500 GB</span>
+                <span class="block text-[10px] text-slate-400 mt-0.5 pointer-events-none">~15 días</span>
+              </button>
+              <button type="button" onclick="selectCctvStorage('1tb')" data-storage="1tb" class="cctv-storage-btn p-3 rounded-xl border-2 border-cyan-500 bg-cyan-950 text-center transition-all cursor-pointer shadow-lg shadow-cyan-950/50 ring-2 ring-cyan-500/30">
+                <span class="block text-sm font-bold text-white font-mono pointer-events-none">1 TB</span>
+                <span class="block text-[10px] text-cyan-200 mt-0.5 pointer-events-none">~30 días</span>
+              </button>
+              <button type="button" onclick="selectCctvStorage('2tb')" data-storage="2tb" class="cctv-storage-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-center transition-all cursor-pointer">
+                <span class="block text-sm font-bold text-slate-200 font-mono pointer-events-none">2 TB</span>
+                <span class="block text-[10px] text-slate-400 mt-0.5 pointer-events-none">~60 días</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Tarjeta de Resumen y Presupuesto Dinámico (Columna Derecha 5 cols) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <div class="bg-gradient-to-b from-brand-card to-slate-950 border-2 border-cyan-500/40 rounded-2xl p-6 sm:p-7 shadow-2xl shadow-cyan-950/50 space-y-5">
+            
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+              <div>
+                <span class="text-xs text-brand-cyan font-mono font-bold tracking-wider uppercase">Presupuesto Estimado</span>
+                <h3 class="text-lg font-black text-white mt-0.5" id="cctvSummaryTitle">Kit 4 Cámaras Full Color 24/7 (Residencial)</h3>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700 overflow-hidden shrink-0">
+                <img id="cctvSummaryImg" src="assets/post_4.jpg" alt="Kit Cámaras CCTV" class="w-full h-full object-cover">
+              </div>
+            </div>
+
+            <!-- Desglose de Características Incluidas -->
+            <div class="space-y-2.5 text-xs text-slate-300">
+              <div class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                <span id="cctvDetailCameras"><strong class="text-white">4 Cámaras</strong> con visión a todo color 24/7 día y noche.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                <span id="cctvDetailStorage">DVR Pentahíbrido + <strong class="text-white">Disco Duro 1 TB</strong> para ~30 días continuos.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                <span>Fuente de poder centralizada regulada con protección eléctrica.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i data-lucide="shield-check" class="w-4 h-4 text-brand-cyan shrink-0 mt-0.5"></i>
+                <span class="text-slate-200"><strong>Estándar Inmosec:</strong> Canalización en tubería metálica y cajetines estancos contra lluvia.</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i data-lucide="smartphone" class="w-4 h-4 text-brand-cyan shrink-0 mt-0.5"></i>
+                <span>Configuración de visualización remota en tiempo real en todos tus celulares (<strong>100% GRATIS</strong>).</span>
+              </div>
+              <div class="flex items-start gap-2 text-brand-cyan">
+                <i data-lucide="zap" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                <span>Instalación Técnica Express: <strong class="text-white">24 a 48 horas hábiles</strong> en Maracaibo y San Francisco.</span>
+              </div>
+            </div>
+
+            <!-- Desglose de Transparencia Llave en Mano -->
+            <div class="pt-4 border-t border-slate-800 space-y-3">
+              <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 space-y-2 text-xs font-mono">
+                <div class="flex items-center justify-between text-slate-300">
+                  <span class="flex items-center gap-1.5"><i data-lucide="package" class="w-3.5 h-3.5 text-brand-cyan"></i> Equipos y Suministros:</span>
+                  <span id="cctvEquipPrice" class="text-white font-bold">$210.00</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-300">
+                  <span class="flex items-center gap-1.5"><i data-lucide="wrench" class="w-3.5 h-3.5 text-emerald-400"></i> Instalación y Configuración:</span>
+                  <span id="cctvLaborPrice" class="text-emerald-400 font-bold">$90.00</span>
+                </div>
+                <div class="border-t border-slate-800/80 pt-2 flex items-baseline justify-between text-white">
+                  <div>
+                    <span class="text-xs font-bold text-slate-200">Total Llave en Mano:</span>
+                    <span class="block text-[10px] text-slate-400 font-sans mt-0.5">Sin recargos ocultos</span>
+                  </div>
+                  <span id="cctvTotalPrice" class="text-2xl sm:text-3xl font-black text-brand-cyan font-mono">$300.00</span>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <button type="button" onclick="addCurrentCctvKitToCart()" id="cctvAddToCartBtn" class="w-full bg-gradient-to-r from-brand-blue to-brand-cyan hover:from-cyan-500 hover:to-blue-600 text-slate-950 font-black py-3 rounded-xl transition-all shadow-lg active:scale-95 text-sm flex items-center justify-center gap-2 cursor-pointer">
+                  <i data-lucide="plus-circle" class="w-4 h-4"></i> Añadir este Kit al Carrito
+                </button>
+                <a id="cctvWhatsAppQuoteBtn" href="https://wa.me/584121089607" target="_blank" class="w-full bg-slate-900 hover:bg-slate-800 border border-emerald-500/50 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 font-bold py-2.5 rounded-xl transition-all text-xs flex items-center justify-center gap-2 shadow-sm">
+                  <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i> Cotizar Kit Personalizado en WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <!-- Garantía y Visita Gratis -->
+            <div class="bg-cyan-950/40 border border-cyan-500/20 rounded-xl p-3 text-center">
+              <p class="text-[11px] text-cyan-200 font-medium">
+                ⚡ <strong>Inspección y Diagnóstico en Sitio 100% GRATIS</strong> en Maracaibo.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+      </div>
+
+      <!-- PANEL 2: CALCULADORA RÁPIDA DE CERCOS ELÉCTRICOS (SLIDER INTERACTIVO) -->
+      <div id="quotePanel-cercos" class="quote-panel hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Controles de Metraje (Columna Izquierda 7 cols) -->
+          <div class="lg:col-span-7 bg-slate-950/80 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl space-y-6">
+            <div>
+              <span class="inline-flex items-center gap-1.5 bg-yellow-950/60 text-yellow-400 text-[11px] font-mono font-bold px-3 py-1 rounded-full border border-yellow-500/30 uppercase tracking-wider mb-3">
+                <i data-lucide="zap" class="w-3.5 h-3.5"></i> Perímetro Alto Voltaje Linseg
+              </span>
+              <h3 class="text-xl sm:text-2xl font-black text-white">Calcula tu Cerco Eléctrico Linseg</h3>
+              <p class="text-slate-400 text-xs sm:text-sm mt-1.5 leading-relaxed">
+                Desliza el control o ingresa los metros lineales de tu perímetro en Maracaibo para calcular al instante equipos e instalación completa.
+              </p>
+            </div>
+
+            <!-- Slider + Input Numérico Sincronizado -->
+            <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <label for="fenceMetersRange" class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider">
+                  Longitud del Perímetro
+                </label>
+                <div class="flex items-center gap-2">
+                  <input type="number" id="fenceMeters" value="30" min="5" max="500" class="w-24 bg-slate-950 border border-cyan-500/50 text-brand-cyan font-mono font-black text-lg px-3 py-1.5 rounded-xl text-center focus:outline-none focus:border-brand-cyan">
+                  <span class="text-xs font-semibold text-slate-300">metros</span>
+                </div>
+              </div>
+
+              <input type="range" id="fenceMetersRange" min="10" max="200" step="1" value="30" class="inmosec-range w-full cursor-pointer" aria-label="Metros lineales del cerco eléctrico">
+
+              <div class="flex justify-between text-[10px] font-mono text-slate-500">
+                <span>10m (Frente)</span>
+                <span>100m (Quinta)</span>
+                <span>200m+ (Galpón)</span>
+              </div>
+
+              <!-- Presets Rápidos -->
+              <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center gap-2">
+                <span class="text-[11px] text-slate-400 mr-1">Medidas comunes:</span>
+                <button type="button" onclick="setFenceMeters(15)" data-fence-preset="15" class="fence-preset-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition-all cursor-pointer bg-slate-900 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white">15m</button>
+                <button type="button" onclick="setFenceMeters(30)" data-fence-preset="30" class="fence-preset-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition-all cursor-pointer bg-cyan-950 text-brand-cyan border-cyan-500 shadow-sm">30m</button>
+                <button type="button" onclick="setFenceMeters(50)" data-fence-preset="50" class="fence-preset-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition-all cursor-pointer bg-slate-900 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white">50m</button>
+                <button type="button" onclick="setFenceMeters(80)" data-fence-preset="80" class="fence-preset-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition-all cursor-pointer bg-slate-900 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white">80m</button>
+                <button type="button" onclick="setFenceMeters(120)" data-fence-preset="120" class="fence-preset-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition-all cursor-pointer bg-slate-900 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white">120m</button>
+              </div>
+            </div>
+
+            <!-- Incluye Detalles Técnicos -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-300">
+              <div class="flex items-center gap-2 bg-slate-900/50 border border-slate-800/80 rounded-xl px-3.5 py-2.5">
+                <i data-lucide="cpu" class="w-4 h-4 text-brand-cyan shrink-0"></i>
+                <span>Energizador Linseg 10.000V c/ control</span>
+              </div>
+              <div class="flex items-center gap-2 bg-slate-900/50 border border-slate-800/80 rounded-xl px-3.5 py-2.5">
+                <i data-lucide="battery-charging" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                <span>Batería 12V anti-apagones + Sirena 30W</span>
+              </div>
+              <div class="flex items-center gap-2 bg-slate-900/50 border border-slate-800/80 rounded-xl px-3.5 py-2.5">
+                <i data-lucide="shield-check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                <span id="fencePostsCount">~11 postes incluidos (cada 3m)</span>
+              </div>
+              <div class="flex items-center gap-2 bg-slate-900/50 border border-slate-800/80 rounded-xl px-3.5 py-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-cyan shrink-0"></i>
+                <span>Aisladores UV y letreros reglamentarios</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjeta Resumen Cerco (Columna Derecha 5 cols) -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class="bg-gradient-to-b from-brand-card to-slate-950 border-2 border-cyan-500/40 rounded-2xl p-6 sm:p-7 shadow-2xl shadow-cyan-950/50 space-y-5">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div>
+                  <span class="text-xs text-brand-cyan font-mono font-bold tracking-wider uppercase">Presupuesto Estimado</span>
+                  <h4 class="text-lg font-black text-white mt-0.5">Cerco Eléctrico Linseg</h4>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700 overflow-hidden shrink-0">
+                  <img src="assets/post_5.jpg" alt="Cerco Eléctrico Linseg" class="w-full h-full object-cover">
+                </div>
+              </div>
+
+              <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 space-y-2 text-xs font-mono">
+                <div class="flex items-center justify-between text-slate-300">
+                  <span>Kit Energizador + Batería + Sirena:</span>
+                  <span class="text-white font-bold">$150.00</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-300">
+                  <span id="fenceMetersCostLabel">Metraje (30m × $6.50):</span>
+                  <span id="fenceMetersCost" class="text-emerald-400 font-bold">$195.00</span>
+                </div>
+                <div class="border-t border-slate-800/80 pt-2 flex items-baseline justify-between text-white">
+                  <div>
+                    <span class="text-xs font-bold text-slate-200">Total Llave en Mano:</span>
+                    <span class="block text-[10px] text-slate-400 font-sans mt-0.5">Instalación y pruebas incluidas</span>
+                  </div>
+                  <span id="fenceEstimatedPrice" class="text-2xl sm:text-3xl font-black text-brand-cyan font-mono">$345.00</span>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <button id="addFenceToCartBtn" type="button" class="w-full bg-gradient-to-r from-brand-blue to-brand-cyan hover:from-cyan-500 hover:to-blue-600 text-slate-950 font-black py-3 rounded-xl transition-all shadow-lg active:scale-95 text-sm flex items-center justify-center gap-2 cursor-pointer">
+                  <i data-lucide="plus-circle" class="w-4 h-4"></i> Añadir Cerco al Carrito
+                </button>
+                <a id="fenceWhatsAppBtn" href="https://wa.me/584121089607?text=Hola%20Inmosec,%20calcul%C3%A9%20un%20cerco%20el%C3%A9ctrico%20Linseg%20de%2030%20metros%20lineales%20($345.00).%20Deseo%20coordinar%20la%20inspecci%C3%B3n%20t%C3%A9cnica%20gratuita%20en%20mi%20propiedad." target="_blank" class="w-full bg-slate-900 hover:bg-slate-800 border border-emerald-500/50 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 font-bold py-2.5 rounded-xl transition-all text-xs flex items-center justify-center gap-2 shadow-sm">
+                  <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i> <span>Cotizar estos <span id="fenceMetersBtnTxt">30</span>m por WhatsApp</span>
+                </a>
+              </div>
+
+              <div class="bg-cyan-950/40 border border-cyan-500/20 rounded-xl p-3 text-center">
+                <p class="text-[11px] text-cyan-200 font-medium">
+                  ⚡ <strong>Medición exacta e inspección gratis</strong> en Maracaibo y San Francisco.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PANEL 3: COTIZADOR GUIADO PARA MOTORES DE PORTÓN ELÉCTRICO -->
+      <div id="quotePanel-porton" class="quote-panel hidden">
+        <div class="bg-gradient-to-r from-brand-card via-slate-900 to-brand-card border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <!-- Controles de Configuración -->
+          <div class="lg:col-span-7 space-y-6">
+            
+            <!-- Paso 1: Tipo de Portón -->
+            <div>
+              <label class="block text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-2.5">
+                Paso 1: Tipo de Apertura
+              </label>
+              <div class="grid grid-cols-2 gap-3" id="gateTypeSelector">
+                <button type="button" onclick="selectGateType('corredizo')" id="gateTypeCorredizo" class="gate-type-btn p-4 rounded-2xl border transition-all flex flex-col items-center gap-2 text-center bg-cyan-950/60 border-cyan-500/80 text-white shadow-lg shadow-cyan-950/40">
+                  <i data-lucide="arrow-left-right" class="w-6 h-6 text-brand-cyan"></i>
+                  <span class="text-xs font-bold block">Corredizo / Deslizante</span>
+                  <span class="text-[10px] text-slate-400">Riel horizontal sobre el piso</span>
+                </button>
+                <button type="button" onclick="selectGateType('batiente')" id="gateTypeBatiente" class="gate-type-btn p-4 rounded-2xl border transition-all flex flex-col items-center gap-2 text-center bg-slate-950/80 border-slate-800 hover:border-slate-700 text-slate-300">
+                  <i data-lucide="split" class="w-6 h-6 text-slate-400"></i>
+                  <span class="text-xs font-bold block">Batiente (1 o 2 Hojas)</span>
+                  <span class="text-[10px] text-slate-400">Apertura angular hacia adentro</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Paso 2: Peso y Uso -->
+            <div>
+              <label class="block text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-2.5">
+                Paso 2: Peso Estimado y Nivel de Uso
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="gateWeightSelector">
+                <button type="button" onclick="selectGateWeight('400')" id="gateWeight400" class="gate-weight-btn p-3 rounded-xl border text-center transition-all bg-slate-950/80 border-slate-800 hover:border-slate-700 text-slate-300 text-xs">
+                  <span class="font-bold block text-white">Liviano (400 Kg)</span>
+                  <span class="text-[10px] text-slate-400">Casa estándar / 1 auto</span>
+                </button>
+                <button type="button" onclick="selectGateWeight('600')" id="gateWeight600" class="gate-weight-btn p-3 rounded-xl border text-center transition-all bg-cyan-950/60 border-cyan-500/80 text-white text-xs shadow-md">
+                  <span class="font-bold block text-white">Medio (600-800 Kg)</span>
+                  <span class="text-[10px] text-cyan-300">Quinta / Alto tráfico</span>
+                </button>
+                <button type="button" onclick="selectGateWeight('1200')" id="gateWeight1200" class="gate-weight-btn p-3 rounded-xl border text-center transition-all bg-slate-950/80 border-slate-800 hover:border-slate-700 text-slate-300 text-xs">
+                  <span class="font-bold block text-white">Pesado (1200+ Kg)</span>
+                  <span class="text-[10px] text-slate-400">Condominio / Industrial</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Beneficios incluidos -->
+            <div class="pt-3 border-t border-slate-800/80 grid grid-cols-2 gap-2 text-[11px] text-slate-300">
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+                <span>2 Controles remotos incluidos</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+                <span>Llave de destrabe ante apagones</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+                <span>Cremalleras / Brazos certificados</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+                <span>12 Meses de garantía por escrito</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Resultado y Cotización Instantánea -->
+          <div class="lg:col-span-5 bg-slate-950/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between shadow-xl">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="bg-cyan-950 text-brand-cyan border border-cyan-500/40 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full uppercase" id="gateResultBadge">
+                  Recomendado Zulia
+                </span>
+                <span class="text-[10px] text-slate-400 font-mono">Llave en Mano</span>
+              </div>
+
+              <div class="flex items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden bg-slate-900 border border-slate-700 shrink-0">
+                  <img id="gateResultImg" src="assets/motor_corredizo.jpg" alt="Motor recomendado" class="w-full h-full object-cover">
+                </div>
+                <div>
+                  <h4 class="text-base font-bold text-white leading-snug" id="gateResultTitle">
+                    Motor Corredizo 600Kg Uso Continuo
+                  </h4>
+                  <p class="text-[11px] text-slate-400 mt-1" id="gateResultDesc">
+                    Apertura suave y potente para residencias, quintas y comercios.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 flex items-center justify-between font-mono">
+                <div>
+                  <span class="text-[10px] text-slate-500 block uppercase">Inversión Llave en Mano</span>
+                  <span class="text-2xl font-black text-white" id="gateResultPrice">$320.00</span>
+                </div>
+                <div class="text-right text-[11px] text-emerald-400">
+                  <span>Mano de obra y</span><br>
+                  <span class="font-bold">calibración incluida</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 space-y-2.5">
+              <button type="button" onclick="addCurrentGateToCart()" id="gateAddToCartBtn" class="w-full bg-gradient-to-r from-brand-blue to-brand-cyan hover:from-cyan-500 hover:to-blue-600 text-slate-950 font-black py-3 rounded-xl transition-all shadow-lg active:scale-95 text-sm flex items-center justify-center gap-2 cursor-pointer">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i> Añadir Motor al Carrito
+              </button>
+              <a id="gateWhatsAppBtn" href="https://wa.me/584121089607?text=Hola%20Inmosec,%20solicito%20cotizaci%C3%B3n%20para%20Motor%20Corredizo%20600Kg%20($320.00)%20en%20Maracaibo" target="_blank" class="w-full bg-slate-900 hover:bg-slate-800 border border-emerald-500/50 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-sm">
+                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i> Cotizar este Motor por WhatsApp
+              </a>
+              <span class="text-[10px] text-slate-500 text-center block">
+                Inspección en sitio y medición de portón sin costo en Maracaibo y San Francisco.
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
 
   <!-- CATÁLOGO PRINCIPAL Y E-COMMERCE -->
   <section id="catalogo" class="py-12 bg-brand-dark flex-grow">
@@ -2194,516 +2698,9 @@
     </div>
   </section>
 
-  <!-- ======================================================== -->
-  <!-- CENTRO DE COTIZACIÓN INTELIGENTE UNIFICADO (PESTAÑAS) -->
-  <!-- ======================================================== -->
-  <section id="centro-cotizacion" class="py-16 sm:py-20 bg-slate-950 border-t border-b border-slate-800/80 relative overflow-hidden scroll-mt-24">
-    <div class="absolute inset-0 bg-radial-at-c from-cyan-950/20 via-transparent to-transparent pointer-events-none"></div>
-
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      
-      <!-- Encabezado Unificado de la Sección -->
-      <div class="text-center max-w-3xl mx-auto mb-8">
-        <span class="inline-flex items-center gap-1.5 bg-cyan-950/80 text-brand-cyan text-xs font-mono font-bold px-3.5 py-1 rounded-full border border-cyan-500/30 uppercase tracking-wider mb-3 shadow-sm">
-          <i data-lucide="calculator" class="w-3.5 h-3.5"></i> Centro de Cotización Instantánea
-        </span>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
-          Calcula tu Seguridad en Segundos
-        </h2>
-        <p class="text-sm sm:text-base text-slate-300 mt-2.5">
-          Selecciona el sistema que deseas instalar y obtén un presupuesto estimado llave en mano en Maracaibo y San Francisco.
-        </p>
-      </div>
-
-      <!-- Barra de Pestañas Interactivas (3 en 1) -->
-      <div id="quoteCenterTabs" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10 bg-brand-card/90 border border-slate-800 p-2 rounded-2xl max-w-2xl mx-auto shadow-xl">
-        <button type="button" onclick="switchQuoteTab('cctv')" data-quote-tab="cctv" class="quote-tab-btn flex-1 min-w-[140px] py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer bg-gradient-to-r from-brand-blue to-brand-cyan text-slate-950 shadow-lg shadow-cyan-500/20">
-          <i data-lucide="video" class="quote-tab-icon w-4 h-4 text-slate-950 shrink-0"></i>
-          <span>Cámaras CCTV</span>
-        </button>
-        <button type="button" onclick="switchQuoteTab('cercos')" data-quote-tab="cercos" class="quote-tab-btn flex-1 min-w-[140px] py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer text-slate-300 hover:text-white hover:bg-slate-800/70">
-          <i data-lucide="zap" class="quote-tab-icon w-4 h-4 text-yellow-400 shrink-0"></i>
-          <span>Cerco Eléctrico</span>
-        </button>
-        <button type="button" onclick="switchQuoteTab('porton')" data-quote-tab="porton" class="quote-tab-btn flex-1 min-w-[140px] py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer text-slate-300 hover:text-white hover:bg-slate-800/70">
-          <i data-lucide="sliders" class="quote-tab-icon w-4 h-4 text-emerald-400 shrink-0"></i>
-          <span>Portón Automático</span>
-        </button>
-      </div>
-
-      <!-- PANEL 1: COTIZADOR CCTV -->
-      <div id="quotePanel-cctv" class="quote-panel quote-panel-active">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
-        <!-- Controles Interactivos (Columna Izquierda 7 cols) -->
-        <div class="lg:col-span-7 space-y-6">
-          
-          <!-- Paso 1: Tipo de Propiedad -->
-          <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-lg">
-            <div class="flex items-center gap-2 mb-3">
-              <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-brand-cyan text-xs font-mono font-bold flex items-center justify-center">1</span>
-              <h4 class="text-sm sm:text-base font-bold text-white">¿Qué espacio deseas proteger?</h4>
-            </div>
-            <div class="grid grid-cols-3 gap-2.5" id="cctvPropertyOptions">
-              <button type="button" onclick="selectCctvProp('hogar')" data-prop="hogar" class="cctv-prop-btn p-3 rounded-xl text-left transition-all flex flex-col gap-1 cursor-pointer border-2 border-cyan-500 bg-cyan-950 text-white shadow-lg shadow-cyan-950/50 ring-2 ring-cyan-500/30">
-                <div class="flex items-center justify-between pointer-events-none">
-                  <i data-lucide="home" class="w-4 h-4 text-brand-cyan"></i>
-                  <span class="cctv-check text-brand-cyan text-xs font-bold">✓</span>
-                </div>
-                <span class="text-xs font-bold text-white pointer-events-none">Hogar / Quinta</span>
-                <span class="text-[10px] text-slate-300 pointer-events-none">Residencial</span>
-              </button>
-              <button type="button" onclick="selectCctvProp('negocio')" data-prop="negocio" class="cctv-prop-btn p-3 rounded-xl text-left transition-all flex flex-col gap-1 cursor-pointer border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-slate-400">
-                <div class="flex items-center justify-between pointer-events-none">
-                  <i data-lucide="store" class="w-4 h-4 text-slate-400"></i>
-                  <span class="cctv-check text-brand-cyan text-xs font-bold hidden">✓</span>
-                </div>
-                <span class="text-xs font-bold text-slate-200 pointer-events-none">Local / Oficina</span>
-                <span class="text-[10px] text-slate-500 pointer-events-none">Comercial</span>
-              </button>
-              <button type="button" onclick="selectCctvProp('galpon')" data-prop="galpon" class="cctv-prop-btn p-3 rounded-xl text-left transition-all flex flex-col gap-1 cursor-pointer border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-slate-400">
-                <div class="flex items-center justify-between pointer-events-none">
-                  <i data-lucide="warehouse" class="w-4 h-4 text-slate-400"></i>
-                  <span class="cctv-check text-brand-cyan text-xs font-bold hidden">✓</span>
-                </div>
-                <span class="text-xs font-bold text-slate-200 pointer-events-none">Galpón / Finca</span>
-                <span class="text-[10px] text-slate-500 pointer-events-none">Industrial</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Paso 2: Cantidad de Cámaras -->
-          <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-lg">
-            <div class="flex items-center justify-between mb-3">
-              <div class="flex items-center gap-2">
-                <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-brand-cyan text-xs font-mono font-bold flex items-center justify-center">2</span>
-                <h4 class="text-sm sm:text-base font-bold text-white">Cantidad de Puntos de Vigilancia</h4>
-              </div>
-              <span class="text-[11px] text-brand-cyan font-mono" id="cctvCameraCountLabel">4 Cámaras seleccionadas</span>
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="cctvCamerasOptions">
-              <button type="button" onclick="selectCctvCameras(2)" data-cameras="2" class="cctv-cam-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-center transition-all cursor-pointer">
-                <span class="block text-lg font-black text-slate-200 font-mono pointer-events-none">2</span>
-                <span class="block text-[11px] text-slate-300 font-semibold pointer-events-none">Cámaras</span>
-                <span class="block text-[10px] text-slate-500 mt-0.5 pointer-events-none">Accesos clave</span>
-              </button>
-              <button type="button" onclick="selectCctvCameras(4)" data-cameras="4" class="cctv-cam-btn p-3 rounded-xl border-2 border-cyan-500 bg-cyan-950 text-center transition-all cursor-pointer relative shadow-lg shadow-cyan-950/50 ring-2 ring-cyan-500/30">
-                <span class="absolute -top-2 left-1/2 -translate-x-1/2 bg-cyan-500 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full uppercase pointer-events-none">Popular</span>
-                <span class="block text-lg font-black text-white font-mono pointer-events-none">4</span>
-                <span class="block text-[11px] text-white font-semibold pointer-events-none">Cámaras</span>
-                <span class="block text-[10px] text-cyan-200 mt-0.5 pointer-events-none">Perímetro base</span>
-              </button>
-              <button type="button" onclick="selectCctvCameras(8)" data-cameras="8" class="cctv-cam-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-center transition-all cursor-pointer">
-                <span class="block text-lg font-black text-slate-200 font-mono pointer-events-none">8</span>
-                <span class="block text-[11px] text-slate-300 font-semibold pointer-events-none">Cámaras</span>
-                <span class="block text-[10px] text-slate-500 mt-0.5 pointer-events-none">Cobertura total</span>
-              </button>
-              <button type="button" onclick="selectCctvCameras(16)" data-cameras="16" class="cctv-cam-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-center transition-all cursor-pointer">
-                <span class="block text-lg font-black text-slate-200 font-mono pointer-events-none">16</span>
-                <span class="block text-[11px] text-slate-300 font-semibold pointer-events-none">Cámaras</span>
-                <span class="block text-[10px] text-slate-500 mt-0.5 pointer-events-none">Corporativo</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Paso 3: Tecnología y Visión Nocturna -->
-          <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-lg">
-            <div class="flex items-center gap-2 mb-3">
-              <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-brand-cyan text-xs font-mono font-bold flex items-center justify-center">3</span>
-              <h4 class="text-sm sm:text-base font-bold text-white">Tipo de Visión y Tecnología</h4>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="cctvTechOptions">
-              <button type="button" onclick="selectCctvTech('fhd')" data-tech="fhd" class="cctv-tech-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-left transition-all cursor-pointer">
-                <div class="flex items-center justify-between pointer-events-none">
-                  <div class="flex items-center gap-1.5 text-xs font-bold text-slate-200">
-                    <i data-lucide="eye" class="w-4 h-4 text-slate-400"></i> Full HD 1080p
-                  </div>
-                  <span class="cctv-check text-brand-cyan text-xs font-bold hidden">✓</span>
-                </div>
-                <p class="text-[11px] text-slate-400 mt-1 pointer-events-none">Infrarrojo nítido hasta 20m en oscuridad.</p>
-              </button>
-              <button type="button" onclick="selectCctvTech('colorvu')" data-tech="colorvu" class="cctv-tech-btn p-3 rounded-xl border-2 border-cyan-500 bg-cyan-950 text-left transition-all cursor-pointer relative shadow-lg shadow-cyan-950/50 ring-2 ring-cyan-500/30">
-                <span class="absolute -top-2 right-2 bg-emerald-500 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full uppercase pointer-events-none">Recomendado</span>
-                <div class="flex items-center justify-between pointer-events-none">
-                  <div class="flex items-center gap-1.5 text-xs font-bold text-white">
-                    <i data-lucide="sun" class="w-4 h-4 text-amber-400"></i> Full Color 24/7
-                  </div>
-                  <span class="cctv-check text-brand-cyan text-xs font-bold">✓</span>
-                </div>
-                <p class="text-[11px] text-slate-200 mt-1 pointer-events-none">Imágenes a todo color en noche total y luz disuasiva.</p>
-              </button>
-              <button type="button" onclick="selectCctvTech('ptz')" data-tech="ptz" class="cctv-tech-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-left transition-all cursor-pointer">
-                <div class="flex items-center justify-between pointer-events-none">
-                  <div class="flex items-center gap-1.5 text-xs font-bold text-slate-200">
-                    <i data-lucide="rotate-cw" class="w-4 h-4 text-brand-cyan"></i> Híbrido PTZ 360°
-                  </div>
-                  <span class="cctv-check text-brand-cyan text-xs font-bold hidden">✓</span>
-                </div>
-                <p class="text-[11px] text-slate-400 mt-1 pointer-events-none">Fijas + 1 Domo robótico 360° desde el celular.</p>
-              </button>
-            </div>
-          </div>
-
-          <!-- Paso 4: Capacidad de Grabación (Disco Duro) -->
-          <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-lg">
-            <div class="flex items-center justify-between mb-3">
-              <div class="flex items-center gap-2">
-                <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-brand-cyan text-xs font-mono font-bold flex items-center justify-center">4</span>
-                <h4 class="text-sm sm:text-base font-bold text-white">Almacenamiento y Grabación</h4>
-              </div>
-              <span class="text-[11px] text-slate-400 font-mono">Discos Grado Vigilancia</span>
-            </div>
-            <div class="grid grid-cols-3 gap-2.5" id="cctvStorageOptions">
-              <button type="button" onclick="selectCctvStorage('500gb')" data-storage="500gb" class="cctv-storage-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-center transition-all cursor-pointer">
-                <span class="block text-sm font-bold text-slate-200 font-mono pointer-events-none">500 GB</span>
-                <span class="block text-[10px] text-slate-400 mt-0.5 pointer-events-none">~15 días</span>
-              </button>
-              <button type="button" onclick="selectCctvStorage('1tb')" data-storage="1tb" class="cctv-storage-btn p-3 rounded-xl border-2 border-cyan-500 bg-cyan-950 text-center transition-all cursor-pointer shadow-lg shadow-cyan-950/50 ring-2 ring-cyan-500/30">
-                <span class="block text-sm font-bold text-white font-mono pointer-events-none">1 TB</span>
-                <span class="block text-[10px] text-cyan-200 mt-0.5 pointer-events-none">~30 días</span>
-              </button>
-              <button type="button" onclick="selectCctvStorage('2tb')" data-storage="2tb" class="cctv-storage-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-700 text-center transition-all cursor-pointer">
-                <span class="block text-sm font-bold text-slate-200 font-mono pointer-events-none">2 TB</span>
-                <span class="block text-[10px] text-slate-400 mt-0.5 pointer-events-none">~60 días</span>
-              </button>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Tarjeta de Resumen y Presupuesto Dinámico (Columna Derecha 5 cols) -->
-        <div class="lg:col-span-5 lg:sticky lg:top-24">
-          <div class="bg-gradient-to-b from-brand-card to-slate-950 border-2 border-cyan-500/40 rounded-2xl p-6 sm:p-7 shadow-2xl shadow-cyan-950/50 space-y-5">
-            
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-              <div>
-                <span class="text-xs text-brand-cyan font-mono font-bold tracking-wider uppercase">Presupuesto Estimado</span>
-                <h3 class="text-lg font-black text-white mt-0.5" id="cctvSummaryTitle">Kit 4 Cámaras Full Color 24/7 (Residencial)</h3>
-              </div>
-              <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700 overflow-hidden shrink-0">
-                <img id="cctvSummaryImg" src="assets/post_4.jpg" alt="Kit Cámaras CCTV" class="w-full h-full object-cover">
-              </div>
-            </div>
-
-            <!-- Desglose de Características Incluidas -->
-            <div class="space-y-2.5 text-xs text-slate-300">
-              <div class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                <span id="cctvDetailCameras"><strong class="text-white">4 Cámaras</strong> con visión a todo color 24/7 día y noche.</span>
-              </div>
-              <div class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                <span id="cctvDetailStorage">DVR Pentahíbrido + <strong class="text-white">Disco Duro 1 TB</strong> para ~30 días continuos.</span>
-              </div>
-              <div class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                <span>Fuente de poder centralizada regulada con protección eléctrica.</span>
-              </div>
-              <div class="flex items-start gap-2">
-                <i data-lucide="shield-check" class="w-4 h-4 text-brand-cyan shrink-0 mt-0.5"></i>
-                <span class="text-slate-200"><strong>Estándar Inmosec:</strong> Canalización en tubería metálica y cajetines estancos contra lluvia.</span>
-              </div>
-              <div class="flex items-start gap-2">
-                <i data-lucide="smartphone" class="w-4 h-4 text-brand-cyan shrink-0 mt-0.5"></i>
-                <span>Configuración de visualización remota en tiempo real en todos tus celulares (<strong>100% GRATIS</strong>).</span>
-              </div>
-              <div class="flex items-start gap-2 text-brand-cyan">
-                <i data-lucide="zap" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
-                <span>Instalación Técnica Express: <strong class="text-white">24 a 48 horas hábiles</strong> en Maracaibo y San Francisco.</span>
-              </div>
-            </div>
-
-            <!-- Desglose de Transparencia Llave en Mano -->
-            <div class="pt-4 border-t border-slate-800 space-y-3">
-              <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 space-y-2 text-xs font-mono">
-                <div class="flex items-center justify-between text-slate-300">
-                  <span class="flex items-center gap-1.5"><i data-lucide="package" class="w-3.5 h-3.5 text-brand-cyan"></i> Equipos y Suministros:</span>
-                  <span id="cctvEquipPrice" class="text-white font-bold">$210.00</span>
-                </div>
-                <div class="flex items-center justify-between text-slate-300">
-                  <span class="flex items-center gap-1.5"><i data-lucide="wrench" class="w-3.5 h-3.5 text-emerald-400"></i> Instalación y Configuración:</span>
-                  <span id="cctvLaborPrice" class="text-emerald-400 font-bold">$90.00</span>
-                </div>
-                <div class="border-t border-slate-800/80 pt-2 flex items-baseline justify-between text-white">
-                  <div>
-                    <span class="text-xs font-bold text-slate-200">Total Llave en Mano:</span>
-                    <span class="block text-[10px] text-slate-400 font-sans mt-0.5">Sin recargos ocultos</span>
-                  </div>
-                  <span id="cctvTotalPrice" class="text-2xl sm:text-3xl font-black text-brand-cyan font-mono">$300.00</span>
-                </div>
-              </div>
-
-              <div class="space-y-2.5">
-                <button type="button" onclick="addCurrentCctvKitToCart()" id="cctvAddToCartBtn" class="w-full bg-gradient-to-r from-brand-blue to-brand-cyan hover:from-cyan-500 hover:to-blue-600 text-slate-950 font-black py-3 rounded-xl transition-all shadow-lg active:scale-95 text-sm flex items-center justify-center gap-2 cursor-pointer">
-                  <i data-lucide="plus-circle" class="w-4 h-4"></i> Añadir este Kit al Carrito
-                </button>
-                <a id="cctvWhatsAppQuoteBtn" href="https://wa.me/584121089607" target="_blank" class="w-full bg-slate-900 hover:bg-slate-800 border border-emerald-500/50 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 font-bold py-2.5 rounded-xl transition-all text-xs flex items-center justify-center gap-2 shadow-sm">
-                  <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i> Cotizar Kit Personalizado en WhatsApp
-                </a>
-              </div>
-            </div>
-
-            <!-- Garantía y Visita Gratis -->
-            <div class="bg-cyan-950/40 border border-cyan-500/20 rounded-xl p-3 text-center">
-              <p class="text-[11px] text-cyan-200 font-medium">
-                ⚡ <strong>Inspección y Diagnóstico en Sitio 100% GRATIS</strong> en Maracaibo.
-              </p>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-      </div>
-
-      <!-- PANEL 2: CALCULADORA RÁPIDA DE CERCOS ELÉCTRICOS (SLIDER INTERACTIVO) -->
-      <div id="quotePanel-cercos" class="quote-panel hidden">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-          <!-- Controles de Metraje (Columna Izquierda 7 cols) -->
-          <div class="lg:col-span-7 bg-slate-950/80 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl space-y-6">
-            <div>
-              <span class="inline-flex items-center gap-1.5 bg-yellow-950/60 text-yellow-400 text-[11px] font-mono font-bold px-3 py-1 rounded-full border border-yellow-500/30 uppercase tracking-wider mb-3">
-                <i data-lucide="zap" class="w-3.5 h-3.5"></i> Perímetro Alto Voltaje Linseg
-              </span>
-              <h3 class="text-xl sm:text-2xl font-black text-white">Calcula tu Cerco Eléctrico Linseg</h3>
-              <p class="text-slate-400 text-xs sm:text-sm mt-1.5 leading-relaxed">
-                Desliza el control o ingresa los metros lineales de tu perímetro en Maracaibo para calcular al instante equipos e instalación completa.
-              </p>
-            </div>
-
-            <!-- Slider + Input Numérico Sincronizado -->
-            <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <label for="fenceMetersRange" class="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider">
-                  Longitud del Perímetro
-                </label>
-                <div class="flex items-center gap-2">
-                  <input type="number" id="fenceMeters" value="30" min="5" max="500" class="w-24 bg-slate-950 border border-cyan-500/50 text-brand-cyan font-mono font-black text-lg px-3 py-1.5 rounded-xl text-center focus:outline-none focus:border-brand-cyan">
-                  <span class="text-xs font-semibold text-slate-300">metros</span>
-                </div>
-              </div>
-
-              <input type="range" id="fenceMetersRange" min="10" max="200" step="1" value="30" class="inmosec-range w-full cursor-pointer" aria-label="Metros lineales del cerco eléctrico">
-
-              <div class="flex justify-between text-[10px] font-mono text-slate-500">
-                <span>10m (Frente)</span>
-                <span>100m (Quinta)</span>
-                <span>200m+ (Galpón)</span>
-              </div>
-
-              <!-- Presets Rápidos -->
-              <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center gap-2">
-                <span class="text-[11px] text-slate-400 mr-1">Medidas comunes:</span>
-                <button type="button" onclick="setFenceMeters(15)" data-fence-preset="15" class="fence-preset-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition-all cursor-pointer bg-slate-900 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white">15m</button>
-                <button type="button" onclick="setFenceMeters(30)" data-fence-preset="30" class="fence-preset-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition-all cursor-pointer bg-cyan-950 text-brand-cyan border-cyan-500 shadow-sm">30m</button>
-                <button type="button" onclick="setFenceMeters(50)" data-fence-preset="50" class="fence-preset-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition-all cursor-pointer bg-slate-900 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white">50m</button>
-                <button type="button" onclick="setFenceMeters(80)" data-fence-preset="80" class="fence-preset-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition-all cursor-pointer bg-slate-900 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white">80m</button>
-                <button type="button" onclick="setFenceMeters(120)" data-fence-preset="120" class="fence-preset-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition-all cursor-pointer bg-slate-900 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white">120m</button>
-              </div>
-            </div>
-
-            <!-- Incluye Detalles Técnicos -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-300">
-              <div class="flex items-center gap-2 bg-slate-900/50 border border-slate-800/80 rounded-xl px-3.5 py-2.5">
-                <i data-lucide="cpu" class="w-4 h-4 text-brand-cyan shrink-0"></i>
-                <span>Energizador Linseg 10.000V c/ control</span>
-              </div>
-              <div class="flex items-center gap-2 bg-slate-900/50 border border-slate-800/80 rounded-xl px-3.5 py-2.5">
-                <i data-lucide="battery-charging" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-                <span>Batería 12V anti-apagones + Sirena 30W</span>
-              </div>
-              <div class="flex items-center gap-2 bg-slate-900/50 border border-slate-800/80 rounded-xl px-3.5 py-2.5">
-                <i data-lucide="shield-check" class="w-4 h-4 text-amber-400 shrink-0"></i>
-                <span id="fencePostsCount">~11 postes incluidos (cada 3m)</span>
-              </div>
-              <div class="flex items-center gap-2 bg-slate-900/50 border border-slate-800/80 rounded-xl px-3.5 py-2.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-cyan shrink-0"></i>
-                <span>Aisladores UV y letreros reglamentarios</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tarjeta Resumen Cerco (Columna Derecha 5 cols) -->
-          <div class="lg:col-span-5 lg:sticky lg:top-24">
-            <div class="bg-gradient-to-b from-brand-card to-slate-950 border-2 border-cyan-500/40 rounded-2xl p-6 sm:p-7 shadow-2xl shadow-cyan-950/50 space-y-5">
-              <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-                <div>
-                  <span class="text-xs text-brand-cyan font-mono font-bold tracking-wider uppercase">Presupuesto Estimado</span>
-                  <h4 class="text-lg font-black text-white mt-0.5">Cerco Eléctrico Linseg</h4>
-                </div>
-                <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700 overflow-hidden shrink-0">
-                  <img src="assets/post_5.jpg" alt="Cerco Eléctrico Linseg" class="w-full h-full object-cover">
-                </div>
-              </div>
-
-              <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 space-y-2 text-xs font-mono">
-                <div class="flex items-center justify-between text-slate-300">
-                  <span>Kit Energizador + Batería + Sirena:</span>
-                  <span class="text-white font-bold">$150.00</span>
-                </div>
-                <div class="flex items-center justify-between text-slate-300">
-                  <span id="fenceMetersCostLabel">Metraje (30m × $6.50):</span>
-                  <span id="fenceMetersCost" class="text-emerald-400 font-bold">$195.00</span>
-                </div>
-                <div class="border-t border-slate-800/80 pt-2 flex items-baseline justify-between text-white">
-                  <div>
-                    <span class="text-xs font-bold text-slate-200">Total Llave en Mano:</span>
-                    <span class="block text-[10px] text-slate-400 font-sans mt-0.5">Instalación y pruebas incluidas</span>
-                  </div>
-                  <span id="fenceEstimatedPrice" class="text-2xl sm:text-3xl font-black text-brand-cyan font-mono">$345.00</span>
-                </div>
-              </div>
-
-              <div class="space-y-2.5">
-                <button id="addFenceToCartBtn" type="button" class="w-full bg-gradient-to-r from-brand-blue to-brand-cyan hover:from-cyan-500 hover:to-blue-600 text-slate-950 font-black py-3 rounded-xl transition-all shadow-lg active:scale-95 text-sm flex items-center justify-center gap-2 cursor-pointer">
-                  <i data-lucide="plus-circle" class="w-4 h-4"></i> Añadir Cerco al Carrito
-                </button>
-                <a id="fenceWhatsAppBtn" href="https://wa.me/584121089607?text=Hola%20Inmosec,%20calcul%C3%A9%20un%20cerco%20el%C3%A9ctrico%20Linseg%20de%2030%20metros%20lineales%20($345.00).%20Deseo%20coordinar%20la%20inspecci%C3%B3n%20t%C3%A9cnica%20gratuita%20en%20mi%20propiedad." target="_blank" class="w-full bg-slate-900 hover:bg-slate-800 border border-emerald-500/50 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 font-bold py-2.5 rounded-xl transition-all text-xs flex items-center justify-center gap-2 shadow-sm">
-                  <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i> <span>Cotizar estos <span id="fenceMetersBtnTxt">30</span>m por WhatsApp</span>
-                </a>
-              </div>
-
-              <div class="bg-cyan-950/40 border border-cyan-500/20 rounded-xl p-3 text-center">
-                <p class="text-[11px] text-cyan-200 font-medium">
-                  ⚡ <strong>Medición exacta e inspección gratis</strong> en Maracaibo y San Francisco.
-                </p>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- PANEL 3: COTIZADOR GUIADO PARA MOTORES DE PORTÓN ELÉCTRICO -->
-      <div id="quotePanel-porton" class="quote-panel hidden">
-        <div class="bg-gradient-to-r from-brand-card via-slate-900 to-brand-card border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
-          <!-- Controles de Configuración -->
-          <div class="lg:col-span-7 space-y-6">
-            
-            <!-- Paso 1: Tipo de Portón -->
-            <div>
-              <label class="block text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-2.5">
-                Paso 1: Tipo de Apertura
-              </label>
-              <div class="grid grid-cols-2 gap-3" id="gateTypeSelector">
-                <button type="button" onclick="selectGateType('corredizo')" id="gateTypeCorredizo" class="gate-type-btn p-4 rounded-2xl border transition-all flex flex-col items-center gap-2 text-center bg-cyan-950/60 border-cyan-500/80 text-white shadow-lg shadow-cyan-950/40">
-                  <i data-lucide="arrow-left-right" class="w-6 h-6 text-brand-cyan"></i>
-                  <span class="text-xs font-bold block">Corredizo / Deslizante</span>
-                  <span class="text-[10px] text-slate-400">Riel horizontal sobre el piso</span>
-                </button>
-                <button type="button" onclick="selectGateType('batiente')" id="gateTypeBatiente" class="gate-type-btn p-4 rounded-2xl border transition-all flex flex-col items-center gap-2 text-center bg-slate-950/80 border-slate-800 hover:border-slate-700 text-slate-300">
-                  <i data-lucide="split" class="w-6 h-6 text-slate-400"></i>
-                  <span class="text-xs font-bold block">Batiente (1 o 2 Hojas)</span>
-                  <span class="text-[10px] text-slate-400">Apertura angular hacia adentro</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Paso 2: Peso y Uso -->
-            <div>
-              <label class="block text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-2.5">
-                Paso 2: Peso Estimado y Nivel de Uso
-              </label>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="gateWeightSelector">
-                <button type="button" onclick="selectGateWeight('400')" id="gateWeight400" class="gate-weight-btn p-3 rounded-xl border text-center transition-all bg-slate-950/80 border-slate-800 hover:border-slate-700 text-slate-300 text-xs">
-                  <span class="font-bold block text-white">Liviano (400 Kg)</span>
-                  <span class="text-[10px] text-slate-400">Casa estándar / 1 auto</span>
-                </button>
-                <button type="button" onclick="selectGateWeight('600')" id="gateWeight600" class="gate-weight-btn p-3 rounded-xl border text-center transition-all bg-cyan-950/60 border-cyan-500/80 text-white text-xs shadow-md">
-                  <span class="font-bold block text-white">Medio (600-800 Kg)</span>
-                  <span class="text-[10px] text-cyan-300">Quinta / Alto tráfico</span>
-                </button>
-                <button type="button" onclick="selectGateWeight('1200')" id="gateWeight1200" class="gate-weight-btn p-3 rounded-xl border text-center transition-all bg-slate-950/80 border-slate-800 hover:border-slate-700 text-slate-300 text-xs">
-                  <span class="font-bold block text-white">Pesado (1200+ Kg)</span>
-                  <span class="text-[10px] text-slate-400">Condominio / Industrial</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Beneficios incluidos -->
-            <div class="pt-3 border-t border-slate-800/80 grid grid-cols-2 gap-2 text-[11px] text-slate-300">
-              <div class="flex items-center gap-1.5">
-                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
-                <span>2 Controles remotos incluidos</span>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
-                <span>Llave de destrabe ante apagones</span>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
-                <span>Cremalleras / Brazos certificados</span>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
-                <span>12 Meses de garantía por escrito</span>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Resultado y Cotización Instantánea -->
-          <div class="lg:col-span-5 bg-slate-950/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between shadow-xl">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="bg-cyan-950 text-brand-cyan border border-cyan-500/40 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full uppercase" id="gateResultBadge">
-                  Recomendado Zulia
-                </span>
-                <span class="text-[10px] text-slate-400 font-mono">Llave en Mano</span>
-              </div>
-
-              <div class="flex items-center gap-4">
-                <div class="w-20 h-20 rounded-xl overflow-hidden bg-slate-900 border border-slate-700 shrink-0">
-                  <img id="gateResultImg" src="assets/motor_corredizo.jpg" alt="Motor recomendado" class="w-full h-full object-cover">
-                </div>
-                <div>
-                  <h4 class="text-base font-bold text-white leading-snug" id="gateResultTitle">
-                    Motor Corredizo 600Kg Uso Continuo
-                  </h4>
-                  <p class="text-[11px] text-slate-400 mt-1" id="gateResultDesc">
-                    Apertura suave y potente para residencias, quintas y comercios.
-                  </p>
-                </div>
-              </div>
-
-              <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 flex items-center justify-between font-mono">
-                <div>
-                  <span class="text-[10px] text-slate-500 block uppercase">Inversión Llave en Mano</span>
-                  <span class="text-2xl font-black text-white" id="gateResultPrice">$320.00</span>
-                </div>
-                <div class="text-right text-[11px] text-emerald-400">
-                  <span>Mano de obra y</span><br>
-                  <span class="font-bold">calibración incluida</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="mt-5 space-y-2.5">
-              <button type="button" onclick="addCurrentGateToCart()" id="gateAddToCartBtn" class="w-full bg-gradient-to-r from-brand-blue to-brand-cyan hover:from-cyan-500 hover:to-blue-600 text-slate-950 font-black py-3 rounded-xl transition-all shadow-lg active:scale-95 text-sm flex items-center justify-center gap-2 cursor-pointer">
-                <i data-lucide="plus-circle" class="w-4 h-4"></i> Añadir Motor al Carrito
-              </button>
-              <a id="gateWhatsAppBtn" href="https://wa.me/584121089607?text=Hola%20Inmosec,%20solicito%20cotizaci%C3%B3n%20para%20Motor%20Corredizo%20600Kg%20($320.00)%20en%20Maracaibo" target="_blank" class="w-full bg-slate-900 hover:bg-slate-800 border border-emerald-500/50 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-sm">
-                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i> Cotizar este Motor por WhatsApp
-              </a>
-              <span class="text-[10px] text-slate-500 text-center block">
-                Inspección en sitio y medición de portón sin costo en Maracaibo y San Francisco.
-              </span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-      </div>
-    </div>
-  </section>
-
-
   <!-- SECCIÓN DE PREGUNTAS FRECUENTES (FAQ INTERACTIVO) -->
   <!-- ======================================================== -->
-  <section id="faq" class="py-20 bg-brand-navy border-t border-b border-slate-800 relative overflow-hidden">
+  <section id="faq" class="py-20 bg-slate-950 border-t border-b border-slate-800 relative overflow-hidden">
     <div class="absolute inset-0 bg-radial-at-c from-cyan-950/20 via-transparent to-transparent pointer-events-none"></div>
 
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
