@@ -64,6 +64,70 @@
     .logo-inmo-cap {
       font-size: 1.285em;
       line-height: 1;
+      transition: color 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .logo-sec-black {
+      color: #05070b;
+      -webkit-text-stroke: 0.045em rgba(203, 213, 225, 0.62);
+      paint-order: stroke fill;
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.32), 0 4px 10px rgba(0, 0, 0, 0.9);
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .logo-ca-accent {
+      transition: color 0.45s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .inmosec-title-fx {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .inmosec-title-fx::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2.5px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, transparent 0%, #00b4d8 25%, #38bdf8 50%, #0284c7 75%, transparent 100%);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
+      transform: scaleX(0);
+      transform-origin: center;
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    .inmosec-title-fx .logo-sheen {
+      position: absolute;
+      inset: -4px -20%;
+      background: linear-gradient(110deg, transparent 35%, rgba(186, 230, 253, 0.42) 50%, transparent 65%);
+      transform: translateX(-120%);
+      pointer-events: none;
+    }
+    .inmosec-title-fx:hover {
+      transform: translateY(-2px) scale(1.025);
+      letter-spacing: 0.055em;
+    }
+    .inmosec-title-fx:hover::after {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+    .inmosec-title-fx:hover .logo-sheen {
+      transform: translateX(120%);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .inmosec-title-fx:hover .logo-inmo-cap {
+      color: #38bdf8;
+      filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.75));
+    }
+    .inmosec-title-fx:hover .logo-sec-black {
+      color: #020306;
+      -webkit-text-stroke: 0.055em rgba(56, 189, 248, 0.98);
+      text-shadow: 0 0 22px rgba(34, 211, 238, 0.8), 0 4px 14px rgba(0, 0, 0, 0.95);
+    }
+    .inmosec-title-fx:hover .logo-ca-accent {
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.55);
     }
     body {
       background-color: #03060d;
@@ -256,8 +320,8 @@
 
           <div class="text-center sm:text-left">
             <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
-              <span class="text-2xl sm:text-4xl md:text-5xl font-logo tracking-[0.03em] drop-shadow-md select-none" aria-label="INMOSEC C.A.">
-                <span class="whitespace-nowrap"><span class="text-[#00b4d8] logo-inmo-cap">ınmo</span><span class="text-white leading-none">SEC</span></span> <span class="text-slate-200 leading-none">C.A.</span>
+              <span class="inmosec-title-fx text-2xl sm:text-4xl md:text-5xl font-logo tracking-[0.03em] drop-shadow-md select-none" aria-label="INMOSEC C.A.">
+                <span class="relative inline-block"><span class="whitespace-nowrap"><span class="text-[#00b4d8] logo-inmo-cap">ınmo</span><span class="logo-sec-black leading-none">SEC</span></span> <span class="text-slate-200 logo-ca-accent leading-none">C.A.</span><span class="absolute inset-0 overflow-hidden pointer-events-none"><span class="logo-sheen"></span></span></span>
               </span>
               <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-cyan-950/80 to-slate-900/90 border border-cyan-500/40 text-brand-cyan text-xs font-mono font-bold uppercase shadow-[0_0_15px_rgba(6,182,212,0.15)]">
                 <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
@@ -321,7 +385,7 @@
         <div class="w-8 h-8 rounded-lg overflow-hidden bg-white p-0.5 border border-slate-700 shrink-0">
           <img src="assets/logo_ig.jpg" alt="Logo Inmosec" class="w-full h-full object-contain">
         </div>
-        <span class="text-xs sm:text-sm font-logo tracking-[0.03em]" aria-label="INMOSEC C.A."><span class="text-[#00b4d8] logo-inmo-cap">ınmo</span><span class="text-white leading-none">SEC</span> <span class="text-slate-200 leading-none">C.A.</span></span>
+        <span class="text-xs sm:text-sm font-logo tracking-[0.03em]" aria-label="INMOSEC C.A."><span class="text-[#00b4d8] logo-inmo-cap">ınmo</span><span class="logo-sec-black leading-none">SEC</span> <span class="text-slate-200 leading-none">C.A.</span></span>
       </a>
 
       <!-- Menús Centrados y Sincronizados con el Recorrido Visual de la Web -->
@@ -2763,7 +2827,7 @@
           <img src="assets/logo_ig.jpg" alt="Logo Inmosec" class="w-full h-full object-contain">
         </div>
         <div>
-          <span class="text-sm font-logo tracking-[0.03em]" aria-label="INMOSEC C.A."><span class="text-[#00b4d8] logo-inmo-cap">ınmo</span><span class="text-white leading-none">SEC</span> <span class="text-slate-200 leading-none">C.A.</span></span>
+          <span class="text-sm font-logo tracking-[0.03em]" aria-label="INMOSEC C.A."><span class="text-[#00b4d8] logo-inmo-cap">ınmo</span><span class="logo-sec-black leading-none">SEC</span> <span class="text-slate-200 leading-none">C.A.</span></span>
           <span class="text-xs text-slate-500 font-mono ml-1.5">• RIF: J-408040522</span>
           <p class="text-[11px] text-slate-400">Instalación, Reparación y Suministro • Maracaibo, Venezuela</p>
         </div>
