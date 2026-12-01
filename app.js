@@ -630,11 +630,22 @@ function showSlide(index) {
 
   dots.forEach((dot, i) => {
     if (i === currentSlide) {
-      dot.className = 'carousel-dot w-7 h-2 rounded-full bg-brand-cyan transition-all';
+      dot.className = 'carousel-dot relative overflow-hidden w-12 h-2.5 rounded-full bg-slate-800 border border-cyan-500/40 transition-all cursor-pointer';
+      dot.innerHTML = '<span class="carousel-dot-fill block w-full h-full bg-gradient-to-r from-brand-blue via-brand-cyan to-emerald-400 rounded-full"></span>';
     } else {
-      dot.className = 'carousel-dot w-2 h-2 rounded-full bg-slate-700 hover:bg-slate-500 transition-all';
+      dot.className = 'carousel-dot w-2.5 h-2.5 rounded-full bg-slate-700 hover:bg-slate-500 transition-all cursor-pointer';
+      dot.innerHTML = '';
     }
   });
+}
+
+function restartCarouselFill() {
+  const activeDot = document.querySelector('.carousel-dot .carousel-dot-fill');
+  if (!activeDot) return;
+  const parent = activeDot.parentElement;
+  parent.innerHTML = '';
+  void parent.offsetWidth;
+  parent.innerHTML = '<span class="carousel-dot-fill block w-full h-full bg-gradient-to-r from-brand-blue via-brand-cyan to-emerald-400 rounded-full"></span>';
 }
 
 function nextSlide() {
@@ -645,8 +656,25 @@ function prevSlide() {
   showSlide(currentSlide - 1);
 }
 
+function setHeroPausedState(paused) {
+  const hero = document.getElementById('heroBanner');
+  const badge = document.getElementById('heroPauseBadge');
+  if (hero) hero.classList.toggle('hero-paused', paused);
+  if (badge) {
+    if (paused) {
+      badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Pausado</span>';
+      badge.className = 'hidden sm:inline-flex items-center gap-1.5 text-[10px] font-mono text-amber-300 bg-amber-950/50 border border-amber-500/30 px-2.5 py-0.5 rounded-full transition-colors';
+    } else {
+      badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-brand-cyan animate-pulse"></span><span>Auto</span>';
+      badge.className = 'hidden sm:inline-flex items-center gap-1.5 text-[10px] font-mono text-slate-400 bg-slate-900/80 border border-slate-800 px-2.5 py-0.5 rounded-full transition-colors';
+    }
+  }
+}
+
 function startCarousel() {
   stopCarousel();
+  setHeroPausedState(false);
+  restartCarouselFill();
   slideInterval = setInterval(nextSlide, ROTATION_SPEED);
 }
 
@@ -655,12 +683,14 @@ function stopCarousel() {
     clearInterval(slideInterval);
     slideInterval = null;
   }
+  setHeroPausedState(true);
 }
 
 function setupCarousel() {
   const prevBtn = document.getElementById('prevSlideBtn');
   const nextBtn = document.getElementById('nextSlideBtn');
   const dots = document.querySelectorAll('.carousel-dot');
+  const heroBanner = document.getElementById('heroBanner');
   const container = document.getElementById('carouselContainer');
 
   if (prevBtn) prevBtn.addEventListener('click', () => { prevSlide(); startCarousel(); });
@@ -668,15 +698,16 @@ function setupCarousel() {
 
   dots.forEach(dot => {
     dot.addEventListener('click', (e) => {
-      const idx = parseInt(e.target.getAttribute('data-slide'));
+      const idx = parseInt(e.currentTarget.getAttribute('data-slide'), 10);
       showSlide(idx);
       startCarousel();
     });
   });
 
-  if (container) {
-    container.addEventListener('mouseenter', stopCarousel);
-    container.addEventListener('mouseleave', startCarousel);
+  const hoverTarget = heroBanner || container;
+  if (hoverTarget) {
+    hoverTarget.addEventListener('mouseenter', stopCarousel);
+    hoverTarget.addEventListener('mouseleave', startCarousel);
   }
 
   showSlide(0);
