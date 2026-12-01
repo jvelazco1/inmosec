@@ -254,9 +254,10 @@ function renderProducts() {
   }
   noResults.classList.add('hidden');
 
-  filtered.forEach(product => {
+  filtered.forEach((product, idx) => {
     const card = document.createElement('div');
-    card.className = 'bg-brand-card border border-slate-800 rounded-2xl overflow-hidden hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-950/20 transition-all flex flex-col group';
+    card.className = 'reveal-item bg-brand-card border border-slate-800 rounded-2xl overflow-hidden hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-950/20 transition-all flex flex-col group';
+    card.style.transitionDelay = `${(idx % 4) * 65}ms`;
 
     const specsHtml = product.specs.map(spec => `
       <li class="flex items-center gap-1.5 text-[11px] text-slate-300">
@@ -318,6 +319,9 @@ function renderProducts() {
   });
 
   lucide.createIcons();
+  if (typeof observeNewReveals === 'function') {
+    observeNewReveals();
+  }
 }
 
 // ==========================================
@@ -1542,6 +1546,172 @@ window.addEventListener('keydown', (e) => {
 });
 
 
+// ==========================================
+// SCROLL-REVEAL Y CONTADORES ANIMADOS
+// ==========================================
+let revealObserver = null;
+let counterObserver = null;
+
+function formatCounterValue(val, decimals, formatType, suffix) {
+  let numStr;
+  if (decimals > 0) {
+    numStr = val.toFixed(decimals);
+  } else {
+    const rounded = Math.round(val);
+    numStr = (formatType === 'dot') ? rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') : String(rounded);
+  }
+  return suffix ? `${numStr}${suffix}` : numStr;
+}
+
+function animateCounterElement(el) {
+  if (el.dataset.counted === '1') return;
+  el.dataset.counted = '1';
+
+  const target = parseFloat(el.getAttribute('data-target') || '0');
+  const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+  const formatType = el.getAttribute('data-format') || '';
+  const suffix = el.getAttribute('data-suffix') || '';
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = formatCounterValue(target, decimals, formatType, suffix);
+    return;
+  }
+
+  const duration = 1050;
+  const start = performance.now();
+
+  function frame(now) {
+    const progress = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = formatCounterValue(target * eased, decimals, formatType, suffix);
+    if (progress < 1) {
+      window.requestAnimationFrame(frame);
+    } else {
+      el.textContent = formatCounterValue(target, decimals, formatType, suffix);
+    }
+  }
+  window.requestAnimationFrame(frame);
+}
+
+function observeNewReveals() {
+  if (!revealObserver) return;
+  const viewH = window.innerHeight || 900;
+  document.querySelectorAll('.reveal-item:not(.reveal-visible)').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < viewH * 0.96) {
+      el.classList.add('reveal-visible');
+    } else {
+      revealObserver.observe(el);
+    }
+  });
+}
+
+function setupScrollRevealAndCounters() {
+  const revealSelectors = [
+    '#emergencias .bg-gradient-to-r',
+    '#packs .text-center',
+    '#packs .grid > div',
+    '#centro-cotizacion .text-center',
+    '#quoteCenterTabs',
+    '#catalogo .flex-col.md\\:flex-row',
+    '#trabajos .flex-col.md\\:flex-row',
+    '#trabajos .grid > div',
+    '#calidad .text-center',
+    '#calidad .grid > div',
+    '#testimonios .text-center',
+    '#testimonios .grid > div',
+    '#nosotros .text-center',
+    '#nosotros .grid > div',
+    '#flujo-operativo .grid > div',
+    '#faq .text-center',
+    '#faqAccordion .faq-item'
+  ];
+
+  revealSelectors.forEach(sel => {
+    document.querySelectorAll(sel).forEach((el, idx) => {
+      if (!el.classList.contains('reveal-item')) {
+        el.classList.add('reveal-item');
+        if (!el.style.transitionDelay && el.parentElement && el.parentElement.classList.contains('grid')) {
+          el.style.transitionDelay = `${(idx % 4) * 70}ms`;
+        }
+      }
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('reveal-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+
+    counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounterElement(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    // Pre-revelar elementos ya en pantalla o por encima del scroll actual antes de activar CSS oculto
+    const viewH = window.innerHeight || 900;
+    document.querySelectorAll('.reveal-item').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < viewH * 0.96) {
+        el.classList.add('reveal-visible');
+      } else {
+        revealObserver.observe(el);
+      }
+    });
+
+    document.querySelectorAll('.stat-counter').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < viewH * 0.98 && rect.bottom > 0) {
+        animateCounterElement(el);
+      } else {
+        counterObserver.observe(el);
+      }
+    });
+
+    document.documentElement.classList.add('reveal-ready');
+
+    let revTick = false;
+    const sweepAboveFold = () => {
+      const vh = window.innerHeight || 900;
+      document.querySelectorAll('.reveal-item:not(.reveal-visible)').forEach(el => {
+        if (el.getBoundingClientRect().top < vh * 0.98) {
+          el.classList.add('reveal-visible');
+          revealObserver.unobserve(el);
+        }
+      });
+      document.querySelectorAll('.stat-counter:not([data-counted="1"])').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 0.98) {
+          animateCounterElement(el);
+          counterObserver.unobserve(el);
+        }
+      });
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!revTick) {
+        window.requestAnimationFrame(() => {
+          sweepAboveFold();
+          revTick = false;
+        });
+        revTick = true;
+      }
+    }, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(sweepAboveFold, 60));
+  } else {
+    document.querySelectorAll('.reveal-item').forEach(el => el.classList.add('reveal-visible'));
+  }
+}
+
 // INICIALIZACIÓN
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
@@ -1552,6 +1722,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateGateQuote();
   setupQuoteCenter();
   setupScrollSpyAndProgress();
+  setupScrollRevealAndCounters();
   setupBackToTop();
   setupCarousel();
 
