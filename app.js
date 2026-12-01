@@ -1283,9 +1283,13 @@ function addCurrentGateToCart() {
 // ==========================================
 // CENTRO DE COTIZACIÓN UNIFICADO (PESTAÑAS)
 // ==========================================
+let currentQuoteTab = 'cctv';
+let updateScrollSpyUI = null;
+
 function switchQuoteTab(tab, shouldScroll = false, instantScroll = false) {
   const validTabs = ['cctv', 'cercos', 'porton'];
   const activeTab = validTabs.includes(tab) ? tab : 'cctv';
+  currentQuoteTab = activeTab;
 
   const tabIconColor = {
     cctv: 'text-brand-cyan',
@@ -1324,12 +1328,114 @@ function switchQuoteTab(tab, shouldScroll = false, instantScroll = false) {
     lucide.createIcons();
   }
 
+  if (typeof updateScrollSpyUI === 'function') {
+    updateScrollSpyUI();
+  }
+
   if (shouldScroll) {
     const section = document.getElementById('centro-cotizacion');
     if (section) {
       section.scrollIntoView({ behavior: instantScroll ? 'instant' : 'smooth', block: 'start' });
     }
   }
+}
+
+// ==========================================
+// SCROLL-SPY Y BARRA DE PROGRESO DE LECTURA
+// ==========================================
+function setupScrollSpyAndProgress() {
+  const progressBar = document.getElementById('scrollProgressBar');
+  const spySectionIds = [
+    'packs',
+    'centro-cotizacion',
+    'catalogo',
+    'trabajos',
+    'calidad',
+    'testimonios',
+    'nosotros',
+    'faq'
+  ];
+
+  const desktopLinks = document.querySelectorAll('.nav-spy-link[data-spy-section]');
+  const mobileLinks = document.querySelectorAll('.mobile-spy-link[data-spy-section]');
+  const mobileContainer = document.getElementById('mobileQuickNav');
+
+  function getActiveSectionId() {
+    const triggerY = 170;
+    let activeId = null;
+
+    // Si estamos al final de la página, resaltar la última sección (FAQ)
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+      return 'faq';
+    }
+
+    for (const id of spySectionIds) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= triggerY && rect.bottom > triggerY) {
+        activeId = id;
+        break;
+      }
+      if (rect.top <= triggerY) {
+        activeId = id;
+      }
+    }
+    return activeId;
+  }
+
+  function update() {
+    if (progressBar) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+      progressBar.style.width = `${pct.toFixed(2)}%`;
+    }
+
+    const activeSection = getActiveSectionId();
+
+    desktopLinks.forEach(link => {
+      const sec = link.getAttribute('data-spy-section');
+      const tab = link.getAttribute('data-spy-tab');
+      const isMatch = activeSection === sec && (!tab || tab === currentQuoteTab);
+      link.classList.toggle('nav-spy-active', isMatch);
+    });
+
+    let activeMobileLink = null;
+    mobileLinks.forEach(link => {
+      const sec = link.getAttribute('data-spy-section');
+      const tab = link.getAttribute('data-spy-tab');
+      const isMatch = activeSection === sec && (!tab || tab === currentQuoteTab);
+      if (isMatch) {
+        link.classList.add('bg-cyan-950/70', 'text-brand-cyan', 'border-cyan-500/40');
+        link.classList.remove('border-transparent');
+        activeMobileLink = link;
+      } else {
+        link.classList.remove('bg-cyan-950/70', 'text-brand-cyan', 'border-cyan-500/40');
+        link.classList.add('border-transparent');
+      }
+    });
+
+    if (activeMobileLink && mobileContainer) {
+      const targetLeft = activeMobileLink.offsetLeft - (mobileContainer.clientWidth / 2) + (activeMobileLink.clientWidth / 2);
+      mobileContainer.scrollLeft = Math.max(0, targetLeft);
+    }
+  }
+
+  updateScrollSpyUI = update;
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        update();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', update, { passive: true });
+  update();
 }
 
 function setupQuoteCenter() {
@@ -1445,6 +1551,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupCctvPlanner();
   updateGateQuote();
   setupQuoteCenter();
+  setupScrollSpyAndProgress();
   setupBackToTop();
   setupCarousel();
 

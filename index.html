@@ -147,6 +147,31 @@
     .hero-slide {
       transition: opacity 0.45s ease-in-out, transform 0.45s ease-in-out;
     }
+    .nav-spy-link {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-spy-link::after {
+      content: '';
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: -5px;
+      height: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #0284c7, #06b6d4);
+      box-shadow: 0 0 8px rgba(6, 182, 212, 0.85);
+      transform: scaleX(0);
+      opacity: 0;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .nav-spy-link.nav-spy-active {
+      color: #06b6d4 !important;
+    }
+    .nav-spy-link.nav-spy-active::after {
+      transform: scaleX(1);
+      opacity: 1;
+    }
     .inmosec-range {
       -webkit-appearance: none;
       appearance: none;
@@ -431,12 +456,12 @@
       <!-- Menús Centrados y Sincronizados con el Recorrido Visual de la Web -->
       <nav class="hidden lg:flex items-center justify-center gap-2 xl:gap-3.5 text-xs font-semibold text-slate-300 flex-1 px-1 whitespace-nowrap">
         <!-- 1. Packs (Primero en el scroll) -->
-        <a href="#packs" class="hover:text-brand-cyan transition-colors flex items-center gap-1 py-1 text-slate-200">
+        <a href="#packs" data-spy-section="packs" class="nav-spy-link hover:text-brand-cyan transition-colors flex items-center gap-1 py-1 text-slate-200">
           <i data-lucide="package-check" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i> Packs
         </a>
 
         <!-- 2. Cotizador CCTV (en 2 líneas) -->
-        <a href="#centro-cotizacion" onclick="switchQuoteTab('cctv', true); return false;" class="hover:text-brand-cyan transition-colors flex items-center gap-1.5 py-1 text-left leading-none group">
+        <a href="#centro-cotizacion" data-spy-section="centro-cotizacion" data-spy-tab="cctv" onclick="switchQuoteTab('cctv', true); return false;" class="nav-spy-link hover:text-brand-cyan transition-colors flex items-center gap-1.5 py-1 text-left leading-none group">
           <i data-lucide="video" class="w-3.5 h-3.5 text-brand-cyan shrink-0"></i>
           <span class="flex flex-col leading-tight">
             <span class="text-[11px] text-slate-400 group-hover:text-cyan-300">Cotizador</span>
@@ -445,37 +470,37 @@
         </a>
 
         <!-- 3. Cercos -->
-        <a href="#centro-cotizacion" onclick="switchQuoteTab('cercos', true); return false;" class="hover:text-brand-cyan transition-colors flex items-center gap-1 py-1">
+        <a href="#centro-cotizacion" data-spy-section="centro-cotizacion" data-spy-tab="cercos" onclick="switchQuoteTab('cercos', true); return false;" class="nav-spy-link hover:text-brand-cyan transition-colors flex items-center gap-1 py-1">
           <i data-lucide="calculator" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i> Cercos
         </a>
 
         <!-- 4. Portones -->
-        <a href="#centro-cotizacion" onclick="switchQuoteTab('porton', true); return false;" class="hover:text-brand-cyan transition-colors flex items-center gap-1 py-1">
+        <a href="#centro-cotizacion" data-spy-section="centro-cotizacion" data-spy-tab="porton" onclick="switchQuoteTab('porton', true); return false;" class="nav-spy-link hover:text-brand-cyan transition-colors flex items-center gap-1 py-1">
           <i data-lucide="sliders" class="w-3.5 h-3.5 text-brand-cyan shrink-0"></i> Portones
         </a>
 
         <!-- 5. Catálogo -->
-        <a href="#catalogo" class="hover:text-brand-cyan transition-colors flex items-center gap-1 py-1">
+        <a href="#catalogo" data-spy-section="catalogo" class="nav-spy-link hover:text-brand-cyan transition-colors flex items-center gap-1 py-1">
           <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i> Catálogo
         </a>
 
         <!-- 6. Trabajos Reales -->
-        <a href="#trabajos" class="hover:text-brand-cyan transition-colors flex items-center gap-1 py-1">
+        <a href="#trabajos" data-spy-section="trabajos" class="nav-spy-link hover:text-brand-cyan transition-colors flex items-center gap-1 py-1">
           <i data-lucide="camera" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i> Trabajos
         </a>
 
         <!-- 7. Calidad -->
-        <a href="#calidad" class="hover:text-brand-cyan transition-colors flex items-center gap-1 py-1">
+        <a href="#calidad" data-spy-section="calidad" class="nav-spy-link hover:text-brand-cyan transition-colors flex items-center gap-1 py-1">
           <i data-lucide="check-check" class="w-3.5 h-3.5 text-brand-cyan shrink-0"></i> Calidad
         </a>
 
         <!-- 8. Testimonios -->
-        <a href="#testimonios" class="hover:text-brand-cyan transition-colors flex items-center gap-1 py-1 text-slate-200">
+        <a href="#testimonios" data-spy-section="testimonios" class="nav-spy-link hover:text-brand-cyan transition-colors flex items-center gap-1 py-1 text-slate-200">
           <i data-lucide="star" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i> Testimonios
         </a>
 
         <!-- 9. Quiénes Somos (en 2 líneas) -->
-        <a href="#nosotros" class="hover:text-brand-cyan transition-colors flex items-center gap-1.5 py-1 text-left leading-none group">
+        <a href="#nosotros" data-spy-section="nosotros" class="nav-spy-link hover:text-brand-cyan transition-colors flex items-center gap-1.5 py-1 text-left leading-none group">
           <i data-lucide="shield-check" class="w-3.5 h-3.5 text-brand-cyan shrink-0"></i>
           <span class="flex flex-col leading-tight">
             <span class="text-[11px] text-slate-400 group-hover:text-cyan-300">Quiénes</span>
@@ -484,7 +509,7 @@
         </a>
 
         <!-- 10. Preguntas -->
-        <a href="#faq" class="hover:text-brand-cyan transition-colors flex items-center gap-1 py-1 pr-2">
+        <a href="#faq" data-spy-section="faq" class="nav-spy-link hover:text-brand-cyan transition-colors flex items-center gap-1 py-1 pr-2">
           <i data-lucide="help-circle" class="w-3.5 h-3.5 text-brand-cyan shrink-0"></i> Preguntas
         </a>
       </nav>
@@ -511,29 +536,34 @@
       </div>
 
     </div>
+    <!-- Barra de Progreso de Lectura (2px) -->
+    <div class="absolute bottom-0 left-0 right-0 h-[2px] bg-slate-900/70 pointer-events-none">
+      <div id="scrollProgressBar" class="h-full w-0 bg-gradient-to-r from-brand-blue via-brand-cyan to-emerald-400 shadow-[0_0_8px_rgba(6,182,212,0.85)] transition-[width] duration-75 ease-out"></div>
+    </div>
   </header>
 
   <!-- Sub-barra de Navegación Rápida Mobile -->
-  <div class="lg:hidden flex items-center gap-3 overflow-x-auto px-4 py-2.5 bg-slate-950/95 border-b border-slate-800 text-xs text-slate-300 font-medium whitespace-nowrap sticky top-[62px] z-20 backdrop-blur-md custom-scrollbar">
-    <a href="#packs" class="text-emerald-400 font-bold flex items-center gap-1.5 bg-emerald-950/50 px-3 py-1 rounded-lg border border-emerald-500/30">
+  <div id="mobileQuickNav" class="lg:hidden flex items-center gap-3 overflow-x-auto px-4 py-2.5 bg-slate-950/95 border-b border-slate-800 text-xs text-slate-300 font-medium whitespace-nowrap sticky top-[62px] z-20 backdrop-blur-md custom-scrollbar">
+    <a href="#packs" data-spy-section="packs" class="mobile-spy-link px-2.5 py-1 rounded-lg border border-transparent text-emerald-400 font-bold flex items-center gap-1.5 transition-all">
       <i data-lucide="package-check" class="w-3.5 h-3.5"></i> Packs
     </a>
-    <a href="#centro-cotizacion" onclick="switchQuoteTab('cctv', true); return false;" class="hover:text-brand-cyan px-2 py-1 flex items-center gap-1 text-brand-cyan font-semibold">
+    <a href="#centro-cotizacion" data-spy-section="centro-cotizacion" data-spy-tab="cctv" onclick="switchQuoteTab('cctv', true); return false;" class="mobile-spy-link px-2.5 py-1 rounded-lg border border-transparent hover:text-brand-cyan flex items-center gap-1 text-brand-cyan font-semibold transition-all">
       <i data-lucide="video" class="w-3 h-3"></i> Cotizador CCTV
     </a>
-    <a href="#centro-cotizacion" onclick="switchQuoteTab('cercos', true); return false;" class="hover:text-brand-cyan px-2 py-1">Cercos</a>
-    <a href="#centro-cotizacion" onclick="switchQuoteTab('porton', true); return false;" class="hover:text-brand-cyan px-2 py-1">Portones</a>
-    <a href="#catalogo" class="hover:text-brand-cyan px-2 py-1">Catálogo</a>
-    <a href="#trabajos" class="hover:text-brand-cyan px-2 py-1">Trabajos Reales</a>
-    <a href="#calidad" class="hover:text-brand-cyan px-2 py-1 flex items-center gap-1 text-brand-cyan">
+    <a href="#centro-cotizacion" data-spy-section="centro-cotizacion" data-spy-tab="cercos" onclick="switchQuoteTab('cercos', true); return false;" class="mobile-spy-link px-2.5 py-1 rounded-lg border border-transparent hover:text-brand-cyan transition-all">Cercos</a>
+    <a href="#centro-cotizacion" data-spy-section="centro-cotizacion" data-spy-tab="porton" onclick="switchQuoteTab('porton', true); return false;" class="mobile-spy-link px-2.5 py-1 rounded-lg border border-transparent hover:text-brand-cyan transition-all">Portones</a>
+    <a href="#catalogo" data-spy-section="catalogo" class="mobile-spy-link px-2.5 py-1 rounded-lg border border-transparent hover:text-brand-cyan transition-all">Catálogo</a>
+    <a href="#trabajos" data-spy-section="trabajos" class="mobile-spy-link px-2.5 py-1 rounded-lg border border-transparent hover:text-brand-cyan transition-all">Trabajos Reales</a>
+    <a href="#calidad" data-spy-section="calidad" class="mobile-spy-link px-2.5 py-1 rounded-lg border border-transparent hover:text-brand-cyan flex items-center gap-1 text-brand-cyan transition-all">
       <i data-lucide="check-check" class="w-3 h-3"></i> Calidad
     </a>
-    <a href="#testimonios" class="hover:text-brand-cyan px-2 py-1 flex items-center gap-1 text-amber-400">
+    <a href="#testimonios" data-spy-section="testimonios" class="mobile-spy-link px-2.5 py-1 rounded-lg border border-transparent hover:text-brand-cyan flex items-center gap-1 text-amber-400 transition-all">
       <i data-lucide="star" class="w-3 h-3"></i> Opiniones
     </a>
-    <a href="#nosotros" class="hover:text-brand-cyan px-2 py-1 flex items-center gap-1 text-slate-200">
+    <a href="#nosotros" data-spy-section="nosotros" class="mobile-spy-link px-2.5 py-1 rounded-lg border border-transparent hover:text-brand-cyan flex items-center gap-1 text-slate-200 transition-all">
       <i data-lucide="shield-check" class="w-3 h-3 text-brand-cyan"></i> Quiénes Somos
     </a>
+    <a href="#faq" data-spy-section="faq" class="mobile-spy-link px-2.5 py-1 rounded-lg border border-transparent hover:text-brand-cyan transition-all">Preguntas</a>
   </div>
 
   <!-- BANNER HERO DINÁMICO SPLIT (TEXTO LIMPIO A LA IZQUIERDA + IMAGEN DESTACADA A LA DERECHA) -->
@@ -3120,6 +3150,6 @@
   </a>
 
   <!-- LOGICA JS -->
-  <script src="app.js?v=4.0"></script>
+  <script src="app.js?v=4.1"></script>
 </body>
 </html>
