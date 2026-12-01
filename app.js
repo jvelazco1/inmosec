@@ -491,24 +491,66 @@ function showToast(msg) {
 }
 
 // ==========================================
-// CALCULADORA DE CERCO
+// CALCULADORA DE CERCO (CON SLIDER Y PRESETS)
 // ==========================================
+function setFenceMeters(meters) {
+  const input = document.getElementById('fenceMeters');
+  if (!input) return;
+  input.value = meters;
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
 function setupFenceCalculator() {
   const input = document.getElementById('fenceMeters');
+  const rangeInput = document.getElementById('fenceMetersRange');
   const priceDisplay = document.getElementById('fenceEstimatedPrice');
   const addBtn = document.getElementById('addFenceToCartBtn');
   const waBtn = document.getElementById('fenceWhatsAppBtn');
   const metersBtnTxt = document.getElementById('fenceMetersBtnTxt');
+  const postsCountElem = document.getElementById('fencePostsCount');
+  const metersCostElem = document.getElementById('fenceMetersCost');
+  const metersCostLabel = document.getElementById('fenceMetersCostLabel');
+  const presetBtns = document.querySelectorAll('.fence-preset-btn');
+
+  if (!input || !priceDisplay) return;
+
+  function syncRangeVisual(meters) {
+    if (!rangeInput) return;
+    const min = parseInt(rangeInput.min, 10) || 10;
+    const max = parseInt(rangeInput.max, 10) || 200;
+    const clamped = Math.min(max, Math.max(min, meters));
+    rangeInput.value = clamped;
+    const pct = ((clamped - min) / (max - min)) * 100;
+    rangeInput.style.setProperty('--range-progress', `${pct.toFixed(1)}%`);
+  }
 
   function calculate() {
-    let meters = parseInt(input.value) || 30;
-    if (meters < 5) meters = 5;
-    
+    let meters = parseInt(input.value, 10);
+    if (isNaN(meters) || meters < 5) meters = 5;
+    if (meters > 500) meters = 500;
+
+    syncRangeVisual(meters);
+
     // Energizador Linseg base ($150) + $6.50 por metro lineal instalado con postes y alambre
-    const total = 150 + (meters * 6.50);
+    const perMeterCost = meters * 6.50;
+    const total = 150 + perMeterCost;
     const formattedPrice = `$${total.toFixed(2)}`;
+    const estimatedPosts = Math.ceil(meters / 3) + 1;
+
     priceDisplay.textContent = formattedPrice;
     if (metersBtnTxt) metersBtnTxt.textContent = meters;
+    if (postsCountElem) postsCountElem.textContent = `~${estimatedPosts} postes incluidos (cada 3m)`;
+    if (metersCostElem) metersCostElem.textContent = `$${perMeterCost.toFixed(2)}`;
+    if (metersCostLabel) metersCostLabel.textContent = `Metraje (${meters}m × $6.50):`;
+
+    presetBtns.forEach(btn => {
+      const presetVal = parseInt(btn.getAttribute('data-fence-preset'), 10);
+      if (presetVal === meters) {
+        btn.className = 'fence-preset-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition-all cursor-pointer bg-cyan-950 text-brand-cyan border-cyan-500 shadow-sm';
+      } else {
+        btn.className = 'fence-preset-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition-all cursor-pointer bg-slate-900 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white';
+      }
+    });
 
     if (waBtn) {
       const msg = `Hola Inmosec, calculé un cerco eléctrico Linseg de ${meters} metros lineales (${formattedPrice}). Deseo coordinar la inspección técnica gratuita en mi propiedad en Maracaibo.`;
@@ -518,30 +560,39 @@ function setupFenceCalculator() {
 
   input.addEventListener('input', calculate);
 
-  addBtn.addEventListener('click', () => {
-    let meters = parseInt(input.value) || 30;
-    if (meters < 5) meters = 5;
-    const total = 150 + (meters * 6.50);
-    
-    const customFenceItem = {
-      id: `cerco-linseg-${meters}m`,
-      name: `Instalación Cerco Eléctrico Linseg (${meters} metros lineales)`,
-      price: total,
-      image: 'assets/post_5.jpg',
-      quantity: 1
-    };
+  if (rangeInput) {
+    rangeInput.addEventListener('input', () => {
+      input.value = rangeInput.value;
+      calculate();
+    });
+  }
 
-    const existingIndex = cart.findIndex(i => i.id === customFenceItem.id);
-    if (existingIndex > -1) {
-      cart[existingIndex].quantity += 1;
-    } else {
-      cart.push(customFenceItem);
-    }
+  if (addBtn) {
+    addBtn.addEventListener('click', () => {
+      let meters = parseInt(input.value, 10) || 30;
+      if (meters < 5) meters = 5;
+      const total = 150 + (meters * 6.50);
 
-    saveCart();
-    showToast(`¡Cerco Linseg de ${meters}m añadido al carrito!`);
-    openCart();
-  });
+      const customFenceItem = {
+        id: `cerco-linseg-${meters}m`,
+        name: `Instalación Cerco Eléctrico Linseg (${meters} metros lineales)`,
+        price: total,
+        image: 'assets/post_5.jpg',
+        quantity: 1
+      };
+
+      const existingIndex = cart.findIndex(i => i.id === customFenceItem.id);
+      if (existingIndex > -1) {
+        cart[existingIndex].quantity += 1;
+      } else {
+        cart.push(customFenceItem);
+      }
+
+      saveCart();
+      showToast(`¡Cerco Linseg de ${meters}m añadido al carrito!`);
+      openCart();
+    });
+  }
 
   calculate();
 }
@@ -1205,6 +1256,105 @@ function updateGateQuote() {
   }
 }
 
+function addCurrentGateToCart() {
+  const data = (GATE_DATA[currentGateType] && GATE_DATA[currentGateType][currentGateWeight]) || GATE_DATA['corredizo']['600'];
+  const typeLabel = currentGateType === 'corredizo' ? 'Corredizo' : 'Batiente';
+
+  const item = {
+    id: `motor-${currentGateType}-${currentGateWeight}kg`,
+    name: `${data.title} (${typeLabel} - Llave en Mano)`,
+    price: data.price,
+    image: data.image,
+    quantity: 1
+  };
+
+  const existing = cart.find(i => i.id === item.id);
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push(item);
+  }
+
+  saveCart();
+  showToast(`¡${data.title} añadido al carrito!`);
+  openCart();
+}
+
+// ==========================================
+// CENTRO DE COTIZACIÓN UNIFICADO (PESTAÑAS)
+// ==========================================
+function switchQuoteTab(tab, shouldScroll = false, instantScroll = false) {
+  const validTabs = ['cctv', 'cercos', 'porton'];
+  const activeTab = validTabs.includes(tab) ? tab : 'cctv';
+
+  const tabIconColor = {
+    cctv: 'text-brand-cyan',
+    cercos: 'text-yellow-400',
+    porton: 'text-emerald-400'
+  };
+
+  document.querySelectorAll('#quoteCenterTabs .quote-tab-btn').forEach(btn => {
+    const key = btn.getAttribute('data-quote-tab');
+    const isTarget = key === activeTab;
+    const iconEl = btn.querySelector('.quote-tab-icon');
+    if (isTarget) {
+      btn.className = 'quote-tab-btn flex-1 min-w-[140px] py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer bg-gradient-to-r from-brand-blue to-brand-cyan text-slate-950 shadow-lg shadow-cyan-500/20';
+      if (iconEl) iconEl.setAttribute('class', 'quote-tab-icon w-4 h-4 text-slate-950 shrink-0');
+    } else {
+      btn.className = 'quote-tab-btn flex-1 min-w-[140px] py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer text-slate-300 hover:text-white hover:bg-slate-800/70';
+      if (iconEl) iconEl.setAttribute('class', `quote-tab-icon w-4 h-4 ${tabIconColor[key] || 'text-slate-300'} shrink-0`);
+    }
+  });
+
+  validTabs.forEach(t => {
+    const panel = document.getElementById(`quotePanel-${t}`);
+    if (!panel) return;
+    if (t === activeTab) {
+      panel.classList.remove('hidden');
+      panel.classList.remove('quote-panel-active');
+      void panel.offsetWidth;
+      panel.classList.add('quote-panel-active');
+    } else {
+      panel.classList.add('hidden');
+      panel.classList.remove('quote-panel-active');
+    }
+  });
+
+  if (window.lucide) {
+    lucide.createIcons();
+  }
+
+  if (shouldScroll) {
+    const section = document.getElementById('centro-cotizacion');
+    if (section) {
+      section.scrollIntoView({ behavior: instantScroll ? 'instant' : 'smooth', block: 'start' });
+    }
+  }
+}
+
+function setupQuoteCenter() {
+  const hashMap = {
+    '#cotizador-cctv': 'cctv',
+    '#cotizador': 'cercos',
+    '#cotizador-porton': 'porton'
+  };
+
+  function handleHash() {
+    const tab = hashMap[window.location.hash];
+    if (tab) {
+      switchQuoteTab(tab, true, false);
+    }
+  }
+
+  window.addEventListener('hashchange', handleHash);
+  if (hashMap[window.location.hash]) {
+    switchQuoteTab(hashMap[window.location.hash], true, true);
+  } else if (window.location.hash === '#centro-cotizacion') {
+    const section = document.getElementById('centro-cotizacion');
+    if (section) section.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
+}
+
 // ==========================================
 // BUSCADOR EN TIEMPO REAL Y MODAL DE PRODUCTO
 // ==========================================
@@ -1293,6 +1443,8 @@ document.addEventListener('DOMContentLoaded', () => {
   updateCartBadge();
   setupFenceCalculator();
   setupCctvPlanner();
+  updateGateQuote();
+  setupQuoteCenter();
   setupBackToTop();
   setupCarousel();
 
