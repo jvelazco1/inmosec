@@ -1569,10 +1569,101 @@ function closeProductModal(event) {
   }
 }
 
-// Cerrar con Escape
+// ==========================================
+// LIGHTBOX GALERÍA DE TRABAJOS REALES
+// ==========================================
+let trabajosGalleryItems = [];
+let currentTrabajoIndex = 0;
+
+function renderTrabajoLightbox() {
+  if (trabajosGalleryItems.length === 0) return;
+  const item = trabajosGalleryItems[currentTrabajoIndex];
+  const img = document.getElementById('lightboxImg');
+  const badge = document.getElementById('lightboxCategoryBadge');
+  const counter = document.getElementById('lightboxCounter');
+  const title = document.getElementById('lightboxTitle');
+  const desc = document.getElementById('lightboxDesc');
+  const waBtn = document.getElementById('lightboxWhatsAppBtn');
+
+  if (img) {
+    img.src = item.src;
+    img.alt = item.title;
+  }
+  if (badge) badge.textContent = item.badge;
+  if (counter) counter.textContent = `${currentTrabajoIndex + 1} / ${trabajosGalleryItems.length}`;
+  if (title) title.textContent = item.title;
+  if (desc) desc.textContent = item.desc;
+  if (waBtn) {
+    const msg = `Hola Inmosec C.A., vi el trabajo "${item.title}" (${item.badge}) en su galería web y quiero una instalación igual para mi propiedad en Maracaibo.`;
+    waBtn.href = `https://wa.me/584121089607?text=${encodeURIComponent(msg)}`;
+  }
+}
+
+function openTrabajoLightbox(index) {
+  const modal = document.getElementById('trabajoLightboxModal');
+  if (!modal || trabajosGalleryItems.length === 0) return;
+  currentTrabajoIndex = ((index % trabajosGalleryItems.length) + trabajosGalleryItems.length) % trabajosGalleryItems.length;
+  renderTrabajoLightbox();
+  modal.classList.remove('hidden');
+  document.body.classList.add('overflow-hidden');
+  if (window.lucide) lucide.createIcons();
+}
+
+function closeTrabajoLightbox(event) {
+  if (event && event.target && event.target !== event.currentTarget) return;
+  const modal = document.getElementById('trabajoLightboxModal');
+  if (modal) {
+    modal.classList.add('hidden');
+    const prodModal = document.getElementById('productDetailModal');
+    if (!prodModal || prodModal.classList.contains('hidden')) {
+      document.body.classList.remove('overflow-hidden');
+    }
+  }
+}
+
+function nextTrabajoLightbox() {
+  if (trabajosGalleryItems.length === 0) return;
+  currentTrabajoIndex = (currentTrabajoIndex + 1) % trabajosGalleryItems.length;
+  renderTrabajoLightbox();
+}
+
+function prevTrabajoLightbox() {
+  if (trabajosGalleryItems.length === 0) return;
+  currentTrabajoIndex = (currentTrabajoIndex - 1 + trabajosGalleryItems.length) % trabajosGalleryItems.length;
+  renderTrabajoLightbox();
+}
+
+function setupTrabajosLightbox() {
+  const cards = document.querySelectorAll('#trabajosGrid .trabajo-card');
+  trabajosGalleryItems = Array.from(cards).map((card, idx) => {
+    const imgEl = card.querySelector('img');
+    const badgeEl = card.querySelector('.trabajo-badge');
+    const titleEl = card.querySelector('h4');
+    const descEl = card.querySelector('p');
+
+    card.addEventListener('click', () => openTrabajoLightbox(idx));
+
+    return {
+      src: imgEl ? imgEl.getAttribute('src') : '',
+      badge: badgeEl ? badgeEl.textContent.trim() : 'Trabajo Inmosec',
+      title: titleEl ? titleEl.textContent.trim() : 'Instalación Certificada',
+      desc: descEl ? descEl.textContent.trim() : ''
+    };
+  });
+}
+
+// Cerrar modales con Escape y navegar Lightbox con flechas
 window.addEventListener('keydown', (e) => {
+  const lightbox = document.getElementById('trabajoLightboxModal');
+  const isLightboxOpen = lightbox && !lightbox.classList.contains('hidden');
+
   if (e.key === 'Escape') {
     closeProductModal();
+    closeTrabajoLightbox();
+  } else if (isLightboxOpen && e.key === 'ArrowRight') {
+    nextTrabajoLightbox();
+  } else if (isLightboxOpen && e.key === 'ArrowLeft') {
+    prevTrabajoLightbox();
   }
 });
 
@@ -1752,6 +1843,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupCctvPlanner();
   updateGateQuote();
   setupQuoteCenter();
+  setupTrabajosLightbox();
   setupScrollSpyAndProgress();
   setupScrollRevealAndCounters();
   setupBackToTop();
