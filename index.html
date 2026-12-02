@@ -256,6 +256,43 @@
     .quote-panel-active {
       animation: quoteFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+    @keyframes inmosecMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: inmosecMarquee 34s linear infinite;
+      will-change: transform;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track {
+        animation: none;
+        flex-wrap: wrap;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+    .calidad-pair-item {
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+    }
+    .calidad-row-active {
+      border-color: rgba(6, 182, 212, 0.75) !important;
+      background-color: rgba(8, 51, 68, 0.45) !important;
+      transform: translateX(4px);
+    }
+    #calidadCardInformal .calidad-row-active {
+      border-color: rgba(239, 68, 68, 0.75) !important;
+      background-color: rgba(69, 10, 10, 0.45) !important;
+      transform: translateX(4px);
+    }
+    .calidad-row-dimmed {
+      opacity: 0.55;
+    }
   </style>
   <!-- Schema.org JSON-LD para FAQPage (Google Rich Snippets) -->
   <script type="application/ld+json">
@@ -396,7 +433,7 @@
         Técnicos de guardia disponibles hoy en Maracaibo y San Francisco
       </span>
       <span class="hidden md:inline text-slate-600">•</span>
-      <span class="text-slate-300 font-medium hidden sm:inline">Inspección técnica en sitio sin costo</span>
+      <button type="button" onclick="openInspectionModal()" class="text-cyan-300 hover:text-white font-semibold underline underline-offset-2 decoration-cyan-500/40 hover:decoration-cyan-300 transition-colors cursor-pointer hidden sm:inline">Inspección técnica en sitio sin costo</button>
       <span class="hidden md:inline text-slate-600">•</span>
       <a href="https://wa.me/584121089607?text=Hola%20Inmosec,%20solicito%20atenci%C3%B3n%20con%20t%C3%A9cnico%20de%20guardia%20en%20mi%20zona" target="_blank" class="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-bold underline underline-offset-2 decoration-emerald-500/50 hover:decoration-emerald-400 transition-colors">
         Respuesta en 15 min por WhatsApp &rarr;
@@ -863,6 +900,64 @@
     </div>
   </section>
 
+  <!-- CINTA CONTINUA (MARQUEE) DE MARCAS OFICIALES Y SECTORES DE COBERTURA -->
+  <section id="marcas-cobertura" aria-label="Marcas homologadas y sectores de cobertura" class="marquee-wrap relative overflow-hidden bg-slate-900/95 border-y border-cyan-500/20 py-2.5 select-none">
+    <div class="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-slate-950 to-transparent z-10"></div>
+    <div class="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-slate-950 to-transparent z-10"></div>
+    <div class="marquee-track items-center text-[11px] sm:text-xs font-mono tracking-wide">
+      <div class="flex items-center gap-5 sm:gap-7 px-3 sm:px-4 shrink-0">
+        <span class="inline-flex items-center gap-1.5 text-brand-cyan font-bold uppercase"><i data-lucide="award" class="w-3.5 h-3.5"></i> Marcas Oficiales</span>
+        <span class="text-slate-200 font-bold">LINSEG</span>
+        <span class="text-slate-600">•</span>
+        <span class="text-slate-200 font-bold">DAHUA</span>
+        <span class="text-slate-600">•</span>
+        <span class="text-slate-200 font-bold">HIKVISION</span>
+        <span class="text-slate-600">•</span>
+        <span class="text-slate-200 font-bold">PPA</span>
+        <span class="text-slate-600">•</span>
+        <span class="text-slate-200 font-bold">ROSS</span>
+        <span class="text-slate-600">|</span>
+        <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold uppercase"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Cobertura Hoy</span>
+        <span class="text-slate-300">Bella Vista</span>
+        <span class="text-slate-600">•</span>
+        <span class="text-slate-300">5 de Julio</span>
+        <span class="text-slate-600">•</span>
+        <span class="text-slate-300">Tierra Negra</span>
+        <span class="text-slate-600">•</span>
+        <span class="text-slate-300">La Lago</span>
+        <span class="text-slate-600">•</span>
+        <span class="text-slate-300">San Francisco</span>
+        <span class="text-slate-600">•</span>
+        <span class="text-slate-300">Zona Industrial</span>
+      </div>
+      <div class="flex items-center gap-5 sm:gap-7 px-3 sm:px-4 shrink-0" aria-hidden="true">
+        <span class="inline-flex items-center gap-1.5 text-brand-cyan font-bold uppercase"><i data-lucide="award" class="w-3.5 h-3.5"></i> Marcas Oficiales</span>
+        <span class="text-slate-200 font-bold">LINSEG</span>
+        <span class="text-slate-600">•</span>
+        <span class="text-slate-200 font-bold">DAHUA</span>
+        <span class="text-slate-600">•</span>
+        <span class="text-slate-200 font-bold">HIKVISION</span>
+        <span class="text-slate-600">•</span>
+        <span class="text-slate-200 font-bold">PPA</span>
+        <span class="text-slate-600">•</span>
+        <span class="text-slate-200 font-bold">ROSS</span>
+        <span class="text-slate-600">|</span>
+        <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold uppercase"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Cobertura Hoy</span>
+        <span class="text-slate-300">Bella Vista</span>
+        <span class="text-slate-600">•</span>
+        <span class="text-slate-300">5 de Julio</span>
+        <span class="text-slate-600">•</span>
+        <span class="text-slate-300">Tierra Negra</span>
+        <span class="text-slate-600">•</span>
+        <span class="text-slate-300">La Lago</span>
+        <span class="text-slate-600">•</span>
+        <span class="text-slate-300">San Francisco</span>
+        <span class="text-slate-600">•</span>
+        <span class="text-slate-300">Zona Industrial</span>
+      </div>
+    </div>
+  </section>
+
   <!-- MÉTODOS Y VENTAJAS CLAVES -->
   <section class="py-6 bg-slate-950 border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -957,6 +1052,9 @@
           </div>
 
           <div class="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto shrink-0">
+            <button type="button" onclick="openInspectionModal()" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 border border-cyan-500/50 hover:border-brand-cyan text-cyan-300 hover:text-white font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95">
+              <i data-lucide="calendar-check" class="w-4 h-4 text-brand-cyan"></i> Agendar Inspección Gratis
+            </button>
             <a href="https://wa.me/584121089607?text=Hola%20Inmosec,%20solicito%20servicio%20técnico%20de%20emergencia%20en%20mi%20propiedad%20(falla%20urgente)" target="_blank" class="w-full sm:w-auto bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-black text-xs sm:text-sm px-6 py-3.5 rounded-xl transition-all shadow-xl shadow-red-950/50 flex items-center justify-center gap-2 active:scale-95">
               <i data-lucide="phone-call" class="w-4 h-4"></i> Asistencia Técnica Inmediata
             </a>
@@ -1057,7 +1155,7 @@
         <div class="bg-brand-navy border border-slate-800 hover:border-cyan-500/50 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-950/40 group">
           <div>
             <div class="relative h-44 overflow-hidden bg-slate-900">
-              <img src="assets/post_1.jpg" alt="Pack Hogar Seguro CCTV" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <img loading="lazy" decoding="async" src="assets/post_1.jpg" alt="Pack Hogar Seguro CCTV" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
               <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/30 to-transparent"></div>
               <span class="absolute top-3 left-3 bg-cyan-950/90 text-brand-cyan border border-cyan-500/40 text-[10px] font-mono font-black px-2.5 py-1 rounded-lg uppercase shadow-md">
                 Residencial • 4 Puntos
@@ -1111,7 +1209,7 @@
 
           <div>
             <div class="relative h-44 overflow-hidden bg-slate-900">
-              <img src="assets/post_5.jpg" alt="Pack Cerco Eléctrico Linseg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <img loading="lazy" decoding="async" src="assets/post_5.jpg" alt="Pack Cerco Eléctrico Linseg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
               <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/30 to-transparent"></div>
               <span class="absolute top-3 left-3 bg-emerald-950/90 text-emerald-400 border border-emerald-500/40 text-[10px] font-mono font-black px-2.5 py-1 rounded-lg uppercase shadow-md">
                 10.000V - 12.000V Linseg
@@ -1161,7 +1259,7 @@
         <div class="bg-brand-navy border border-slate-800 hover:border-amber-500/50 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-2xl hover:shadow-amber-950/40 group">
           <div>
             <div class="relative h-44 overflow-hidden bg-slate-900">
-              <img src="assets/motor_corredizo.jpg" alt="Pack Portón Automático" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <img loading="lazy" decoding="async" src="assets/motor_corredizo.jpg" alt="Pack Portón Automático" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
               <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/30 to-transparent"></div>
               <span class="absolute top-3 left-3 bg-amber-950/90 text-amber-400 border border-amber-500/40 text-[10px] font-mono font-black px-2.5 py-1 rounded-lg uppercase shadow-md">
                 Motor 600kg • Alto Tráfico
@@ -1211,7 +1309,7 @@
         <div class="bg-brand-navy border border-slate-800 hover:border-purple-500/50 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-2xl hover:shadow-purple-950/40 group">
           <div>
             <div class="relative h-44 overflow-hidden bg-slate-900">
-              <img src="assets/post_4.jpg" alt="Pack Comercio y Condominio Total" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <img loading="lazy" decoding="async" src="assets/post_4.jpg" alt="Pack Comercio y Condominio Total" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
               <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/30 to-transparent"></div>
               <span class="absolute top-3 left-3 bg-purple-950/90 text-purple-400 border border-purple-500/40 text-[10px] font-mono font-black px-2.5 py-1 rounded-lg uppercase shadow-md">
                 Combo Dual • Máximo Resguardo
@@ -1531,7 +1629,7 @@
                 <h3 class="text-lg font-black text-white mt-0.5" id="cctvSummaryTitle">Kit 4 Cámaras Full Color 24/7 (Residencial)</h3>
               </div>
               <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700 overflow-hidden shrink-0">
-                <img id="cctvSummaryImg" src="assets/post_4.jpg" alt="Kit Cámaras CCTV" class="w-full h-full object-cover">
+                <img loading="lazy" decoding="async" id="cctvSummaryImg" src="assets/post_4.jpg" alt="Kit Cámaras CCTV" class="w-full h-full object-cover">
               </div>
             </div>
 
@@ -1683,7 +1781,7 @@
                   <h4 class="text-lg font-black text-white mt-0.5">Cerco Eléctrico Linseg</h4>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700 overflow-hidden shrink-0">
-                  <img src="assets/post_5.jpg" alt="Cerco Eléctrico Linseg" class="w-full h-full object-cover">
+                  <img loading="lazy" decoding="async" src="assets/post_5.jpg" alt="Cerco Eléctrico Linseg" class="w-full h-full object-cover">
                 </div>
               </div>
 
@@ -1807,7 +1905,7 @@
 
               <div class="flex items-center gap-4">
                 <div class="w-20 h-20 rounded-xl overflow-hidden bg-slate-900 border border-slate-700 shrink-0">
-                  <img id="gateResultImg" src="assets/motor_corredizo.jpg" alt="Motor recomendado" class="w-full h-full object-cover">
+                  <img loading="lazy" decoding="async" id="gateResultImg" src="assets/motor_corredizo.jpg" alt="Motor recomendado" class="w-full h-full object-cover">
                 </div>
                 <div>
                   <h4 class="text-base font-bold text-white leading-snug" id="gateResultTitle">
@@ -1932,7 +2030,7 @@
         <!-- Foto 1: Cámara PTZ en Farmacia -->
         <div class="trabajo-card bg-slate-900 border border-slate-800 hover:border-cyan-500/60 hover:shadow-xl hover:shadow-cyan-950/30 rounded-2xl overflow-hidden group cursor-pointer transition-all">
           <div class="h-64 overflow-hidden relative">
-            <img src="assets/post_1.jpg" alt="Instalación Cámara PTZ en Comercio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <img loading="lazy" decoding="async" src="assets/post_1.jpg" alt="Instalación Cámara PTZ en Comercio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="trabajo-badge absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] text-brand-cyan font-mono font-bold">
               CCTV Comercial
             </div>
@@ -1949,7 +2047,7 @@
         <!-- Foto 2: Cerco Eléctrico Linseg en Maracaibo -->
         <div class="trabajo-card bg-slate-900 border border-slate-800 hover:border-cyan-500/60 hover:shadow-xl hover:shadow-cyan-950/30 rounded-2xl overflow-hidden group cursor-pointer transition-all">
           <div class="h-64 overflow-hidden relative">
-            <img src="assets/post_5.jpg" alt="Instalación Cerco Eléctrico Maracaibo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <img loading="lazy" decoding="async" src="assets/post_5.jpg" alt="Instalación Cerco Eléctrico Maracaibo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="trabajo-badge absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] text-yellow-400 font-mono font-bold">
               Cerco Eléctrico Perimetral
             </div>
@@ -1966,7 +2064,7 @@
         <!-- Foto 3: Motor Portón Eléctrico -->
         <div class="trabajo-card bg-slate-900 border border-slate-800 hover:border-cyan-500/60 hover:shadow-xl hover:shadow-cyan-950/30 rounded-2xl overflow-hidden group cursor-pointer transition-all">
           <div class="h-64 overflow-hidden relative">
-            <img src="assets/post_3.jpg" alt="Motor Portón Eléctrico Corredizo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <img loading="lazy" decoding="async" src="assets/post_3.jpg" alt="Motor Portón Eléctrico Corredizo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="trabajo-badge absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] text-emerald-400 font-mono font-bold">
               Portón Automatizado
             </div>
@@ -1983,7 +2081,7 @@
         <!-- Foto 4: Cámaras Exterior Conduit -->
         <div class="trabajo-card bg-slate-900 border border-slate-800 hover:border-cyan-500/60 hover:shadow-xl hover:shadow-cyan-950/30 rounded-2xl overflow-hidden group cursor-pointer transition-all">
           <div class="h-64 overflow-hidden relative">
-            <img src="assets/post_4.jpg" alt="CCTV Exterior Doble Esquina" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <img loading="lazy" decoding="async" src="assets/post_4.jpg" alt="CCTV Exterior Doble Esquina" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="trabajo-badge absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] text-blue-400 font-mono font-bold">
               Doble Esquina CCTV
             </div>
@@ -2000,7 +2098,7 @@
         <!-- Foto 5: Energizador Linseg Instalado -->
         <div class="trabajo-card bg-slate-900 border border-slate-800 hover:border-cyan-500/60 hover:shadow-xl hover:shadow-cyan-950/30 rounded-2xl overflow-hidden group cursor-pointer transition-all">
           <div class="h-64 overflow-hidden relative">
-            <img src="assets/post_6.jpg" alt="Energizador Linseg MAX 1 RF" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <img loading="lazy" decoding="async" src="assets/post_6.jpg" alt="Energizador Linseg MAX 1 RF" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="trabajo-badge absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] text-brand-cyan font-mono font-bold">
               Linseg Oficial
             </div>
@@ -2017,7 +2115,7 @@
         <!-- Foto 6: Equipo Inmosec -->
         <div class="trabajo-card bg-slate-900 border border-slate-800 hover:border-cyan-500/60 hover:shadow-xl hover:shadow-cyan-950/30 rounded-2xl overflow-hidden group cursor-pointer transition-all">
           <div class="h-64 overflow-hidden relative">
-            <img src="assets/post_2.jpg" alt="Equipo Técnico Inmosec C.A." class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <img loading="lazy" decoding="async" src="assets/post_2.jpg" alt="Equipo Técnico Inmosec C.A." class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="trabajo-badge absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] text-purple-400 font-mono font-bold">
               Personal Certificado
             </div>
@@ -2055,11 +2153,23 @@
         </p>
       </div>
 
+      <!-- Selector Rápido Móvil (#calidad) -->
+      <div id="calidadMobileToggle" class="lg:hidden flex justify-center mb-6">
+        <div class="inline-flex bg-slate-900 border border-slate-800 rounded-xl p-1 gap-1 w-full max-w-md shadow-lg">
+          <button id="calidadTabInmosec" type="button" onclick="switchCalidadMobileTab('inmosec')" class="flex-1 py-2.5 px-3 rounded-lg text-xs font-bold bg-brand-cyan text-slate-950 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Estándar Inmosec
+          </button>
+          <button id="calidadTabInformal" type="button" onclick="switchCalidadMobileTab('informal')" class="flex-1 py-2.5 px-3 rounded-lg text-xs font-bold text-slate-400 hover:text-red-300 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="alert-octagon" class="w-3.5 h-3.5"></i> Riesgos Informales
+          </button>
+        </div>
+      </div>
+
       <!-- Cuadrícula Comparativa Cara a Cara -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
 
         <!-- TARJETA 1: INSTALACIÓN INFORMAL / PIRATA -->
-        <div class="bg-gradient-to-b from-red-950/30 via-slate-950 to-slate-950 border-2 border-red-900/60 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl shadow-red-950/30 relative">
+        <div id="calidadCardInformal" class="hidden lg:flex bg-gradient-to-b from-red-950/30 via-slate-950 to-slate-950 border-2 border-red-900/60 rounded-3xl p-6 sm:p-8 flex-col justify-between shadow-2xl shadow-red-950/30 relative">
           <div class="space-y-6">
             <div class="flex items-center justify-between border-b border-red-900/40 pb-4">
               <div>
@@ -2122,7 +2232,7 @@
         </div>
 
         <!-- TARJETA 2: ESTÁNDAR PROFESIONAL INMOSEC C.A. -->
-        <div class="bg-gradient-to-b from-cyan-950/40 via-brand-navy to-slate-950 border-2 border-brand-cyan/80 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl shadow-cyan-950/60 ring-2 ring-cyan-500/30 relative">
+        <div id="calidadCardInmosec" class="bg-gradient-to-b from-cyan-950/40 via-brand-navy to-slate-950 border-2 border-brand-cyan/80 rounded-3xl p-6 sm:p-8 flex lg:flex flex-col justify-between shadow-2xl shadow-cyan-950/60 ring-2 ring-cyan-500/30 relative">
           <div class="absolute -top-3 right-6 bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 text-[10px] font-black uppercase px-3.5 py-1 rounded-full shadow-lg">
             Estándar Certificado
           </div>
@@ -2530,7 +2640,7 @@
         <!-- Columna Derecha: Tarjeta Fotográfica del Equipo Técnico -->
         <div class="lg:col-span-5">
           <div class="relative rounded-2xl overflow-hidden border border-slate-700/80 shadow-2xl bg-slate-900 group">
-            <img src="assets/post_2.jpg" alt="Equipo Técnico y Asesores Inmosec C.A." class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
+            <img loading="lazy" decoding="async" src="assets/post_2.jpg" alt="Equipo Técnico y Asesores Inmosec C.A." class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
             
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent opacity-80"></div>
 
@@ -3084,7 +3194,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl overflow-hidden bg-white p-0.5 border border-slate-700 shrink-0">
-          <img src="assets/logo_ig.jpg" alt="Logo Inmosec" class="w-full h-full object-contain">
+          <img loading="lazy" decoding="async" src="assets/logo_ig.jpg" alt="Logo Inmosec" class="w-full h-full object-contain">
         </div>
         <div>
           <span class="text-sm font-logo tracking-[0.03em]" aria-label="INMOSEC C.A."><span class="text-[#00b4d8] logo-inmo-cap">ınmo</span><span class="logo-sec-black leading-none">SEC</span> <span class="text-slate-200 leading-none">C.A.</span></span>
@@ -3126,7 +3236,7 @@
         <!-- Imagen Ampliada -->
         <div class="space-y-3">
           <div class="relative h-60 rounded-2xl overflow-hidden bg-slate-900 border border-slate-800">
-            <img id="modalProductImg" src="" alt="" class="w-full h-full object-cover">
+            <img id="modalProductImg" src="assets/logo_ig.jpg" loading="lazy" decoding="async" alt="Producto Inmosec" class="w-full h-full object-cover">
             <div id="modalProductBadge" class="absolute top-3 left-3 bg-slate-950/90 border border-cyan-500/40 text-brand-cyan text-[11px] font-mono font-bold px-3 py-0.5 rounded-full"></div>
             <div id="modalProductUnit" class="absolute bottom-2 right-2 bg-slate-950/90 text-slate-300 text-[11px] px-2.5 py-0.5 rounded-md font-mono"></div>
           </div>
@@ -3190,7 +3300,7 @@
 
       <!-- Visor principal de foto con flechas -->
       <div class="relative bg-slate-950 flex items-center justify-center min-h-[280px] sm:min-h-[420px] max-h-[60vh] overflow-hidden select-none">
-        <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[60vh] object-contain">
+        <img id="lightboxImg" src="assets/logo_ig.jpg" loading="lazy" decoding="async" alt="Instalación Inmosec" class="max-w-full max-h-[60vh] object-contain">
 
         <button id="lightboxPrevBtn" type="button" onclick="prevTrabajoLightbox()" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-950/80 hover:bg-slate-900 border border-slate-700 hover:border-cyan-500/60 text-white flex items-center justify-center transition-all shadow-lg cursor-pointer active:scale-95" title="Foto anterior">
           <i data-lucide="chevron-left" class="w-5 h-5"></i>
@@ -3217,6 +3327,88 @@
     </div>
   </div>
 
+  <!-- MINI-ASISTENTE: AGENDAR INSPECCIÓN GRATIS EN 3 CLICS (#inspectionModal) -->
+  <div id="inspectionModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="inspectionModalTitle">
+    <div onclick="closeInspectionModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-lg bg-brand-navy border border-slate-800 rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
+      <div class="px-6 py-4 border-b border-slate-800 bg-slate-950/70 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-cyan-950 border border-cyan-500/40 flex items-center justify-center text-brand-cyan">
+            <i data-lucide="calendar-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="inspectionModalTitle" class="text-sm sm:text-base font-black text-white leading-tight">Agendar Inspección Técnica Gratis</h3>
+            <p class="text-[11px] text-slate-400">3 pasos rápidos • Maracaibo y San Francisco</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeInspectionModal()" class="p-2 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer" aria-label="Cerrar asistente">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+        <!-- Paso 1: Servicio -->
+        <div class="space-y-2">
+          <label class="text-xs font-mono font-bold text-brand-cyan uppercase tracking-wider flex items-center gap-1.5">
+            <span>1. ¿Qué deseas evaluar o instalar?</span>
+          </label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="selectInspectionService('Cámaras CCTV')" data-service="Cámaras CCTV" class="inspection-service-btn py-2.5 px-3 rounded-xl text-xs font-bold border border-brand-cyan bg-cyan-950/60 text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-lg shadow-cyan-950/40">
+              <i data-lucide="camera" class="w-3.5 h-3.5 text-brand-cyan"></i> Cámaras CCTV
+            </button>
+            <button type="button" onclick="selectInspectionService('Cerco Eléctrico')" data-service="Cerco Eléctrico" class="inspection-service-btn py-2.5 px-3 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700 hover:text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+              <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-400"></i> Cerco Eléctrico
+            </button>
+            <button type="button" onclick="selectInspectionService('Portón Automático')" data-service="Portón Automático" class="inspection-service-btn py-2.5 px-3 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700 hover:text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+              <i data-lucide="door-open" class="w-3.5 h-3.5 text-emerald-400"></i> Portón Automático
+            </button>
+            <button type="button" onclick="selectInspectionService('Reparación / Mantenimiento')" data-service="Reparación / Mantenimiento" class="inspection-service-btn py-2.5 px-3 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700 hover:text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+              <i data-lucide="wrench" class="w-3.5 h-3.5 text-rose-400"></i> Reparación
+            </button>
+          </div>
+        </div>
+
+        <!-- Paso 2: Zona / Sector -->
+        <div class="space-y-2">
+          <label for="inspectionSectorSelect" class="text-xs font-mono font-bold text-brand-cyan uppercase tracking-wider block">
+            2. Tu zona o sector
+          </label>
+          <select id="inspectionSectorSelect" onchange="updateInspectionWhatsAppUrl()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-brand-cyan focus:outline-none">
+            <option value="Maracaibo Norte / Bella Vista / 5 de Julio">Maracaibo Norte / Bella Vista / 5 de Julio</option>
+            <option value="Tierra Negra / La Lago / Veritas">Tierra Negra / La Lago / Veritas</option>
+            <option value="Maracaibo Oeste / La Limpia / Curva">Maracaibo Oeste / La Limpia / Curva</option>
+            <option value="San Francisco / Zona Sur / Coromoto">San Francisco / Zona Sur / Coromoto</option>
+            <option value="Zona Industrial / Comercial">Zona Industrial / Comercial</option>
+            <option value="Otro sector del Zulia (Costa Oriental / Villa)">Otro sector del Zulia</option>
+          </select>
+        </div>
+
+        <!-- Paso 3: Horario y Nombre opcional -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <span class="text-xs font-mono font-bold text-brand-cyan uppercase tracking-wider block">3. Horario preferido</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="selectInspectionTime('Mañana (8:00 AM - 12:00 PM)')" data-time="Mañana (8:00 AM - 12:00 PM)" class="inspection-time-btn py-2.5 px-3 rounded-xl text-xs font-bold border border-emerald-400 bg-emerald-950/50 text-emerald-300 transition-all cursor-pointer">
+                Mañana
+              </button>
+              <button type="button" onclick="selectInspectionTime('Tarde (1:00 PM - 5:00 PM)')" data-time="Tarde (1:00 PM - 5:00 PM)" class="inspection-time-btn py-2.5 px-3 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700 hover:text-white transition-all cursor-pointer">
+                Tarde
+              </button>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <label for="inspectionNameInput" class="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider block">Nombre (Opcional)</label>
+            <input id="inspectionNameInput" type="text" oninput="updateInspectionWhatsAppUrl()" placeholder="Ej: Carlos Pérez" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-brand-cyan focus:outline-none">
+          </div>
+        </div>
+
+        <a id="inspectionWhatsAppBtn" href="https://wa.me/584121089607?text=Hola%20Inmosec,%20deseo%20agendar%20una%20inspecci%C3%B3n%20t%C3%A9cnica%20gratuita" target="_blank" class="w-full bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black py-3.5 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-xl shadow-emerald-950/50 active:scale-95">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>Confirmar Inspección Gratis por WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL / DRAWER DEL CARRITO DE COMPRAS -->
   <div id="cartDrawer" class="fixed inset-0 z-50 overflow-hidden hidden" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
@@ -3336,6 +3528,6 @@
   </a>
 
   <!-- LOGICA JS -->
-  <script src="app.js?v=4.5"></script>
+  <script src="app.js?v=4.6"></script>
 </body>
 </html>

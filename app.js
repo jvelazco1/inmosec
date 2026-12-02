@@ -268,7 +268,7 @@ function renderProducts() {
 
     card.innerHTML = `
       <div class="relative h-52 overflow-hidden bg-slate-900 cursor-pointer" onclick="openProductModal('${product.id}')">
-        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-95">
+        <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-95">
         <div class="absolute top-3 left-3 bg-slate-950/85 backdrop-blur-md border border-cyan-500/30 text-brand-cyan text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full">
           ${product.badge}
         </div>
@@ -1744,6 +1744,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     closeProductModal();
     closeTrabajoLightbox();
+    closeInspectionModal();
   } else if (isLightboxOpen && e.key === 'ArrowRight') {
     nextTrabajoLightbox();
   } else if (isLightboxOpen && e.key === 'ArrowLeft') {
@@ -1918,6 +1919,145 @@ function setupScrollRevealAndCounters() {
   }
 }
 
+// ==========================================
+// COMPARADOR INTERACTIVO EN #calidad (3.2)
+// ==========================================
+function switchCalidadMobileTab(tab) {
+  const cardInmosec = document.getElementById('calidadCardInmosec');
+  const cardInformal = document.getElementById('calidadCardInformal');
+  const btnInmosec = document.getElementById('calidadTabInmosec');
+  const btnInformal = document.getElementById('calidadTabInformal');
+  if (!cardInmosec || !cardInformal || !btnInmosec || !btnInformal) return;
+
+  const showInmosec = tab !== 'informal';
+  cardInmosec.classList.toggle('hidden', !showInmosec);
+  cardInmosec.classList.toggle('flex', showInmosec);
+  cardInformal.classList.toggle('hidden', showInmosec);
+  cardInformal.classList.toggle('flex', !showInmosec);
+
+  if (showInmosec) {
+    btnInmosec.className = 'flex-1 py-2.5 px-3 rounded-lg text-xs font-bold bg-brand-cyan text-slate-950 transition-all flex items-center justify-center gap-1.5 cursor-pointer';
+    btnInformal.className = 'flex-1 py-2.5 px-3 rounded-lg text-xs font-bold text-slate-400 hover:text-red-300 transition-all flex items-center justify-center gap-1.5 cursor-pointer';
+  } else {
+    btnInformal.className = 'flex-1 py-2.5 px-3 rounded-lg text-xs font-bold bg-red-600 text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer';
+    btnInmosec.className = 'flex-1 py-2.5 px-3 rounded-lg text-xs font-bold text-slate-400 hover:text-cyan-300 transition-all flex items-center justify-center gap-1.5 cursor-pointer';
+  }
+}
+
+function setupCalidadComparator() {
+  const informalCard = document.getElementById('calidadCardInformal');
+  const inmosecCard = document.getElementById('calidadCardInmosec');
+  if (!informalCard || !inmosecCard) return;
+
+  const leftItems = Array.from(informalCard.querySelectorAll('ul > li'));
+  const rightItems = Array.from(inmosecCard.querySelectorAll('ul > li'));
+  const allItems = [...leftItems, ...rightItems];
+
+  const clearPair = () => {
+    allItems.forEach(item => {
+      item.classList.remove('calidad-row-active', 'calidad-row-dimmed');
+    });
+  };
+
+  const highlightPair = (pairIdx) => {
+    allItems.forEach(item => {
+      const matches = item.dataset.pair === String(pairIdx);
+      item.classList.toggle('calidad-row-active', matches);
+      item.classList.toggle('calidad-row-dimmed', !matches);
+    });
+  };
+
+  [leftItems, rightItems].forEach(list => {
+    list.forEach((li, idx) => {
+      li.dataset.pair = String(idx);
+      li.classList.add('calidad-pair-item', 'rounded-xl', 'p-2', '-mx-2', 'border', 'border-transparent', 'cursor-pointer');
+      li.addEventListener('mouseenter', () => {
+        if (window.innerWidth >= 1024) highlightPair(idx);
+      });
+      li.addEventListener('mouseleave', () => {
+        if (window.innerWidth >= 1024) clearPair();
+      });
+      li.addEventListener('click', () => {
+        const alreadyActive = li.classList.contains('calidad-row-active');
+        if (alreadyActive) {
+          clearPair();
+        } else {
+          highlightPair(idx);
+        }
+      });
+    });
+  });
+}
+
+// ==========================================
+// MINI-ASISTENTE AGENDAR INSPECCIÓN GRATIS (3.3)
+// ==========================================
+let inspectionState = {
+  service: 'Cámaras CCTV',
+  time: 'Mañana (8:00 AM - 12:00 PM)'
+};
+
+function openInspectionModal(prefillService) {
+  const modal = document.getElementById('inspectionModal');
+  if (!modal) return;
+  if (prefillService) {
+    selectInspectionService(prefillService);
+  }
+  updateInspectionWhatsAppUrl();
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  lucide.createIcons();
+}
+
+function closeInspectionModal() {
+  const modal = document.getElementById('inspectionModal');
+  if (!modal) return;
+  modal.classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+function selectInspectionService(service) {
+  inspectionState.service = service;
+  document.querySelectorAll('.inspection-service-btn').forEach(btn => {
+    const active = btn.getAttribute('data-service') === service;
+    btn.className = active
+      ? 'inspection-service-btn py-2.5 px-3 rounded-xl text-xs font-bold border border-brand-cyan bg-cyan-950/60 text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-lg shadow-cyan-950/40'
+      : 'inspection-service-btn py-2.5 px-3 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700 hover:text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer';
+  });
+  updateInspectionWhatsAppUrl();
+}
+
+function selectInspectionTime(timeSlot) {
+  inspectionState.time = timeSlot;
+  document.querySelectorAll('.inspection-time-btn').forEach(btn => {
+    const active = btn.getAttribute('data-time') === timeSlot;
+    btn.className = active
+      ? 'inspection-time-btn py-2.5 px-3 rounded-xl text-xs font-bold border border-emerald-400 bg-emerald-950/50 text-emerald-300 transition-all cursor-pointer'
+      : 'inspection-time-btn py-2.5 px-3 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700 hover:text-white transition-all cursor-pointer';
+  });
+  updateInspectionWhatsAppUrl();
+}
+
+function updateInspectionWhatsAppUrl() {
+  const btn = document.getElementById('inspectionWhatsAppBtn');
+  if (!btn) return;
+  const sectorEl = document.getElementById('inspectionSectorSelect');
+  const nameEl = document.getElementById('inspectionNameInput');
+  const sector = sectorEl ? sectorEl.value : 'Maracaibo (Centro / Norte)';
+  const name = nameEl ? nameEl.value.trim() : '';
+
+  let msg = 'Hola Inmosec, deseo agendar una *Inspección Técnica Gratuita*:\n';
+  msg += `• *Servicio:* ${inspectionState.service}\n`;
+  msg += `• *Zona / Sector:* ${sector}\n`;
+  msg += `• *Horario preferido:* ${inspectionState.time}\n`;
+  if (name) {
+    msg += `• *Nombre:* ${name}\n`;
+  }
+  msg += 'Quedo atento para confirmar disponibilidad del técnico.';
+
+  btn.href = `https://wa.me/584121089607?text=${encodeURIComponent(msg)}`;
+}
+
 // INICIALIZACIÓN
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
@@ -1928,6 +2068,8 @@ document.addEventListener('DOMContentLoaded', () => {
   updateGateQuote();
   setupQuoteCenter();
   setupTrabajosLightbox();
+  setupCalidadComparator();
+  updateInspectionWhatsAppUrl();
   setupScrollSpyAndProgress();
   setupScrollRevealAndCounters();
   setupBackToTop();
