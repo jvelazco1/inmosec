@@ -430,7 +430,32 @@ function renderCartDrawer() {
   });
 
   totalPriceElem.textContent = `$${total.toFixed(2)}`;
+  updateCartBcvDisplay(total);
   lucide.createIcons();
+}
+
+function getCartUsdTotal() {
+  return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+}
+
+function updateCartBcvDisplay(totalOverride = null) {
+  const bcvInput = document.getElementById('bcvRateInput');
+  const bcvTotalElem = document.getElementById('cartTotalBs');
+  if (!bcvInput || !bcvTotalElem) return;
+
+  const totalUsd = totalOverride !== null ? totalOverride : getCartUsdTotal();
+  const rate = parseFloat(bcvInput.value);
+
+  if (!isNaN(rate) && rate > 0 && totalUsd > 0) {
+    const bs = totalUsd * rate;
+    bcvTotalElem.textContent = `Bs. ${bs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    bcvTotalElem.classList.remove('text-slate-500');
+    bcvTotalElem.classList.add('text-emerald-400');
+  } else {
+    bcvTotalElem.textContent = 'Ingresa tasa para calcular Bs.';
+    bcvTotalElem.classList.remove('text-emerald-400');
+    bcvTotalElem.classList.add('text-slate-500');
+  }
 }
 
 function openCart() {
@@ -443,17 +468,15 @@ function closeCart() {
 }
 
 // ==========================================
-// COMPLETAR PEDIDO POR WHATSAPP
+// COMPLETAR O COPIAR PEDIDO / COTIZACIÓN
 // ==========================================
-function checkoutViaWhatsApp() {
-  if (cart.length === 0) {
-    alert('Tu carrito está vacío.');
-    return;
-  }
-
+function buildCartQuoteText() {
   const clientName = document.getElementById('clientName').value.trim() || 'Cliente Web';
-  const targetNumber = document.getElementById('waTargetNumber').value;
-  
+  const sectorEl = document.getElementById('clientSector');
+  const clientSector = sectorEl ? sectorEl.value : 'Maracaibo, Zulia';
+  const bcvInput = document.getElementById('bcvRateInput');
+  const rate = bcvInput ? parseFloat(bcvInput.value) : NaN;
+
   let total = 0;
   let itemsListText = '';
 
@@ -463,21 +486,82 @@ function checkoutViaWhatsApp() {
     itemsListText += `▪️ *${item.quantity}x* ${item.name} - $${itemTotal.toFixed(2)}\n`;
   });
 
-  const message = 
+  const bsLine = (!isNaN(rate) && rate > 0)
+    ? `\n🇻🇪 *Equivalente BCV:* Bs. ${(total * rate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (Tasa ref: ${rate.toFixed(2)} Bs/USD)`
+    : '';
+
+  return (
 `🛡️ *SOLICITUD DE PEDIDO / COTIZACIÓN - INMOSEC C.A.*
 📍 *Maracaibo, Venezuela* (RIF: J-408040522)
 ---------------------------------------
 👤 *Cliente:* ${clientName}
+🏘️ *Sector / Zona:* ${clientSector}
 📅 *Fecha:* ${new Date().toLocaleDateString('es-VE')}
 
 📦 *PRODUCTOS / SERVICIOS SOLICITADOS:*
 ${itemsListText}
-💰 *TOTAL ESTIMADO:* $${total.toFixed(2)} USD
+💰 *TOTAL ESTIMADO:* $${total.toFixed(2)} USD${bsLine}
 ---------------------------------------
-✅ *Por favor indíquenme disponibilidad para coordinar visita técnica o instalación en sitio.*`;
+✅ *Por favor indíquenme disponibilidad para coordinar visita técnica o instalación en sitio.*`
+  );
+}
 
+function checkoutViaWhatsApp() {
+  if (cart.length === 0) {
+    alert('Tu carrito está vacío.');
+    return;
+  }
+
+  const targetNumber = document.getElementById('waTargetNumber').value;
+  const message = buildCartQuoteText();
   const encodedUrl = `https://wa.me/${targetNumber}?text=${encodeURIComponent(message)}`;
   window.open(encodedUrl, '_blank');
+}
+
+function copyQuoteToClipboard() {
+  if (cart.length === 0) {
+    showToast('Agrega al menos un producto para copiar');
+    return;
+  }
+
+  const text = buildCartQuoteText();
+  const btn = document.getElementById('copyQuoteBtn');
+
+  function onCopied() {
+    showToast('¡Presupuesto copiado al portapapeles!');
+    if (btn) {
+      const original = btn.innerHTML;
+      btn.innerHTML = '<i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> <span>¡Copiado!</span>';
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => {
+        btn.innerHTML = original;
+        if (window.lucide) lucide.createIcons();
+      }, 1800);
+    }
+  }
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(onCopied).catch(() => {
+      fallbackCopyText(text, onCopied);
+    });
+  } else {
+    fallbackCopyText(text, onCopied);
+  }
+}
+
+function fallbackCopyText(text, cb) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    if (cb) cb();
+  } finally {
+    document.body.removeChild(ta);
+  }
 }
 
 function showToast(msg) {
@@ -1865,6 +1949,21 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('closeCartBtn').addEventListener('click', closeCart);
   document.getElementById('cartBackdrop').addEventListener('click', closeCart);
   document.getElementById('sendWhatsAppOrderBtn').addEventListener('click', checkoutViaWhatsApp);
+
+  const copyQuoteBtn = document.getElementById('copyQuoteBtn');
+  if (copyQuoteBtn) {
+    copyQuoteBtn.addEventListener('click', copyQuoteToClipboard);
+  }
+
+  const bcvRateInput = document.getElementById('bcvRateInput');
+  if (bcvRateInput) {
+    const savedRate = localStorage.getItem('inmosec_bcv_rate');
+    if (savedRate) bcvRateInput.value = savedRate;
+    bcvRateInput.addEventListener('input', () => {
+      localStorage.setItem('inmosec_bcv_rate', bcvRateInput.value);
+      updateCartBcvDisplay();
+    });
+  }
 
   lucide.createIcons();
 });

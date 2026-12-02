@@ -14,13 +14,20 @@
   <link rel="icon" type="image/jpeg" href="assets/logo_ig.jpg">
   <link rel="apple-touch-icon" href="assets/logo_ig.jpg">
 
-  <!-- Metadatos de Previsualización para WhatsApp y Redes (OpenGraph) -->
+  <!-- Metadatos de Previsualización para WhatsApp, Google y Redes (OpenGraph) -->
   <meta name="description" content="INMOSEC C.A. (RIF: J-408040522) — Seguridad Electrónica en Maracaibo y San Francisco. Cercos Eléctricos Linseg, CCTV, Motores de Portón y Alarmas con 12 meses de garantía oficial.">
+  <link rel="canonical" href="https://jvelazco1.github.io/inmosec/">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jvelazco1.github.io/inmosec/">
+  <meta property="og:site_name" content="INMOSEC C.A.">
   <meta property="og:title" content="INMOSEC C.A. | Seguridad Electrónica en Maracaibo">
   <meta property="og:description" content="Cercos Eléctricos Linseg 10.000V, Cámaras CCTV Dahua, Motores de Portón y Servicio Técnico de Emergencia 24/7 en Maracaibo. 12 Meses de Garantía Oficial por Escrito.">
-  <meta property="og:image" content="assets/banner.jpg">
+  <meta property="og:image" content="https://jvelazco1.github.io/inmosec/assets/banner.jpg">
   <meta property="og:locale" content="es_VE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="INMOSEC C.A. | Seguridad Electrónica en Maracaibo">
+  <meta name="twitter:description" content="Cercos Eléctricos Linseg 10.000V, Cámaras CCTV Dahua, Motores de Portón y Servicio Técnico 24/7 en Maracaibo y San Francisco.">
+  <meta name="twitter:image" content="https://jvelazco1.github.io/inmosec/assets/banner.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -337,6 +344,42 @@
         }
       }
     ]
+  }
+  </script>
+
+  <!-- Schema.org JSON-LD para Negocio Local (Google Maps / Zulia) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["LocalBusiness", "ProfessionalService"],
+    "name": "INMOSEC C.A.",
+    "description": "Instalación, reparación y suministro certificado de cercos eléctricos Linseg, cámaras CCTV, motores de portones y alarmas monitoreadas 24/7 en Maracaibo y San Francisco.",
+    "url": "https://jvelazco1.github.io/inmosec/",
+    "logo": "https://jvelazco1.github.io/inmosec/assets/logo_ig.jpg",
+    "image": "https://jvelazco1.github.io/inmosec/assets/banner.jpg",
+    "taxID": "J-408040522",
+    "telephone": ["+58-412-1089607", "+58-424-6130418"],
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Maracaibo",
+      "addressRegion": "Zulia",
+      "addressCountry": "VE"
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Maracaibo" },
+      { "@type": "City", "name": "San Francisco" },
+      { "@type": "AdministrativeArea", "name": "Zulia" }
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "00:00",
+        "closes": "23:59"
+      }
+    ],
+    "sameAs": ["https://www.instagram.com/inmosecc.a/"]
   }
   </script>
 
@@ -3207,28 +3250,60 @@
         </div>
 
         <!-- Footer Checkout WhatsApp -->
-        <div id="cartFooter" class="p-6 border-t border-slate-800 bg-slate-900/80 space-y-4">
-          <div class="flex justify-between items-center text-sm">
-            <span class="text-slate-400">Total Estimado (USD):</span>
-            <span id="cartTotalPrice" class="text-2xl font-black text-brand-cyan font-mono">$0.00</span>
+        <div id="cartFooter" class="p-5 border-t border-slate-800 bg-slate-900/90 space-y-3.5 max-h-[60vh] overflow-y-auto custom-scrollbar">
+          <div class="space-y-2">
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-slate-400">Total Estimado (USD):</span>
+              <span id="cartTotalPrice" class="text-2xl font-black text-brand-cyan font-mono">$0.00</span>
+            </div>
+
+            <!-- Calculadora Rápida Tasa BCV -->
+            <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] text-slate-400 whitespace-nowrap">Tasa BCV:</span>
+                <input type="number" step="0.01" min="0" id="bcvRateInput" placeholder="Ej. 52.5" class="w-20 bg-slate-900 border border-slate-700 text-white font-mono text-xs rounded-md px-2 py-1 focus:outline-none focus:border-brand-cyan">
+              </div>
+              <span id="cartTotalBs" class="text-[11px] font-mono font-bold text-slate-500 text-right truncate">Ingresa tasa para calcular Bs.</span>
+            </div>
           </div>
 
           <div class="space-y-2 pt-2 border-t border-slate-800">
-            <label class="block text-xs text-slate-400">Tu Nombre / Contacto:</label>
-            <input type="text" id="clientName" placeholder="Ej. Carlos Mendoza (Maracaibo)" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-brand-cyan">
-            
-            <label class="block text-xs text-slate-400 mt-2">Enviar pedido al número Inmosec:</label>
-            <select id="waTargetNumber" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-brand-cyan">
-              <option value="584121089607">0412-1089607 (Línea Principal)</option>
-              <option value="584246130418">0424-6130418 (Línea Secundaria)</option>
-            </select>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Tu Nombre:</label>
+                <input type="text" id="clientName" placeholder="Ej. Carlos Mendoza" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2.5 py-2 focus:outline-none focus:border-brand-cyan">
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Zona / Sector:</label>
+                <select id="clientSector" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-2 focus:outline-none focus:border-brand-cyan">
+                  <option value="Maracaibo Norte (Bella Vista / La Lago / 5 de Julio)">Mcbo Norte / Bella Vista</option>
+                  <option value="Maracaibo Oeste (La Limpia / Delicias / Gallo Verde)">Mcbo Oeste / La Limpia</option>
+                  <option value="San Francisco (Coromoto / Sierra Maestra / El Soler)">San Francisco</option>
+                  <option value="Zona Industrial / Comercio / Galpón">Zona Industrial / Comercio</option>
+                  <option value="Otro sector del Edo. Zulia">Otro sector (Zulia)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Enviar pedido al número Inmosec:</label>
+              <select id="waTargetNumber" class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-brand-cyan">
+                <option value="584121089607">0412-1089607 (Línea Principal)</option>
+                <option value="584246130418">0424-6130418 (Línea Secundaria)</option>
+              </select>
+            </div>
           </div>
 
-          <button id="sendWhatsAppOrderBtn" class="w-full bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold py-3 rounded-xl transition-all shadow-lg shadow-emerald-950/40 flex items-center justify-center gap-2 active:scale-95 text-sm">
-            <i data-lucide="message-circle" class="w-5 h-5"></i> Completar Pedido por WhatsApp
-          </button>
+          <div class="space-y-2">
+            <button id="sendWhatsAppOrderBtn" class="w-full bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold py-3 rounded-xl transition-all shadow-lg shadow-emerald-950/40 flex items-center justify-center gap-2 active:scale-95 text-sm cursor-pointer">
+              <i data-lucide="message-circle" class="w-5 h-5"></i> Completar Pedido por WhatsApp
+            </button>
+            <button id="copyQuoteBtn" type="button" class="w-full bg-slate-800/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500/50 text-slate-200 hover:text-brand-cyan font-semibold py-2 rounded-xl transition-all flex items-center justify-center gap-2 active:scale-95 text-xs cursor-pointer">
+              <i data-lucide="copy" class="w-4 h-4 text-brand-cyan"></i> <span>Copiar Presupuesto (Texto)</span>
+            </button>
+          </div>
           <p class="text-[10px] text-center text-slate-500">
-            Se abrirá WhatsApp directamente con la cotización formateada para coordinar instalación en sitio.
+            Envía por WhatsApp o copia el resumen para compartir con tu familia o condominio.
           </p>
         </div>
 
@@ -3261,6 +3336,6 @@
   </a>
 
   <!-- LOGICA JS -->
-  <script src="app.js?v=4.4"></script>
+  <script src="app.js?v=4.5"></script>
 </body>
 </html>
