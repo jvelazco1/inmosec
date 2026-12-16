@@ -191,8 +191,14 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
+    .custom-scrollbar {
+      scrollbar-width: thin;
+      scrollbar-color: #334155 #0a101d;
+    }
+
     .custom-scrollbar::-webkit-scrollbar {
       width: 6px;
+      height: 5px;
     }
 
     .custom-scrollbar::-webkit-scrollbar-track {
@@ -387,6 +393,79 @@
 
     .calidad-row-dimmed {
       opacity: 0.55;
+    }
+
+    @keyframes inmobotFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-3px);
+      }
+    }
+
+    @keyframes inmobotBlink {
+      0%, 92%, 100% {
+        transform: scaleY(1);
+      }
+
+      96% {
+        transform: scaleY(0.14);
+      }
+    }
+
+    @keyframes inmobotScanSweep {
+      0%, 100% {
+        transform: translateX(-2.5px);
+      }
+
+      50% {
+        transform: translateX(2.5px);
+      }
+    }
+
+    @keyframes inmobotWave {
+      0%, 100% {
+        transform: rotate(0deg);
+      }
+
+      35% {
+        transform: rotate(-16deg);
+      }
+
+      70% {
+        transform: rotate(10deg);
+      }
+    }
+
+    .inmobot-float {
+      animation: inmobotFloat 3.4s ease-in-out infinite;
+    }
+
+    .inmobot-blink {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: inmobotBlink 4.8s ease-in-out infinite;
+    }
+
+    .inmobot-scanning .inmobot-iris {
+      animation: inmobotScanSweep 0.9s ease-in-out infinite;
+    }
+
+    .inmobot-replying .inmobot-arm-left {
+      transform-box: fill-box;
+      transform-origin: 85% 25%;
+      animation: inmobotWave 1.1s ease-in-out 2;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .inmobot-float,
+      .inmobot-blink,
+      .inmobot-scanning .inmobot-iris,
+      .inmobot-replying .inmobot-arm-left {
+        animation: none !important;
+      }
     }
   </style>
   <!-- Schema.org JSON-LD para FAQPage (Google Rich Snippets) -->
@@ -3942,6 +4021,10 @@
           ningún compromiso.
         </p>
         <div class="pt-2 flex flex-wrap justify-center gap-3">
+          <button type="button" onclick="openInmobot()"
+            class="bg-slate-900 hover:bg-slate-800 border border-cyan-500/60 hover:border-brand-cyan text-brand-cyan hover:text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all shadow-lg flex items-center gap-2 cursor-pointer active:scale-95">
+            <i data-lucide="bot" class="w-4 h-4"></i> Preguntar a InmoBot
+          </button>
           <a href="https://wa.me/584121089607?text=Hola%20Inmosec,%20tengo%20una%20consulta%20técnica%20sobre%20mi%20propiedad"
             target="_blank" rel="noopener noreferrer"
             class="bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-xl transition-all shadow-lg flex items-center gap-2 active:scale-95">
@@ -4355,7 +4438,7 @@
 
   <!-- TOAST NOTIFICACIÓN -->
   <div id="toast"
-    class="fixed bottom-20 right-6 z-50 bg-slate-900 border border-brand-cyan/60 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    class="fixed bottom-24 right-4 sm:bottom-6 sm:right-24 z-50 bg-slate-900 border border-brand-cyan/60 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="w-6 h-6 rounded-full bg-brand-cyan/20 text-brand-cyan flex items-center justify-center">
       <i data-lucide="check" class="w-4 h-4"></i>
     </div>
@@ -4364,7 +4447,8 @@
 
   <!-- BOTÓN FLOTANTE VOLVER ARRIBA (SUBIR AL TOPE) -->
   <button id="backToTopBtn" type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
-    class="fixed bottom-6 right-6 z-40 bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500 text-slate-300 hover:text-brand-cyan p-3 rounded-full shadow-2xl transition-all duration-300 flex items-center justify-center opacity-0 pointer-events-none translate-y-4 hover:scale-110 active:scale-95 group backdrop-blur-md cursor-pointer"
+    aria-label="Subir al inicio"
+    class="fixed bottom-[88px] right-4 sm:bottom-[92px] sm:right-6 z-40 bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500 text-slate-300 hover:text-brand-cyan p-2.5 sm:p-3 rounded-full shadow-2xl transition-all duration-300 flex items-center justify-center opacity-0 pointer-events-none translate-y-4 hover:scale-110 active:scale-95 group backdrop-blur-md cursor-pointer"
     title="Subir al inicio">
     <i data-lucide="arrow-up" class="w-5 h-5 group-hover:-translate-y-0.5 transition-transform text-brand-cyan"></i>
   </button>
@@ -4385,8 +4469,180 @@
     <i data-lucide="phone-call" class="w-6 h-6"></i>
   </a>
 
+  <!-- BOTÓN FLOTANTE ASISTENTE VIRTUAL INMOBOT (ROBOT CÁMARA DE SEGURIDAD) -->
+  <button id="inmobotFab" type="button" onclick="toggleInmobot()" aria-expanded="false" aria-controls="inmobotWindow"
+    aria-label="Abrir asistente virtual InmoBot"
+    class="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 group flex items-center gap-2.5 bg-gradient-to-br from-slate-900 via-brand-navy to-slate-950 hover:from-slate-800 hover:to-slate-900 border-2 border-cyan-500/70 hover:border-brand-cyan text-white p-2 sm:pl-2.5 sm:pr-4 sm:py-2 rounded-full shadow-[0_10px_30px_rgba(6,182,212,0.32)] transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer">
+    <div class="relative w-10 h-10 rounded-full bg-slate-950 border border-cyan-400/50 flex items-center justify-center shrink-0 overflow-visible">
+      <svg viewBox="42 28 132 108" class="w-8 h-8 inmobot-float overflow-visible" aria-hidden="true">
+        <defs>
+          <linearGradient id="fabCamCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#22d3ee" />
+            <stop offset="100%" stop-color="#0284c7" />
+          </linearGradient>
+        </defs>
+        <line x1="146" y1="45" x2="154" y2="30" stroke="#0e7490" stroke-width="3.2" stroke-linecap="round" />
+        <circle cx="155" cy="28" r="4" fill="#10b981" />
+        <rect x="86" y="102" width="46" height="26" rx="11" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="2" />
+        <polygon points="122,42 162,38 164,89 124,104" fill="url(#fabCamCyan)" />
+        <polygon points="54,54 106,36 162,38 122,50" fill="#38bdf8" />
+        <polygon points="48,60 66,57 68,103 55,95" fill="#05070b" />
+        <path d="M 55 95 L 68 103 L 124 104 L 122 100 L 68 98 Z" fill="#05070b" />
+        <polygon points="65,57 122,50 124,101 68,99" fill="#ffffff" stroke="#0f172a" stroke-width="1.4" stroke-linejoin="round" />
+        <g class="inmobot-blink">
+          <circle cx="98" cy="77" r="15.5" fill="#05070b" />
+          <circle cx="98" cy="77" r="11" fill="none" stroke="#00b4d8" stroke-width="2" />
+          <circle cx="98" cy="77" r="6" fill="#22d3ee" />
+          <circle cx="98" cy="77" r="2.6" fill="#03060d" />
+          <circle cx="101" cy="73.5" r="1.8" fill="#ffffff" />
+        </g>
+        <circle cx="76" cy="65" r="2.2" fill="#10b981" />
+      </svg>
+      <span class="absolute -top-0.5 -right-0.5 flex h-3 w-3">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border-2 border-slate-950"></span>
+      </span>
+    </div>
+    <span class="hidden sm:flex flex-col text-left leading-tight">
+      <span class="text-[10px] font-mono text-brand-cyan font-bold uppercase tracking-wider">Asistente 24/7</span>
+      <span class="text-xs font-black text-white">InmoBot</span>
+    </span>
+  </button>
+
+  <!-- VENTANA FLOTANTE DEL ASISTENTE VIRTUAL INMOBOT -->
+  <div id="inmobotWindow"
+    class="fixed bottom-24 right-3 sm:right-6 z-50 w-[calc(100vw-24px)] sm:w-[395px] h-[min(72vh,540px)] bg-brand-navy border border-cyan-500/45 rounded-3xl shadow-[0_20px_60px_rgba(2,6,23,0.9)] flex flex-col overflow-hidden hidden"
+    role="dialog" aria-modal="false" aria-labelledby="inmobotTitle">
+
+    <!-- Header con Mascota Animada -->
+    <div class="px-4 py-3 bg-gradient-to-r from-slate-950 via-[#07152e] to-slate-950 border-b border-slate-800 flex items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-12 h-12 rounded-2xl bg-[#040914] border border-cyan-500/50 flex items-center justify-center shrink-0 shadow-inner">
+          <svg id="inmobotMascotSvg" viewBox="40 20 140 168" class="w-11 h-11 inmobot-float overflow-visible" aria-hidden="true">
+            <defs>
+              <linearGradient id="hdrCamCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#22d3ee" />
+                <stop offset="55%" stop-color="#00b4d8" />
+                <stop offset="100%" stop-color="#0284c7" />
+              </linearGradient>
+              <linearGradient id="hdrTorsoDark" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#17253d" />
+                <stop offset="100%" stop-color="#070d1a" />
+              </linearGradient>
+            </defs>
+            <line x1="146" y1="45" x2="154" y2="27" stroke="#0e7490" stroke-width="3.2" stroke-linecap="round" />
+            <circle id="inmobotAntennaLed" cx="155" cy="24" r="4.2" fill="#10b981" />
+            <g class="inmobot-arm-left">
+              <path d="M 73 128 C 54 128, 49 144, 57 156" fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round" />
+              <path d="M 73 128 C 54 128, 49 144, 57 156" fill="none" stroke="#334155" stroke-width="7" stroke-linecap="round" />
+              <circle cx="57" cy="157" r="6" fill="#00b4d8" stroke="#05070b" stroke-width="2" />
+            </g>
+            <g>
+              <path d="M 147 128 C 166 130, 170 146, 161 157" fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round" />
+              <path d="M 147 128 C 166 130, 170 146, 161 157" fill="none" stroke="#334155" stroke-width="7" stroke-linecap="round" />
+              <circle cx="161" cy="157" r="6" fill="#00b4d8" stroke="#05070b" stroke-width="2" />
+            </g>
+            <rect x="76" y="114" width="68" height="58" rx="22" fill="url(#hdrTorsoDark)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2" />
+            <rect x="97" y="102" width="26" height="15" rx="5" fill="#0f172a" stroke="#00b4d8" stroke-width="1.6" />
+            <rect x="90" y="128" width="40" height="24" rx="8" fill="#040812" stroke="#1e293b" stroke-width="1.5" />
+            <path d="M 103 134 L 110 131 L 117 134 V 140 C 117 145, 110 148, 110 148 C 110 148, 103 145, 103 140 Z"
+              fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linejoin="round" />
+            <circle cx="110" cy="139" r="2.2" fill="#10b981" />
+            <polygon points="122,42 162,38 164,89 124,104" fill="url(#hdrCamCyan)" />
+            <polygon points="54,54 106,36 162,38 122,50" fill="#38bdf8" />
+            <polygon points="48,60 66,57 68,103 55,95" fill="#05070b" />
+            <path d="M 55 95 L 68 103 L 124 104 L 122 100 L 68 98 Z" fill="#05070b" />
+            <polygon points="65,57 122,50 124,101 68,99" fill="#f8fafc" stroke="#0f172a" stroke-width="1.4" stroke-linejoin="round" />
+            <g class="inmobot-blink">
+              <circle cx="98" cy="77" r="15.5" fill="#05070b" />
+              <circle id="inmobotLensRing" cx="98" cy="77" r="11.5" fill="none" stroke="#00b4d8" stroke-width="2" />
+              <g class="inmobot-iris">
+                <circle id="inmobotIrisCore" cx="98" cy="77" r="6.5" fill="#22d3ee" />
+                <circle cx="98" cy="77" r="3" fill="#03060d" />
+                <circle cx="101" cy="73.5" r="2" fill="#ffffff" />
+              </g>
+            </g>
+            <circle cx="76" cy="65" r="2.2" fill="#10b981" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h3 id="inmobotTitle" class="text-sm font-black text-white truncate">InmoBot • Asistente Virtual</h3>
+          </div>
+          <p id="inmobotStatusText" class="text-[11px] font-mono text-emerald-400 truncate">En línea • FAQ y Catálogo</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="inmobotResetBtn" type="button" onclick="resetInmobotChat()" title="Reiniciar conversación"
+          aria-label="Reiniciar conversación"
+          class="w-8 h-8 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-400 hover:text-brand-cyan flex items-center justify-center transition-colors cursor-pointer">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        </button>
+        <button id="inmobotCloseBtn" type="button" onclick="closeInmobot()" title="Cerrar (Esc)"
+          aria-label="Cerrar asistente virtual"
+          class="w-8 h-8 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Chips de Acceso Rápido -->
+    <div id="inmobotQuickChips"
+      class="px-3 py-2 bg-slate-950/80 border-b border-slate-800/90 flex items-center gap-1.5 overflow-x-auto custom-scrollbar shrink-0">
+      <button type="button" onclick="askInmobot('¿Qué pasa si se va la luz?')"
+        class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-500/60 text-[11px] text-slate-200 hover:text-brand-cyan whitespace-nowrap transition-colors cursor-pointer">
+        💡 Apagones
+      </button>
+      <button type="button" onclick="askInmobot('¿Qué métodos de pago y tasa BCV aceptan?')"
+        class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-500/60 text-[11px] text-slate-200 hover:text-brand-cyan whitespace-nowrap transition-colors cursor-pointer">
+        💳 Pagos / BCV
+      </button>
+      <button type="button" onclick="askInmobot('¿Cuánto cuestan los packs todo incluido?')"
+        class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-500/60 text-[11px] text-slate-200 hover:text-brand-cyan whitespace-nowrap transition-colors cursor-pointer">
+        📦 Packs y precios
+      </button>
+      <button type="button" onclick="askInmobot('¿Puedo ver las cámaras sin internet o fuera de Venezuela?')"
+        class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-500/60 text-[11px] text-slate-200 hover:text-brand-cyan whitespace-nowrap transition-colors cursor-pointer">
+        🎥 Cámaras CCTV
+      </button>
+      <button type="button" onclick="askInmobot('¿Cuánto cuesta el cerco eléctrico de 30 metros?')"
+        class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-500/60 text-[11px] text-slate-200 hover:text-brand-cyan whitespace-nowrap transition-colors cursor-pointer">
+        ⚡ Cercos
+      </button>
+      <button type="button" onclick="askInmobot('¿Qué motores para portones tienen y qué pasa sin luz?')"
+        class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-500/60 text-[11px] text-slate-200 hover:text-brand-cyan whitespace-nowrap transition-colors cursor-pointer">
+        🚪 Portones
+      </button>
+      <button type="button" onclick="askInmobot('¿Qué garantía ofrecen y cuál es su RIF?')"
+        class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-500/60 text-[11px] text-slate-200 hover:text-brand-cyan whitespace-nowrap transition-colors cursor-pointer">
+        🛡️ Garantía
+      </button>
+      <button type="button" onclick="askInmobot('¿En qué zonas de Maracaibo y San Francisco trabajan?')"
+        class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-500/60 text-[11px] text-slate-200 hover:text-brand-cyan whitespace-nowrap transition-colors cursor-pointer">
+        📍 Cobertura
+      </button>
+    </div>
+
+    <!-- Mensajes del Chat -->
+    <div id="inmobotMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-brand-dark/95 custom-scrollbar"
+      aria-live="polite"></div>
+
+    <!-- Barra de entrada -->
+    <form id="inmobotForm" class="p-3 bg-slate-950 border-t border-slate-800 flex items-center gap-2 shrink-0">
+      <label for="inmobotInput" class="sr-only">Escribe tu pregunta para InmoBot</label>
+      <input id="inmobotInput" type="text" autocomplete="off" maxlength="280"
+        placeholder="Pregunta sobre precios, luz, pagos, zonas..."
+        class="flex-1 min-w-0 bg-slate-900 border border-slate-700 focus:border-brand-cyan text-white placeholder-slate-500 text-xs rounded-xl px-3.5 py-2.5 focus:outline-none transition-colors">
+      <button type="submit" aria-label="Enviar consulta"
+        class="bg-brand-cyan bg-gradient-to-r from-brand-blue to-brand-cyan hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold p-2.5 rounded-xl transition-all shadow-md active:scale-95 shrink-0 cursor-pointer">
+        <i data-lucide="send" class="w-4 h-4"></i>
+      </button>
+    </form>
+  </div>
+
   <!-- LOGICA JS -->
-  <script src="app.js?v=4.7"></script>
+  <script src="app.js?v=4.8"></script>
 </body>
 
 </html>
