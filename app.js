@@ -2616,7 +2616,7 @@ function executeInmobotAction(action) {
   }
 }
 
-function appendInmobotMessage(role, text, actions = []) {
+function appendInmobotMessage(role, text, actions = [], actionLayout = 'chips') {
   const container = document.getElementById('inmobotMessages');
   if (!container) return;
 
@@ -2643,7 +2643,7 @@ function appendInmobotMessage(role, text, actions = []) {
       </svg>`;
 
     const bodyCol = document.createElement('div');
-    bodyCol.className = 'max-w-[88%] space-y-2';
+    bodyCol.className = 'max-w-[90%] flex-1 min-w-0 space-y-2';
 
     const bubble = document.createElement('div');
     bubble.className = 'bg-slate-900/95 border border-slate-800 text-slate-200 text-xs leading-relaxed px-3.5 py-2.5 rounded-2xl rounded-tl-sm shadow-sm break-words';
@@ -2652,15 +2652,53 @@ function appendInmobotMessage(role, text, actions = []) {
 
     if (actions && actions.length > 0) {
       const actionsRow = document.createElement('div');
-      actionsRow.className = 'flex flex-wrap gap-1.5';
+      if (actionLayout === 'grid') {
+        actionsRow.className = 'grid grid-cols-2 gap-1.5';
+      } else if (actionLayout === 'list') {
+        actionsRow.className = 'flex flex-col gap-1.5';
+      } else {
+        actionsRow.className = 'flex flex-wrap gap-1.5';
+      }
+
+      const styleClasses = {
+        whatsapp: 'bg-emerald-950/80 hover:bg-emerald-900 border-emerald-500/50 text-emerald-300',
+        danger: 'bg-red-950/70 hover:bg-red-900/80 border-red-500/50 text-red-200 hover:text-white',
+        success: 'bg-emerald-950/70 hover:bg-emerald-900/80 border-emerald-500/50 text-emerald-300 hover:text-white',
+        neutral: 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-200 hover:text-brand-cyan',
+        primary: 'bg-cyan-950/70 hover:bg-cyan-900 border-cyan-500/45 text-brand-cyan hover:text-white'
+      };
+
       actions.forEach(act => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = act.type === 'whatsapp'
-          ? 'px-2.5 py-1.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/50 text-emerald-300 text-[11px] font-semibold transition-colors cursor-pointer'
-          : 'px-2.5 py-1.5 rounded-xl bg-cyan-950/70 hover:bg-cyan-900 border border-cyan-500/40 text-brand-cyan hover:text-white text-[11px] font-semibold transition-colors cursor-pointer';
-        btn.textContent = act.label;
-        btn.addEventListener('click', () => executeInmobotAction(act));
+        const variant = act.style || (act.type === 'whatsapp' ? 'whatsapp' : 'primary');
+        const layoutCls = actionLayout === 'grid'
+          ? 'px-3 py-2.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col gap-0.5 active:scale-95'
+          : (actionLayout === 'list'
+            ? 'px-3 py-2 rounded-xl border text-left text-[11px] font-semibold transition-colors cursor-pointer flex items-center justify-between gap-2'
+            : 'px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold transition-colors cursor-pointer');
+        btn.className = `${layoutCls} ${styleClasses[variant] || styleClasses.primary}`;
+
+        if (actionLayout === 'grid' && act.sublabel) {
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'text-xs font-bold leading-tight';
+          titleSpan.textContent = act.label;
+          const subSpan = document.createElement('span');
+          subSpan.className = 'text-[10px] opacity-80 leading-tight font-normal';
+          subSpan.textContent = act.sublabel;
+          btn.appendChild(titleSpan);
+          btn.appendChild(subSpan);
+        } else {
+          btn.textContent = act.label;
+        }
+
+        btn.addEventListener('click', () => {
+          if (typeof act.onSelect === 'function') {
+            act.onSelect();
+          } else {
+            executeInmobotAction(act);
+          }
+        });
         actionsRow.appendChild(btn);
       });
       bodyCol.appendChild(actionsRow);
@@ -2675,20 +2713,639 @@ function appendInmobotMessage(role, text, actions = []) {
   inmobotHistory.push({ role, text });
 }
 
+// ==========================================
+// FLUJO GUIADO EN 4 RAMAS + CAPTURA CLIENTE/GPS
+// ==========================================
+let inmobotWizard = {
+  branch: null,
+  category: '',
+  detail: '',
+  propertyType: '',
+  payment: '',
+  estimatedUsd: null,
+  coords: null
+};
+let inmobotFormSeq = 0;
+
+function resetInmobotWizardState() {
+  inmobotWizard = {
+    branch: null,
+    category: '',
+    detail: '',
+    propertyType: '',
+    payment: '',
+    estimatedUsd: null,
+    coords: null
+  };
+}
+
+function generateInmobotOrderId() {
+  const now = new Date();
+  const yy = String(now.getFullYear()).slice(-2);
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const dd = String(now.getDate()).padStart(2, '0');
+  const rand = String(Math.floor(1000 + Math.random() * 9000));
+  return `INM-${yy}${mm}${dd}-${rand}`;
+}
+
+function validateClientPhone(phone) {
+  const digits = String(phone || '').replace(/\D/g, '');
+  return digits.length >= 10 && digits.length <= 15;
+}
+
+function sanitizeMapsUrl(rawUrl) {
+  const val = String(rawUrl || '').trim();
+  if (!val) return { valid: true, url: '' };
+  try {
+    const parsed = new URL(val);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return { valid: true, url: parsed.toString() };
+    }
+    return { valid: false, url: '' };
+  } catch (e) {
+    return { valid: false, url: '' };
+  }
+}
+
+function dispatchInmobotOrderReport(orderPayload) {
+  try {
+    const raw = localStorage.getItem('inmosec_bot_orders');
+    const existing = raw ? JSON.parse(raw) : [];
+    const list = Array.isArray(existing) ? existing : [];
+    list.unshift(orderPayload);
+    localStorage.setItem('inmosec_bot_orders', JSON.stringify(list.slice(0, 20)));
+  } catch (e) {}
+
+  // Hook listo para Fase 2 (App de Reportes en nube / Supabase / Google Apps Script)
+  const reportEndpoint = typeof window.INMOBOT_REPORT_ENDPOINT === 'string'
+    ? window.INMOBOT_REPORT_ENDPOINT.trim()
+    : '';
+  if (reportEndpoint && /^https?:\/\//i.test(reportEndpoint) && typeof fetch === 'function') {
+    try {
+      fetch(reportEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(orderPayload),
+        keepalive: true
+      }).catch(() => {});
+    } catch (e) {}
+  }
+}
+
+function buildInmobotWhatsAppText(orderPayload) {
+  const branchTag = (orderPayload.branch || 'SOLICITUD').toUpperCase();
+  const lines = [
+    `🛡️ *SOLICITUD INMOSEC BOT (${branchTag})*`,
+    `🆔 *Orden:* ${orderPayload.orderId}`,
+    `📌 *Tipo:* ${orderPayload.branch}`,
+    `🔧 *Categoría:* ${orderPayload.category}`
+  ];
+  if (orderPayload.detail) lines.push(`📋 *Detalle:* ${orderPayload.detail}`);
+  if (orderPayload.propertyType) lines.push(`🏢 *Propiedad:* ${orderPayload.propertyType}`);
+  if (orderPayload.paymentMethod) lines.push(`💳 *Pago preferido:* ${orderPayload.paymentMethod}`);
+  if (orderPayload.estimatedUsd !== null && orderPayload.estimatedUsd !== undefined) {
+    lines.push(`💰 *Referencia estimada:* $${Number(orderPayload.estimatedUsd).toFixed(2)} USD`);
+  }
+  lines.push('---------------------------------------');
+  lines.push(`👤 *Cliente:* ${orderPayload.client.name}`);
+  lines.push(`📱 *Teléfono:* ${orderPayload.client.phone}`);
+  lines.push(`🏘️ *Sector:* ${orderPayload.client.sector}`);
+  lines.push(`📍 *Dirección:* ${orderPayload.client.address}`);
+  lines.push(`🗺️ *Google Maps:* ${orderPayload.client.mapsUrl || 'No adjunto'}`);
+  if (orderPayload.client.notes) lines.push(`📝 *Notas:* ${orderPayload.client.notes}`);
+  lines.push('---------------------------------------');
+  lines.push('✅ *Solicitud generada desde InmoBot Web (Maracaibo / San Francisco).*');
+  return lines.join('\n');
+}
+
+function showInmobotMainMenu() {
+  resetInmobotWizardState();
+  setInmobotVisualState('idle');
+  appendInmobotMessage(
+    'bot',
+    '¡Hola! Soy **InmoBot** de **INMOSEC C.A.**\nElige una de estas **4 opciones** para atenderte paso a paso (o escribe tu pregunta abajo):',
+    [
+      {
+        label: '💰 Presupuesto',
+        sublabel: 'CCTV, Cercos, Portones, Packs',
+        style: 'primary',
+        onSelect: () => startInmobotBranch('Presupuesto')
+      },
+      {
+        label: '🚨 Falla / Soporte',
+        sublabel: 'Urgencias, reparaciones, rescate',
+        style: 'danger',
+        onSelect: () => startInmobotBranch('Falla')
+      },
+      {
+        label: '🛒 Compra',
+        sublabel: 'Packs, catálogo o tu carrito',
+        style: 'success',
+        onSelect: () => startInmobotBranch('Compra')
+      },
+      {
+        label: '❓ Preguntas (FAQ)',
+        sublabel: 'Pagos BCV, luz, garantía, zonas',
+        style: 'neutral',
+        onSelect: () => startInmobotBranch('FAQ')
+      }
+    ],
+    'grid'
+  );
+}
+
+function proceedToInmobotClientForm(introText) {
+  setInmobotVisualState('replying');
+  appendInmobotMessage('bot', introText);
+  appendInmobotClientForm();
+  setTimeout(() => setInmobotVisualState('idle'), 1400);
+}
+
+function startInmobotBranch(branch) {
+  const win = document.getElementById('inmobotWindow');
+  if (win && win.classList.contains('hidden')) {
+    openInmobot();
+  }
+
+  resetInmobotWizardState();
+  inmobotWizard.branch = branch;
+
+  if (branch === 'Presupuesto') {
+    appendInmobotMessage('user', '💰 Solicitar Presupuesto');
+    setInmobotVisualState('replying');
+    appendInmobotMessage(
+      'bot',
+      '¿Qué sistema deseas presupuestar para tu propiedad?',
+      [
+        {
+          label: '🎥 Cámaras CCTV',
+          onSelect: () => {
+            inmobotWizard.category = 'Cámaras CCTV';
+            appendInmobotMessage('user', '🎥 Cámaras CCTV');
+            appendInmobotMessage('bot', '¿Cuántas cámaras y tecnología necesitas aproximadamente?', [
+              { label: '2 Cámaras Full HD (~$160+)', onSelect: () => selectBudgetPropertyStep('2 Cámaras Full HD 1080p', 160) },
+              { label: '4 Cámaras Full Color 24/7 (~$275+)', onSelect: () => selectBudgetPropertyStep('4 Cámaras Full Color 24/7', 275) },
+              { label: '8 Cámaras Full Color 24/7 (~$470+)', onSelect: () => selectBudgetPropertyStep('8 Cámaras Full Color 24/7', 470) },
+              { label: '16 Cámaras Corporativo (~$880+)', onSelect: () => selectBudgetPropertyStep('16 Cámaras Corporativo', 880) },
+              { label: 'Híbrido con Domo PTZ 360°', onSelect: () => selectBudgetPropertyStep('Kit Híbrido + Domo PTZ 360°', null) },
+              { label: 'No estoy seguro (Asesoría en sitio)', onSelect: () => selectBudgetPropertyStep('Requiere evaluación en sitio', null) }
+            ], 'list');
+          }
+        },
+        {
+          label: '⚡ Cerco Eléctrico Linseg',
+          onSelect: () => {
+            inmobotWizard.category = 'Cerco Eléctrico Linseg';
+            appendInmobotMessage('user', '⚡ Cerco Eléctrico Linseg');
+            appendInmobotMessage('bot', '¿Cuál es el metraje aproximado de tu perímetro?', [
+              { label: 'Hasta 15 metros (~$247.50)', onSelect: () => selectDirectDetailAndForm('Hasta 15 metros lineales', 247.5) },
+              { label: '30 metros estándar (~$345.00)', onSelect: () => selectDirectDetailAndForm('30 metros lineales estándar', 345) },
+              { label: '50 metros quinta (~$475.00)', onSelect: () => selectDirectDetailAndForm('50 metros lineales', 475) },
+              { label: '80 metros o más (~$670.00+)', onSelect: () => selectDirectDetailAndForm('80+ metros lineales', 670) },
+              { label: 'No sé los metros (Medición Gratis)', onSelect: () => selectDirectDetailAndForm('Medición técnica gratuita en sitio', null) }
+            ], 'list');
+          }
+        },
+        {
+          label: '🚪 Motor de Portón Eléctrico',
+          onSelect: () => {
+            inmobotWizard.category = 'Motor de Portón Eléctrico';
+            appendInmobotMessage('user', '🚪 Motor de Portón Eléctrico');
+            appendInmobotMessage('bot', '¿Qué tipo y capacidad de portón necesitas automatizar?', [
+              { label: 'Corredizo 400Kg Residencial ($280)', onSelect: () => selectDirectDetailAndForm('Corredizo 400Kg Llave en Mano', 280) },
+              { label: 'Corredizo 600Kg Uso Continuo ($320)', onSelect: () => selectDirectDetailAndForm('Corredizo 600Kg Uso Continuo', 320) },
+              { label: 'Corredizo 1200Kg Industrial ($490)', onSelect: () => selectDirectDetailAndForm('Corredizo 1200Kg Condominio/Industrial', 490) },
+              { label: 'Batiente 1 Brazo / 1 Hoja ($350)', onSelect: () => selectDirectDetailAndForm('Batiente 1 Brazo Electromecánico', 350) },
+              { label: 'Batiente Doble Brazo / 2 Hojas ($460)', onSelect: () => selectDirectDetailAndForm('Batiente Doble Brazo', 460) },
+              { label: 'Batiente Hidráulico Condominio ($620)', onSelect: () => selectDirectDetailAndForm('Batiente Hidráulico Alto Tráfico', 620) }
+            ], 'list');
+          }
+        },
+        {
+          label: '🔔 Alarma y Monitoreo 24/7',
+          onSelect: () => {
+            inmobotWizard.category = 'Alarmas y Monitoreo';
+            appendInmobotMessage('user', '🔔 Alarma y Monitoreo 24/7');
+            appendInmobotMessage('bot', 'Elige la solución de alarma o monitoreo:', [
+              { label: 'Central de Alarma GSM/Wi-Fi ($150)', onSelect: () => selectDirectDetailAndForm('Central de Alarma Monitoreada GSM/Wi-Fi', 150) },
+              { label: 'Central + Sensores Antimascotas', onSelect: () => selectDirectDetailAndForm('Kit Alarma + Sensores PIR Antimascotas', null) },
+              { label: 'Plan Monitoreo Residencial ($25/mes)', onSelect: () => selectDirectDetailAndForm('Plan Monitoreo Residencial 24/7', 25) },
+              { label: 'Plan Monitoreo Comercial ($45/mes)', onSelect: () => selectDirectDetailAndForm('Plan Monitoreo Comercial / Galpones 24/7', 45) }
+            ], 'list');
+          }
+        },
+        {
+          label: '📦 Pack «Todo Incluido»',
+          onSelect: () => {
+            inmobotWizard.category = 'Pack Todo Incluido';
+            appendInmobotMessage('user', '📦 Pack «Todo Incluido»');
+            appendInmobotMessage('bot', 'Selecciona el Pack llave en mano que te interesa:', [
+              { label: 'Hogar Seguro CCTV 4 cám. ($260)', onSelect: () => selectDirectDetailAndForm('Pack Hogar Seguro CCTV', 260) },
+              { label: 'Perímetro Cerco Linseg 30m ($340)', onSelect: () => selectDirectDetailAndForm('Pack Perímetro Cerco Linseg', 340) },
+              { label: 'Portón Automático Confort ($295)', onSelect: () => selectDirectDetailAndForm('Pack Portón Automático Confort', 295) },
+              { label: 'Comercio & Condominio Dual ($590)', onSelect: () => selectDirectDetailAndForm('Pack Comercio & Condominio', 590) }
+            ], 'list');
+          }
+        }
+      ],
+      'list'
+    );
+  } else if (branch === 'Falla') {
+    appendInmobotMessage('user', '🚨 Reportar Falla / Soporte');
+    setInmobotVisualState('replying');
+    appendInmobotMessage(
+      'bot',
+      'Atendemos fallas técnicas en Maracaibo y San Francisco. ¿Qué equipo presenta el problema?',
+      [
+        { label: '⚡ Cerco disparado / Sirena no para', style: 'danger', onSelect: () => selectFaultPriority('Cerco Eléctrico disparado / Sirena activa') },
+        { label: '🚪 Portón atascado / No abre / Control', style: 'danger', onSelect: () => selectFaultPriority('Motor de Portón trabado o sin respuesta') },
+        { label: '🎥 Cámaras sin señal / DVR no graba', style: 'primary', onSelect: () => selectFaultPriority('Cámaras CCTV sin señal / Falla DVR') },
+        { label: '🔔 Alarma pitando / Falla de batería', style: 'primary', onSelect: () => selectFaultPriority('Central de Alarma pitando / Batería') },
+        { label: '🔧 Mantenimiento preventivo / Otra falla', style: 'neutral', onSelect: () => selectFaultPriority('Mantenimiento o revisión técnica general') }
+      ],
+      'list'
+    );
+  } else if (branch === 'Compra') {
+    appendInmobotMessage('user', '🛒 Realizar Compra');
+    setInmobotVisualState('replying');
+
+    const buyOptions = [];
+    if (cart.length > 0) {
+      const count = cart.reduce((s, i) => s + i.quantity, 0);
+      const total = getCartUsdTotal();
+      buyOptions.push({
+        label: `🛒 Comprar mi Carrito actual (${count} ítem(s) • $${total.toFixed(2)})`,
+        style: 'success',
+        onSelect: () => {
+          inmobotWizard.category = 'Pedido de Carrito Web';
+          const itemsSummary = cart.map(i => `${i.quantity}x ${i.name}`).join(', ');
+          selectPaymentMethodStep(itemsSummary, total);
+        }
+      });
+    }
+
+    buyOptions.push(
+      {
+        label: '📦 Packs Todo Incluido ($260 - $590)',
+        style: 'primary',
+        onSelect: () => {
+          inmobotWizard.category = 'Compra de Pack Todo Incluido';
+          appendInmobotMessage('user', '📦 Packs Todo Incluido');
+          appendInmobotMessage('bot', '¿Cuál pack deseas ordenar?', [
+            { label: 'Pack Hogar Seguro CCTV ($260)', onSelect: () => selectPaymentMethodStep('Pack Hogar Seguro CCTV', 260) },
+            { label: 'Pack Perímetro Cerco Linseg ($340)', onSelect: () => selectPaymentMethodStep('Pack Perímetro Cerco Linseg', 340) },
+            { label: 'Pack Portón Confort ($295)', onSelect: () => selectPaymentMethodStep('Pack Portón Automático Confort', 295) },
+            { label: 'Pack Comercio & Condominio ($590)', onSelect: () => selectPaymentMethodStep('Pack Comercio & Condominio', 590) }
+          ], 'list');
+        }
+      },
+      {
+        label: '🛠️ Equipos individuales del Catálogo',
+        style: 'primary',
+        onSelect: () => {
+          inmobotWizard.category = 'Compra de Equipo Individual';
+          appendInmobotMessage('user', '🛠️ Equipos individuales');
+          appendInmobotMessage('bot', 'Elige el equipo que deseas comprar:', [
+            { label: 'Energizador Linseg MAX 1 RF ($135)', onSelect: () => selectPaymentMethodStep('Energizador Linseg MAX 1 RF con Llave y Control', 135) },
+            { label: 'Batería de Respaldo 12V 7Ah ($24)', onSelect: () => selectPaymentMethodStep('Batería de Respaldo 12V 7Ah', 24) },
+            { label: 'Controles Remotos Portón 433MHz ($15)', onSelect: () => selectPaymentMethodStep('Controles Remotos Programados', 15) },
+            { label: 'Sensor Movimiento Antimascotas ($20)', onSelect: () => selectPaymentMethodStep('Sensor Infrarrojo Antimascotas', 20) },
+            { label: 'Cámara Robótica PTZ 360° ($110)', onSelect: () => selectPaymentMethodStep('Cámara Robótica PTZ 360°', 110) },
+            { label: 'Kit 8 Cámaras + DVR + 2TB ($360)', onSelect: () => selectPaymentMethodStep('Kit 8 Cámaras CCTV + DVR + 2TB', 360) }
+          ], 'list');
+        }
+      },
+      {
+        label: '📡 Contratar Monitoreo 24/7 ($25-$45/mes)',
+        style: 'neutral',
+        onSelect: () => {
+          inmobotWizard.category = 'Plan de Monitoreo 24/7';
+          appendInmobotMessage('user', '📡 Contratar Monitoreo 24/7');
+          appendInmobotMessage('bot', 'Selecciona tu plan de monitoreo:', [
+            { label: 'Plan Monitoreo Residencial ($25/mes)', onSelect: () => selectPaymentMethodStep('Plan de Monitoreo Residencial 24/7', 25) },
+            { label: 'Plan Monitoreo Comercial ($45/mes)', onSelect: () => selectPaymentMethodStep('Plan de Monitoreo Comercial y Galpones 24/7', 45) }
+          ], 'list');
+        }
+      }
+    );
+
+    appendInmobotMessage('bot', '¿Qué producto o servicio deseas comprar?', buyOptions, 'list');
+  } else if (branch === 'FAQ') {
+    appendInmobotMessage('user', '❓ Preguntas Frecuentes (FAQ)');
+    setInmobotVisualState('replying');
+    appendInmobotMessage(
+      'bot',
+      'Elige el tema que quieres consultar (o escribe cualquier duda abajo):',
+      [
+        { label: '💡 ¿Funciona sin luz / apagones?', onSelect: () => askInmobot('¿Qué pasa si se va la luz?') },
+        { label: '💳 Métodos de pago y tasa BCV', onSelect: () => askInmobot('¿Qué métodos de pago y tasa BCV aceptan?') },
+        { label: '🎥 Cámaras sin internet / Celular', onSelect: () => askInmobot('¿Puedo ver mis cámaras sin internet o fuera de Venezuela?') },
+        { label: '⚡ ¿Cerco es legal y seguro p/ mascotas?', onSelect: () => askInmobot('¿El cerco eléctrico es legal y seguro para mascotas?') },
+        { label: '🛡️ Garantía por escrito y RIF', onSelect: () => askInmobot('¿Ofrecen garantía por escrito y cuál es su RIF?') },
+        { label: '⏱️ Tiempos e inspección gratuita', onSelect: () => askInmobot('¿Cuánto tiempo toma la instalación y la visita tiene costo?') },
+        { label: '📍 Cobertura Maracaibo y San Fco.', onSelect: () => askInmobot('¿En qué zonas de Maracaibo y San Francisco trabajan?') },
+        { label: '🔧 ¿Reparan equipos de terceros?', onSelect: () => askInmobot('¿Reparan cercos instalados por otra empresa?') }
+      ],
+      'list'
+    );
+  }
+}
+
+function selectBudgetPropertyStep(detailText, estPrice) {
+  inmobotWizard.detail = detailText;
+  inmobotWizard.estimatedUsd = estPrice;
+  appendInmobotMessage('user', detailText);
+  appendInmobotMessage('bot', '¿Para qué tipo de inmueble es la instalación?', [
+    { label: '🏠 Casa / Quinta / Apartamento', onSelect: () => finalizePropertyAndShowForm('Residencial (Casa / Quinta)') },
+    { label: '🏪 Comercio / Farmacia / Oficina', onSelect: () => finalizePropertyAndShowForm('Comercial / Oficina') },
+    { label: '🏭 Galpón / Condominio / Finca', onSelect: () => finalizePropertyAndShowForm('Industrial / Condominio') }
+  ], 'list');
+}
+
+function finalizePropertyAndShowForm(propLabel) {
+  inmobotWizard.propertyType = propLabel;
+  appendInmobotMessage('user', propLabel);
+  proceedToInmobotClientForm('Perfecto. Completa tus datos y ubicación (opcional GPS/Maps) para generar tu orden y enviarla por WhatsApp:');
+}
+
+function selectDirectDetailAndForm(detailText, estPrice) {
+  inmobotWizard.detail = detailText;
+  inmobotWizard.estimatedUsd = estPrice;
+  appendInmobotMessage('user', detailText);
+  proceedToInmobotClientForm('Excelente. Completa tus datos y ubicación para enviarte la solicitud detallada por WhatsApp:');
+}
+
+function selectFaultPriority(faultCategory) {
+  inmobotWizard.category = faultCategory;
+  appendInmobotMessage('user', faultCategory);
+  appendInmobotMessage('bot', '¿Cuál es la urgencia y origen del equipo?', [
+    { label: '🚨 Emergencia HOY (Equipo Inmosec)', style: 'danger', onSelect: () => selectDirectDetailAndForm('Emergencia HOY • Instalación Inmosec', null) },
+    { label: '🚨 Emergencia HOY (Otra empresa)', style: 'danger', onSelect: () => selectDirectDetailAndForm('Emergencia HOY • Instalado por terceros', null) },
+    { label: '📅 Revisión programada 24-48h', style: 'primary', onSelect: () => selectDirectDetailAndForm('Revisión técnica programada (24-48h)', null) },
+    { label: '🔧 Rescate / Mantenimiento equipo de terceros', style: 'neutral', onSelect: () => selectDirectDetailAndForm('Rescate técnico de instalación de terceros', null) }
+  ], 'list');
+}
+
+function selectPaymentMethodStep(detailText, estPrice) {
+  inmobotWizard.detail = detailText;
+  inmobotWizard.estimatedUsd = estPrice;
+  appendInmobotMessage('user', detailText);
+  appendInmobotMessage('bot', '¿Con qué método prefieres pagar?', [
+    { label: 'Zelle', onSelect: () => finalizePaymentAndShowForm('Zelle') },
+    { label: 'Pago Móvil (Tasa Oficial BCV)', onSelect: () => finalizePaymentAndShowForm('Pago Móvil (Tasa Oficial BCV)') },
+    { label: 'Efectivo USD (Contra entrega)', onSelect: () => finalizePaymentAndShowForm('Efectivo USD (Fin de obra)') },
+    { label: 'Binance USDT', onSelect: () => finalizePaymentAndShowForm('Binance USDT') },
+    { label: 'Transferencia Banesco / Mercantil', onSelect: () => finalizePaymentAndShowForm('Transferencia Banesco / Mercantil') }
+  ], 'list');
+}
+
+function finalizePaymentAndShowForm(paymentLabel) {
+  inmobotWizard.payment = paymentLabel;
+  appendInmobotMessage('user', paymentLabel);
+  proceedToInmobotClientForm('¡Listo! Ingresa tus datos, dirección y ubicación en Google Maps para generar tu orden y abrir WhatsApp:');
+}
+
+function appendInmobotClientForm() {
+  const container = document.getElementById('inmobotMessages');
+  if (!container) return;
+
+  const seq = ++inmobotFormSeq;
+  const ids = {
+    name: `inmobotClientName_${seq}`,
+    phone: `inmobotClientPhone_${seq}`,
+    sector: `inmobotClientSector_${seq}`,
+    address: `inmobotClientAddress_${seq}`,
+    maps: `inmobotClientMaps_${seq}`,
+    notes: `inmobotClientNotes_${seq}`,
+    target: `inmobotWaTarget_${seq}`
+  };
+
+  const card = document.createElement('form');
+  card.className = 'bg-slate-900/95 border border-cyan-500/45 rounded-2xl p-3.5 space-y-2.5 shadow-lg';
+  card.noValidate = true;
+
+  card.innerHTML = `
+    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+      <div>
+        <span class="text-[10px] font-mono font-bold uppercase text-brand-cyan block">${escapeHtml(inmobotWizard.branch || 'Solicitud')}</span>
+        <span class="text-xs font-bold text-white">${escapeHtml(inmobotWizard.category || 'Datos de contacto')}</span>
+      </div>
+      <span class="text-[10px] font-mono text-emerald-400 bg-emerald-950/70 border border-emerald-500/30 px-2 py-0.5 rounded-full">Paso Final</span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <div>
+        <label for="${ids.name}" class="block text-[11px] text-slate-300 font-semibold mb-1">Nombre completo *</label>
+        <input id="${ids.name}" type="text" required maxlength="80" placeholder="Ej. Carlos Mendoza"
+          class="w-full bg-slate-950 border border-slate-700 focus:border-brand-cyan text-white text-xs rounded-lg px-2.5 py-2 focus:outline-none">
+      </div>
+      <div>
+        <label for="${ids.phone}" class="block text-[11px] text-slate-300 font-semibold mb-1">Teléfono celular *</label>
+        <input id="${ids.phone}" type="tel" required maxlength="20" placeholder="Ej. 0412-1234567"
+          class="w-full bg-slate-950 border border-slate-700 focus:border-brand-cyan text-white text-xs rounded-lg px-2.5 py-2 focus:outline-none">
+      </div>
+    </div>
+
+    <div>
+      <label for="${ids.sector}" class="block text-[11px] text-slate-300 font-semibold mb-1">Sector / Zona *</label>
+      <select id="${ids.sector}"
+        class="w-full bg-slate-950 border border-slate-700 focus:border-brand-cyan text-white text-xs rounded-lg px-2.5 py-2 focus:outline-none">
+        <option value="Maracaibo Norte / Este (Bella Vista, La Lago, 5 de Julio)">Mcbo Norte / Bella Vista / La Lago</option>
+        <option value="Maracaibo Oeste / Centro (La Limpia, Delicias, C1-C3)">Mcbo Oeste / La Limpia / Delicias</option>
+        <option value="San Francisco (La Coromoto, Los Cortijos, Sierra Maestra)">San Francisco / Zona Sur</option>
+        <option value="Zona Industrial / Comercial">Zona Industrial / Comercial</option>
+        <option value="Otro sector del Edo. Zulia">Otro sector del Edo. Zulia</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="${ids.address}" class="block text-[11px] text-slate-300 font-semibold mb-1">Dirección exacta y punto de referencia *</label>
+      <textarea id="${ids.address}" rows="2" required maxlength="240" placeholder="Av./Calle, urb., casa/edificio, punto de referencia..."
+        class="w-full bg-slate-950 border border-slate-700 focus:border-brand-cyan text-white text-xs rounded-lg px-2.5 py-1.5 focus:outline-none resize-none"></textarea>
+    </div>
+
+    <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2.5 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[11px] font-semibold text-slate-200">Ubicación Google Maps</span>
+        <button type="button" data-gps-btn="1"
+          class="px-2.5 py-1 rounded-lg bg-cyan-950 hover:bg-cyan-900 border border-cyan-500/50 text-brand-cyan text-[11px] font-bold transition-colors cursor-pointer shrink-0">
+          📍 Usar mi GPS
+        </button>
+      </div>
+      <div data-gps-status="1" class="hidden text-[11px] font-mono"></div>
+      <label for="${ids.maps}" class="sr-only">Enlace de Google Maps</label>
+      <input id="${ids.maps}" type="url" maxlength="300" placeholder="Opcional: pega enlace https://maps.google.com/..."
+        class="w-full bg-slate-900 border border-slate-700 focus:border-brand-cyan text-white text-xs rounded-lg px-2.5 py-1.5 focus:outline-none">
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <div>
+        <label for="${ids.notes}" class="block text-[11px] text-slate-400 mb-1">Notas (Opcional)</label>
+        <input id="${ids.notes}" type="text" maxlength="160" placeholder="Horario o detalle extra"
+          class="w-full bg-slate-950 border border-slate-700 focus:border-brand-cyan text-white text-xs rounded-lg px-2.5 py-2 focus:outline-none">
+      </div>
+      <div>
+        <label for="${ids.target}" class="block text-[11px] text-slate-400 mb-1">Enviar a línea:</label>
+        <select id="${ids.target}"
+          class="w-full bg-slate-950 border border-slate-700 focus:border-brand-cyan text-white text-xs rounded-lg px-2 py-2 focus:outline-none">
+          <option value="584121089607">0412-1089607 (Principal)</option>
+          <option value="584246130418">0424-6130418 (Secundaria)</option>
+        </select>
+      </div>
+    </div>
+
+    <div data-form-error="1" class="hidden text-[11px] text-red-400 bg-red-950/60 border border-red-500/40 rounded-lg px-2.5 py-1.5"></div>
+
+    <div class="flex items-center gap-2 pt-1">
+      <button type="submit"
+        class="flex-1 bg-emerald-500 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold text-xs py-2.5 px-3 rounded-xl transition-all shadow-md active:scale-95 cursor-pointer">
+        Enviar Solicitud por WhatsApp
+      </button>
+      <button type="button" data-back-menu="1"
+        class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-colors cursor-pointer">
+        Menú
+      </button>
+    </div>
+  `;
+
+  const gpsBtn = card.querySelector('[data-gps-btn="1"]');
+  const gpsStatus = card.querySelector('[data-gps-status="1"]');
+  const mapsInput = card.querySelector(`#${ids.maps}`);
+  const errorBox = card.querySelector('[data-form-error="1"]');
+  const backBtn = card.querySelector('[data-back-menu="1"]');
+
+  if (backBtn) {
+    backBtn.addEventListener('click', () => showInmobotMainMenu());
+  }
+
+  if (gpsBtn && gpsStatus && mapsInput) {
+    gpsBtn.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        gpsStatus.textContent = 'Tu navegador no soporta GPS; pega el enlace manualmente.';
+        gpsStatus.className = 'text-[11px] font-mono text-amber-300';
+        return;
+      }
+      gpsBtn.disabled = true;
+      gpsStatus.textContent = 'Obteniendo ubicación GPS…';
+      gpsStatus.className = 'text-[11px] font-mono text-brand-cyan';
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          gpsBtn.disabled = false;
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          const acc = Math.round(pos.coords.accuracy || 0);
+          inmobotWizard.coords = { lat: Number(lat), lng: Number(lng), accuracy: acc };
+          mapsInput.value = `https://maps.google.com/?q=${lat},${lng}`;
+          gpsStatus.textContent = `✓ GPS capturado (±${acc}m): ${lat}, ${lng}`;
+          gpsStatus.className = 'text-[11px] font-mono text-emerald-400';
+        },
+        () => {
+          gpsBtn.disabled = false;
+          gpsStatus.textContent = 'No se pudo obtener GPS (permiso denegado o sin señal). Pega el enlace de Maps o escribe tu dirección.';
+          gpsStatus.className = 'text-[11px] font-mono text-amber-300';
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+      );
+    });
+  }
+
+  card.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nameEl = card.querySelector(`#${ids.name}`);
+    const phoneEl = card.querySelector(`#${ids.phone}`);
+    const sectorEl = card.querySelector(`#${ids.sector}`);
+    const addrEl = card.querySelector(`#${ids.address}`);
+    const notesEl = card.querySelector(`#${ids.notes}`);
+    const targetEl = card.querySelector(`#${ids.target}`);
+
+    const name = nameEl ? nameEl.value.trim() : '';
+    const phone = phoneEl ? phoneEl.value.trim() : '';
+    const sector = sectorEl ? sectorEl.value : 'Maracaibo';
+    const address = addrEl ? addrEl.value.trim() : '';
+    const notes = notesEl ? notesEl.value.trim() : '';
+    const targetNumber = targetEl ? targetEl.value : '584121089607';
+    const mapsCheck = sanitizeMapsUrl(mapsInput ? mapsInput.value : '');
+
+    const errors = [];
+    if (name.length < 2) errors.push('Ingresa tu nombre.');
+    if (!validateClientPhone(phone)) errors.push('Ingresa un teléfono celular válido (10 a 15 dígitos).');
+    if (address.length < 5) errors.push('Ingresa tu dirección y punto de referencia.');
+    if (!mapsCheck.valid) errors.push('El enlace de Google Maps debe iniciar con https:// o http://.');
+
+    if (errors.length > 0) {
+      if (errorBox) {
+        errorBox.textContent = errors[0];
+        errorBox.classList.remove('hidden');
+      }
+      return;
+    }
+
+    if (errorBox) errorBox.classList.add('hidden');
+
+    const orderId = generateInmobotOrderId();
+    const orderPayload = {
+      orderId,
+      createdAt: new Date().toISOString(),
+      branch: inmobotWizard.branch || 'Presupuesto',
+      category: inmobotWizard.category || 'Consulta General',
+      detail: inmobotWizard.detail || '',
+      propertyType: inmobotWizard.propertyType || '',
+      paymentMethod: inmobotWizard.payment || '',
+      estimatedUsd: inmobotWizard.estimatedUsd,
+      client: {
+        name,
+        phone,
+        sector,
+        address,
+        mapsUrl: mapsCheck.url,
+        coords: inmobotWizard.coords,
+        notes
+      },
+      targetNumber
+    };
+
+    dispatchInmobotOrderReport(orderPayload);
+
+    const waText = buildInmobotWhatsAppText(orderPayload);
+    const waUrl = `https://wa.me/${targetNumber}?text=${encodeURIComponent(waText)}`;
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+    const submitBtn = card.querySelector('button[type="submit"]');
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = `✓ Orden ${orderId} generada`;
+      submitBtn.className = 'flex-1 bg-slate-800 text-emerald-400 border border-emerald-500/40 font-bold text-xs py-2.5 px-3 rounded-xl cursor-default';
+    }
+
+    appendInmobotMessage(
+      'bot',
+      `✅ **Solicitud ${orderId} lista**\n• **Tipo:** ${orderPayload.branch} (${orderPayload.category})\n• **Cliente:** ${name} (${phone})\n• **Ubicación:** ${sector}${mapsCheck.url ? ' • Con pin Google Maps' : ''}\n\nSi WhatsApp no se abrió automáticamente, usa el botón de abajo:`,
+      [
+        {
+          label: '📲 Abrir WhatsApp con mi Solicitud',
+          style: 'whatsapp',
+          onSelect: () => window.open(waUrl, '_blank', 'noopener,noreferrer')
+        },
+        {
+          label: '🏠 Hacer otra consulta',
+          style: 'neutral',
+          onSelect: () => showInmobotMainMenu()
+        }
+      ]
+    );
+  });
+
+  container.appendChild(card);
+  container.scrollTop = container.scrollHeight;
+}
+
 function resetInmobotChat() {
   const container = document.getElementById('inmobotMessages');
   if (!container) return;
   container.innerHTML = '';
   inmobotHistory = [];
-  setInmobotVisualState('idle');
-  appendInmobotMessage(
-    'bot',
-    '¡Hola! Soy **InmoBot**, el asistente de **INMOSEC C.A.**\nResuelvo dudas de **Preguntas Frecuentes**, precios de Packs, cálculo de cercos por metro, cámaras CCTV, portones, pagos BCV y cobertura en Maracaibo y San Francisco.',
-    [
-      { label: 'Agendar Inspección Gratis', type: 'openInspection' },
-      { label: 'Cotizar en Segundos', type: 'quoteTab', tab: 'cctv' }
-    ]
-  );
+  showInmobotMainMenu();
 }
 
 async function askInmobot(queryText) {
@@ -2705,7 +3362,11 @@ async function askInmobot(queryText) {
 
   const reply = await resolveInmobotReply(clean);
   setInmobotVisualState('replying');
-  appendInmobotMessage('bot', reply.answer, reply.actions);
+  const actions = Array.isArray(reply.actions) ? [...reply.actions] : [];
+  if (!actions.some(a => a.label && a.label.includes('Menú'))) {
+    actions.push({ label: '🏠 Menú (4 opciones)', style: 'neutral', onSelect: () => showInmobotMainMenu() });
+  }
+  appendInmobotMessage('bot', reply.answer, actions);
   setTimeout(() => setInmobotVisualState('idle'), 1800);
 }
 

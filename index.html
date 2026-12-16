@@ -4511,7 +4511,7 @@
 
   <!-- VENTANA FLOTANTE DEL ASISTENTE VIRTUAL INMOBOT -->
   <div id="inmobotWindow"
-    class="fixed bottom-24 right-3 sm:right-6 z-50 w-[calc(100vw-24px)] sm:w-[395px] h-[min(72vh,540px)] bg-brand-navy border border-cyan-500/45 rounded-3xl shadow-[0_20px_60px_rgba(2,6,23,0.9)] flex flex-col overflow-hidden hidden"
+    class="fixed bottom-24 right-3 sm:right-6 z-50 w-[calc(100vw-24px)] sm:w-[410px] h-[min(76vh,580px)] bg-brand-navy border border-cyan-500/45 rounded-3xl shadow-[0_20px_60px_rgba(2,6,23,0.9)] flex flex-col overflow-hidden hidden"
     role="dialog" aria-modal="false" aria-labelledby="inmobotTitle">
 
     <!-- Header con Mascota Animada -->
@@ -4587,40 +4587,28 @@
       </div>
     </div>
 
-    <!-- Chips de Acceso Rápido -->
+    <!-- Chips de Acceso Rápido a las 4 Ramas -->
     <div id="inmobotQuickChips"
       class="px-3 py-2 bg-slate-950/80 border-b border-slate-800/90 flex items-center gap-1.5 overflow-x-auto custom-scrollbar shrink-0">
-      <button type="button" onclick="askInmobot('¿Qué pasa si se va la luz?')"
-        class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-500/60 text-[11px] text-slate-200 hover:text-brand-cyan whitespace-nowrap transition-colors cursor-pointer">
-        💡 Apagones
+      <button type="button" onclick="resetInmobotChat()"
+        class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-500/60 text-[11px] font-semibold text-slate-200 hover:text-brand-cyan whitespace-nowrap transition-colors cursor-pointer">
+        🏠 Menú
       </button>
-      <button type="button" onclick="askInmobot('¿Qué métodos de pago y tasa BCV aceptan?')"
-        class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-500/60 text-[11px] text-slate-200 hover:text-brand-cyan whitespace-nowrap transition-colors cursor-pointer">
-        💳 Pagos / BCV
+      <button type="button" onclick="startInmobotBranch('Presupuesto')"
+        class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-500/60 text-[11px] font-semibold text-brand-cyan whitespace-nowrap transition-colors cursor-pointer">
+        💰 Presupuesto
       </button>
-      <button type="button" onclick="askInmobot('¿Cuánto cuestan los packs todo incluido?')"
-        class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-500/60 text-[11px] text-slate-200 hover:text-brand-cyan whitespace-nowrap transition-colors cursor-pointer">
-        📦 Packs y precios
+      <button type="button" onclick="startInmobotBranch('Falla')"
+        class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-red-950/80 border border-slate-700 hover:border-red-500/60 text-[11px] font-semibold text-red-300 whitespace-nowrap transition-colors cursor-pointer">
+        🚨 Falla
       </button>
-      <button type="button" onclick="askInmobot('¿Puedo ver las cámaras sin internet o fuera de Venezuela?')"
-        class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-500/60 text-[11px] text-slate-200 hover:text-brand-cyan whitespace-nowrap transition-colors cursor-pointer">
-        🎥 Cámaras CCTV
+      <button type="button" onclick="startInmobotBranch('Compra')"
+        class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-emerald-950/80 border border-slate-700 hover:border-emerald-500/60 text-[11px] font-semibold text-emerald-300 whitespace-nowrap transition-colors cursor-pointer">
+        🛒 Compra
       </button>
-      <button type="button" onclick="askInmobot('¿Cuánto cuesta el cerco eléctrico de 30 metros?')"
-        class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-500/60 text-[11px] text-slate-200 hover:text-brand-cyan whitespace-nowrap transition-colors cursor-pointer">
-        ⚡ Cercos
-      </button>
-      <button type="button" onclick="askInmobot('¿Qué motores para portones tienen y qué pasa sin luz?')"
-        class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-500/60 text-[11px] text-slate-200 hover:text-brand-cyan whitespace-nowrap transition-colors cursor-pointer">
-        🚪 Portones
-      </button>
-      <button type="button" onclick="askInmobot('¿Qué garantía ofrecen y cuál es su RIF?')"
-        class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-500/60 text-[11px] text-slate-200 hover:text-brand-cyan whitespace-nowrap transition-colors cursor-pointer">
-        🛡️ Garantía
-      </button>
-      <button type="button" onclick="askInmobot('¿En qué zonas de Maracaibo y San Francisco trabajan?')"
-        class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-500/60 text-[11px] text-slate-200 hover:text-brand-cyan whitespace-nowrap transition-colors cursor-pointer">
-        📍 Cobertura
+      <button type="button" onclick="startInmobotBranch('FAQ')"
+        class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-500/60 text-[11px] font-semibold text-slate-200 hover:text-brand-cyan whitespace-nowrap transition-colors cursor-pointer">
+        ❓ FAQ
       </button>
     </div>
 
@@ -4642,7 +4630,7 @@
   </div>
 
   <!-- LOGICA JS -->
-  <script src="app.js?v=4.8"></script>
+  <script src="app.js?v=4.9"></script>
 </body>
 
 </html>
