@@ -160,9 +160,54 @@ const PRODUCTS = [
 ];
 
 // Estado del Carrito
-let cart = JSON.parse(localStorage.getItem('inmosec_cart')) || [];
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[ch]));
+}
+
+function safeImagePath(src) {
+  const clean = String(src ?? '').trim();
+  return /^assets\/[a-zA-Z0-9_./-]+(?:\?[a-zA-Z0-9_=&-]+)?$/.test(clean)
+    ? clean
+    : 'assets/logo_ig.jpg';
+}
+
+function refreshIcons() {
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+}
+
+function loadCartFromStorage() {
+  try {
+    const raw = localStorage.getItem('inmosec_cart');
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter(item => item && typeof item.id === 'string' && typeof item.name === 'string' && Number.isFinite(Number(item.price)) && Number.isFinite(Number(item.quantity)))
+      .map(item => ({
+        id: item.id,
+        name: item.name,
+        price: Number(item.price),
+        image: safeImagePath(item.image),
+        quantity: Math.max(1, Math.floor(Number(item.quantity)))
+      }));
+  } catch (e) {
+    return [];
+  }
+}
+
+let cart = loadCartFromStorage();
 let activeCategory = 'todos';
 let searchQuery = '';
+let copyResetTimer = null;
+let toastResetTimer = null;
 
 // ==========================================
 // FILTRADO DE CATÁLOGO POR CATEGORÍA
@@ -214,6 +259,7 @@ function renderProducts() {
   const noResults = document.getElementById('noResults');
   const feedback = document.getElementById('searchResultFeedback');
   const clearBtn = document.getElementById('clearSearchBtn');
+  if (!grid || !noResults) return;
   grid.innerHTML = '';
 
   const cleanQuery = searchQuery.trim().toLowerCase();
@@ -302,11 +348,11 @@ function renderProducts() {
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <a href="${getWhatsAppProductUrl(product)}" target="_blank" class="bg-slate-900 hover:bg-slate-800 border border-emerald-500/50 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-sm active:scale-95" title="Cotizar por WhatsApp">
+            <a href="${getWhatsAppProductUrl(product)}" target="_blank" rel="noopener noreferrer" class="bg-slate-900 hover:bg-slate-800 border border-emerald-500/50 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-sm active:scale-95" title="Cotizar por WhatsApp">
               <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
               <span>Cotizar</span>
             </a>
-            <button onclick="addToCart('${product.id}')" class="bg-gradient-to-r from-brand-blue to-brand-cyan hover:from-cyan-500 hover:to-blue-600 text-slate-950 font-bold py-2 px-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer">
+            <button type="button" onclick="addToCart('${product.id}')" class="bg-gradient-to-r from-brand-blue to-brand-cyan hover:from-cyan-500 hover:to-blue-600 text-slate-950 font-bold py-2 px-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer">
               <i data-lucide="shopping-cart" class="w-3.5 h-3.5 shrink-0"></i>
               <span>Añadir</span>
             </button>
@@ -318,7 +364,7 @@ function renderProducts() {
     grid.appendChild(card);
   });
 
-  lucide.createIcons();
+  refreshIcons();
   if (typeof observeNewReveals === 'function') {
     observeNewReveals();
   }
@@ -330,8 +376,9 @@ function renderProducts() {
 function updateCartBadge() {
   const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const badge = document.getElementById('cartCountBadge');
+  if (!badge) return;
   badge.textContent = totalCount;
-  
+
   if (totalCount > 0) {
     badge.classList.remove('bg-slate-700');
     badge.classList.add('from-cyan-500', 'to-blue-600');
@@ -339,7 +386,11 @@ function updateCartBadge() {
 }
 
 function saveCart() {
-  localStorage.setItem('inmosec_cart', JSON.stringify(cart));
+  try {
+    localStorage.setItem('inmosec_cart', JSON.stringify(cart));
+  } catch (e) {
+    // Almacenamiento no disponible en modo restringido
+  }
   updateCartBadge();
   renderCartDrawer();
 }
@@ -387,12 +438,14 @@ function renderCartDrawer() {
   const footer = document.getElementById('cartFooter');
   const totalPriceElem = document.getElementById('cartTotalPrice');
 
+  if (!list || !emptyView || !footer || !totalPriceElem) return;
   list.innerHTML = '';
 
   if (cart.length === 0) {
     emptyView.classList.remove('hidden');
     footer.classList.add('hidden');
     totalPriceElem.textContent = '$0.00';
+    updateCartBcvDisplay(0);
     return;
   }
 
@@ -404,34 +457,44 @@ function renderCartDrawer() {
   cart.forEach(item => {
     const itemTotal = item.price * item.quantity;
     total += itemTotal;
+    const safeName = escapeHtml(item.name);
+    const safeImg = escapeHtml(safeImagePath(item.image));
 
     const row = document.createElement('div');
     row.className = 'bg-slate-900 border border-slate-800 rounded-xl p-3 flex items-center gap-3';
     row.innerHTML = `
-      <img src="${item.image}" alt="${item.name}" class="w-14 h-14 object-cover rounded-lg bg-slate-950 shrink-0">
+      <img src="${safeImg}" alt="${safeName}" class="w-14 h-14 object-cover rounded-lg bg-slate-950 shrink-0">
       <div class="flex-1 min-w-0">
-        <h4 class="text-xs font-bold text-white truncate">${item.name}</h4>
+        <h4 class="text-xs font-bold text-white truncate">${safeName}</h4>
         <div class="text-[11px] text-brand-cyan font-mono mt-0.5">$${item.price.toFixed(2)} c/u</div>
         
         <div class="flex items-center gap-2 mt-2">
           <div class="flex items-center border border-slate-700 bg-slate-950 rounded-lg">
-            <button onclick="updateCartQuantity('${item.id}', -1)" class="px-2 py-0.5 text-slate-400 hover:text-white transition-colors">-</button>
+            <button type="button" data-cart-action="dec" class="px-2 py-0.5 text-slate-400 hover:text-white transition-colors cursor-pointer">-</button>
             <span class="px-2 py-0.5 text-xs font-mono font-bold text-white">${item.quantity}</span>
-            <button onclick="updateCartQuantity('${item.id}', 1)" class="px-2 py-0.5 text-slate-400 hover:text-white transition-colors">+</button>
+            <button type="button" data-cart-action="inc" class="px-2 py-0.5 text-slate-400 hover:text-white transition-colors cursor-pointer">+</button>
           </div>
           <span class="text-xs font-mono font-bold text-slate-300 ml-auto">$${itemTotal.toFixed(2)}</span>
         </div>
       </div>
-      <button onclick="removeFromCart('${item.id}')" class="text-slate-500 hover:text-red-400 p-1.5 transition-colors" title="Eliminar">
+      <button type="button" data-cart-action="remove" class="text-slate-500 hover:text-red-400 p-1.5 transition-colors cursor-pointer" title="Eliminar">
         <i data-lucide="trash-2" class="w-4 h-4"></i>
       </button>
     `;
+
+    const decBtn = row.querySelector('[data-cart-action="dec"]');
+    const incBtn = row.querySelector('[data-cart-action="inc"]');
+    const remBtn = row.querySelector('[data-cart-action="remove"]');
+    if (decBtn) decBtn.addEventListener('click', () => updateCartQuantity(item.id, -1));
+    if (incBtn) incBtn.addEventListener('click', () => updateCartQuantity(item.id, 1));
+    if (remBtn) remBtn.addEventListener('click', () => removeFromCart(item.id));
+
     list.appendChild(row);
   });
 
   totalPriceElem.textContent = `$${total.toFixed(2)}`;
   updateCartBcvDisplay(total);
-  lucide.createIcons();
+  refreshIcons();
 }
 
 function getCartUsdTotal() {
@@ -458,20 +521,36 @@ function updateCartBcvDisplay(totalOverride = null) {
   }
 }
 
+function syncBodyScrollLock() {
+  const modalIds = ['productDetailModal', 'trabajoLightboxModal', 'inspectionModal', 'cartDrawer'];
+  const anyOpen = modalIds.some(id => {
+    const el = document.getElementById(id);
+    return el && !el.classList.contains('hidden');
+  });
+  document.body.classList.toggle('overflow-hidden', anyOpen);
+}
+
 function openCart() {
-  document.getElementById('cartDrawer').classList.remove('hidden');
+  const drawer = document.getElementById('cartDrawer');
+  if (!drawer) return;
+  drawer.classList.remove('hidden');
   renderCartDrawer();
+  syncBodyScrollLock();
 }
 
 function closeCart() {
-  document.getElementById('cartDrawer').classList.add('hidden');
+  const drawer = document.getElementById('cartDrawer');
+  if (!drawer) return;
+  drawer.classList.add('hidden');
+  syncBodyScrollLock();
 }
 
 // ==========================================
 // COMPLETAR O COPIAR PEDIDO / COTIZACIÓN
 // ==========================================
 function buildCartQuoteText() {
-  const clientName = document.getElementById('clientName').value.trim() || 'Cliente Web';
+  const clientNameEl = document.getElementById('clientName');
+  const clientName = (clientNameEl ? clientNameEl.value.trim() : '') || 'Cliente Web';
   const sectorEl = document.getElementById('clientSector');
   const clientSector = sectorEl ? sectorEl.value : 'Maracaibo, Zulia';
   const bcvInput = document.getElementById('bcvRateInput');
@@ -512,10 +591,11 @@ function checkoutViaWhatsApp() {
     return;
   }
 
-  const targetNumber = document.getElementById('waTargetNumber').value;
+  const waSelect = document.getElementById('waTargetNumber');
+  const targetNumber = waSelect ? waSelect.value : '584121089607';
   const message = buildCartQuoteText();
   const encodedUrl = `https://wa.me/${targetNumber}?text=${encodeURIComponent(message)}`;
-  window.open(encodedUrl, '_blank');
+  window.open(encodedUrl, '_blank', 'noopener,noreferrer');
 }
 
 function copyQuoteToClipboard() {
@@ -530,12 +610,18 @@ function copyQuoteToClipboard() {
   function onCopied() {
     showToast('¡Presupuesto copiado al portapapeles!');
     if (btn) {
-      const original = btn.innerHTML;
+      if (!btn.dataset.originalHtml) {
+        btn.dataset.originalHtml = btn.innerHTML;
+      }
+      if (copyResetTimer) {
+        clearTimeout(copyResetTimer);
+      }
       btn.innerHTML = '<i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> <span>¡Copiado!</span>';
-      if (window.lucide) lucide.createIcons();
-      setTimeout(() => {
-        btn.innerHTML = original;
-        if (window.lucide) lucide.createIcons();
+      refreshIcons();
+      copyResetTimer = setTimeout(() => {
+        btn.innerHTML = btn.dataset.originalHtml;
+        copyResetTimer = null;
+        refreshIcons();
       }, 1800);
     }
   }
@@ -567,14 +653,17 @@ function fallbackCopyText(text, cb) {
 function showToast(msg) {
   const toast = document.getElementById('toast');
   const toastMsg = document.getElementById('toastMsg');
+  if (!toast || !toastMsg) return;
   toastMsg.textContent = msg;
 
   toast.classList.remove('translate-y-20', 'opacity-0');
   toast.classList.add('translate-y-0', 'opacity-100');
 
-  setTimeout(() => {
+  if (toastResetTimer) clearTimeout(toastResetTimer);
+  toastResetTimer = setTimeout(() => {
     toast.classList.remove('translate-y-0', 'opacity-100');
     toast.classList.add('translate-y-20', 'opacity-0');
+    toastResetTimer = null;
   }, 2200);
 }
 
@@ -725,7 +814,7 @@ function showSlide(index) {
 
 function restartCarouselFill() {
   const activeDot = document.querySelector('.carousel-dot .carousel-dot-fill');
-  if (!activeDot) return;
+  if (!activeDot || !activeDot.parentElement) return;
   const parent = activeDot.parentElement;
   parent.innerHTML = '';
   void parent.offsetWidth;
@@ -845,7 +934,7 @@ function addPackToCart(packId) {
   } else {
     cart.push({ ...pack, quantity: 1 });
   }
-  updateCartBadge();
+  saveCart();
   showToast(`¡${pack.name} añadido al carrito!`);
   openCart();
 }
@@ -993,9 +1082,7 @@ function updateCctvPlannerUI() {
   });
 
   // Re-crear iconos de Lucide tras cambiar innerHTML
-  if (window.lucide) {
-    lucide.createIcons();
-  }
+  refreshIcons();
 
   // 5. CÁLCULO DE PRECIO Y DESGLOSE
   const basePrices = { 2: 160, 4: 235, 8: 395, 16: 740 };
@@ -1053,7 +1140,7 @@ function updateCctvPlannerUI() {
   if (laborPriceElem) laborPriceElem.textContent = `$${labor.toFixed(2)}`;
 
   if (summaryImg) {
-    summaryImg.src = (tech === 'ptz') ? 'assets/post_4.jpg' : 'assets/post_3.jpg';
+    summaryImg.src = (tech === 'ptz') ? 'assets/post_1.jpg' : 'assets/post_4.jpg';
   }
 
   if (detailCameras) {
@@ -1124,7 +1211,7 @@ function addCurrentCctvKitToCart() {
     id: `kit-cctv-${cameras}cam-${tech}-${storage}-${prop}`,
     name: `Kit ${cameras} Cámaras ${techNames[tech]} (${propNames[prop]}) + Disco ${storage.toUpperCase()}`,
     price: total,
-    image: (tech === 'ptz') ? 'assets/post_4.jpg' : 'assets/post_3.jpg',
+    image: (tech === 'ptz') ? 'assets/post_1.jpg' : 'assets/post_4.jpg',
     quantity: 1
   };
 
@@ -1134,7 +1221,7 @@ function addCurrentCctvKitToCart() {
   } else {
     cart.push(item);
   }
-  updateCartBadge();
+  saveCart();
   showToast(`¡${item.name} agregado al carrito!`);
   openCart();
 }
@@ -1328,7 +1415,7 @@ function selectGateType(type) {
   }
 
   updateGateQuote();
-  lucide.createIcons();
+  refreshIcons();
 }
 
 function selectGateWeight(weight) {
@@ -1345,7 +1432,7 @@ function selectGateWeight(weight) {
   });
 
   updateGateQuote();
-  lucide.createIcons();
+  refreshIcons();
 }
 
 function updateGateQuote() {
@@ -1443,9 +1530,7 @@ function switchQuoteTab(tab, shouldScroll = false, instantScroll = false) {
     }
   });
 
-  if (window.lucide) {
-    lucide.createIcons();
-  }
+  refreshIcons();
 
   if (typeof updateScrollSpyUI === 'function') {
     updateScrollSpyUI();
@@ -1640,8 +1725,8 @@ function openProductModal(productId) {
   }
 
   modal.classList.remove('hidden');
-  document.body.classList.add('overflow-hidden');
-  lucide.createIcons();
+  syncBodyScrollLock();
+  refreshIcons();
 }
 
 function closeProductModal(event) {
@@ -1649,7 +1734,7 @@ function closeProductModal(event) {
   const modal = document.getElementById('productDetailModal');
   if (modal) {
     modal.classList.add('hidden');
-    document.body.classList.remove('overflow-hidden');
+    syncBodyScrollLock();
   }
 }
 
@@ -1689,8 +1774,8 @@ function openTrabajoLightbox(index) {
   currentTrabajoIndex = ((index % trabajosGalleryItems.length) + trabajosGalleryItems.length) % trabajosGalleryItems.length;
   renderTrabajoLightbox();
   modal.classList.remove('hidden');
-  document.body.classList.add('overflow-hidden');
-  if (window.lucide) lucide.createIcons();
+  syncBodyScrollLock();
+  refreshIcons();
 }
 
 function closeTrabajoLightbox(event) {
@@ -1698,10 +1783,7 @@ function closeTrabajoLightbox(event) {
   const modal = document.getElementById('trabajoLightboxModal');
   if (modal) {
     modal.classList.add('hidden');
-    const prodModal = document.getElementById('productDetailModal');
-    if (!prodModal || prodModal.classList.contains('hidden')) {
-      document.body.classList.remove('overflow-hidden');
-    }
+    syncBodyScrollLock();
   }
 }
 
@@ -1729,9 +1811,9 @@ function setupTrabajosLightbox() {
 
     return {
       src: imgEl ? imgEl.getAttribute('src') : '',
-      badge: badgeEl ? badgeEl.textContent.trim() : 'Trabajo Inmosec',
-      title: titleEl ? titleEl.textContent.trim() : 'Instalación Certificada',
-      desc: descEl ? descEl.textContent.trim() : ''
+      badge: badgeEl ? badgeEl.textContent.replace(/\s+/g, ' ').trim() : 'Trabajo Inmosec',
+      title: titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : 'Instalación Certificada',
+      desc: descEl ? descEl.textContent.replace(/\s+/g, ' ').trim() : ''
     };
   });
 }
@@ -1745,6 +1827,7 @@ window.addEventListener('keydown', (e) => {
     closeProductModal();
     closeTrabajoLightbox();
     closeInspectionModal();
+    closeCart();
   } else if (isLightboxOpen && e.key === 'ArrowRight') {
     nextTrabajoLightbox();
   } else if (isLightboxOpen && e.key === 'ArrowLeft') {
@@ -1952,6 +2035,7 @@ function setupCalidadComparator() {
   const leftItems = Array.from(informalCard.querySelectorAll('ul > li'));
   const rightItems = Array.from(inmosecCard.querySelectorAll('ul > li'));
   const allItems = [...leftItems, ...rightItems];
+  let pinnedPairIdx = null;
 
   const clearPair = () => {
     allItems.forEach(item => {
@@ -1972,16 +2056,25 @@ function setupCalidadComparator() {
       li.dataset.pair = String(idx);
       li.classList.add('calidad-pair-item', 'rounded-xl', 'p-2', '-mx-2', 'border', 'border-transparent', 'cursor-pointer');
       li.addEventListener('mouseenter', () => {
-        if (window.innerWidth >= 1024) highlightPair(idx);
+        if (window.innerWidth >= 1024 && pinnedPairIdx === null) {
+          highlightPair(idx);
+        }
       });
       li.addEventListener('mouseleave', () => {
-        if (window.innerWidth >= 1024) clearPair();
+        if (window.innerWidth >= 1024) {
+          if (pinnedPairIdx === null) {
+            clearPair();
+          } else {
+            highlightPair(pinnedPairIdx);
+          }
+        }
       });
       li.addEventListener('click', () => {
-        const alreadyActive = li.classList.contains('calidad-row-active');
-        if (alreadyActive) {
+        if (pinnedPairIdx === idx) {
+          pinnedPairIdx = null;
           clearPair();
         } else {
+          pinnedPairIdx = idx;
           highlightPair(idx);
         }
       });
@@ -2005,15 +2098,15 @@ function openInspectionModal(prefillService) {
   }
   updateInspectionWhatsAppUrl();
   modal.classList.remove('hidden');
-  document.body.style.overflow = 'hidden';
-  lucide.createIcons();
+  syncBodyScrollLock();
+  refreshIcons();
 }
 
 function closeInspectionModal() {
   const modal = document.getElementById('inspectionModal');
   if (!modal) return;
   modal.classList.add('hidden');
-  document.body.style.overflow = '';
+  syncBodyScrollLock();
 }
 
 function selectInspectionService(service) {
@@ -2082,15 +2175,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  document.getElementById('searchInput').addEventListener('input', (e) => {
-    searchQuery = e.target.value;
-    renderProducts();
-  });
+  const searchInput = document.getElementById('searchInput');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+  }
 
-  document.getElementById('cartBtn').addEventListener('click', openCart);
-  document.getElementById('closeCartBtn').addEventListener('click', closeCart);
-  document.getElementById('cartBackdrop').addEventListener('click', closeCart);
-  document.getElementById('sendWhatsAppOrderBtn').addEventListener('click', checkoutViaWhatsApp);
+  const cartBtn = document.getElementById('cartBtn');
+  if (cartBtn) cartBtn.addEventListener('click', openCart);
+  const closeCartBtn = document.getElementById('closeCartBtn');
+  if (closeCartBtn) closeCartBtn.addEventListener('click', closeCart);
+  const cartBackdrop = document.getElementById('cartBackdrop');
+  if (cartBackdrop) cartBackdrop.addEventListener('click', closeCart);
+  const sendWhatsAppOrderBtn = document.getElementById('sendWhatsAppOrderBtn');
+  if (sendWhatsAppOrderBtn) sendWhatsAppOrderBtn.addEventListener('click', checkoutViaWhatsApp);
 
   const copyQuoteBtn = document.getElementById('copyQuoteBtn');
   if (copyQuoteBtn) {
@@ -2099,13 +2199,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const bcvRateInput = document.getElementById('bcvRateInput');
   if (bcvRateInput) {
-    const savedRate = localStorage.getItem('inmosec_bcv_rate');
-    if (savedRate) bcvRateInput.value = savedRate;
+    try {
+      const savedRate = localStorage.getItem('inmosec_bcv_rate');
+      if (savedRate) bcvRateInput.value = savedRate;
+    } catch (e) {}
     bcvRateInput.addEventListener('input', () => {
-      localStorage.setItem('inmosec_bcv_rate', bcvRateInput.value);
+      try {
+        localStorage.setItem('inmosec_bcv_rate', bcvRateInput.value);
+      } catch (e) {}
       updateCartBcvDisplay();
     });
   }
 
-  lucide.createIcons();
+  refreshIcons();
 });
