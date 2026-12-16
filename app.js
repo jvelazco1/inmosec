@@ -2767,16 +2767,85 @@ function sanitizeMapsUrl(rawUrl) {
   }
 }
 
+// Configuración Firebase Plan Spark para enviar reportes de órdenes (Fase 2)
+// Completa projectId y apiKey con los de tu proyecto Firebase Console
+const INMOBOT_FIREBASE_CONFIG = {
+  projectId: 'inmosec-bot-reportes',
+  apiKey: 'AIzaSyBhDnpot1dYfrV0Nrm7lUWf7Zi5W3pUEic'
+};
+
+function buildFirestoreFieldsFromOrder(orderPayload) {
+  const c = orderPayload.client || {};
+  const estNum = Number(orderPayload.estimatedUsd);
+  const hasEst = orderPayload.estimatedUsd !== null && orderPayload.estimatedUsd !== undefined && Number.isFinite(estNum);
+  const createdMs = Number(orderPayload.createdAtMs || Date.now());
+
+  return {
+    fields: {
+      orderId: { stringValue: String(orderPayload.orderId || '') },
+      createdAt: { stringValue: String(orderPayload.createdAt || new Date().toISOString()) },
+      createdAtMs: { integerValue: String(Math.floor(createdMs)) },
+      branch: { stringValue: String(orderPayload.branch || 'Presupuesto') },
+      category: { stringValue: String(orderPayload.category || 'Consulta General').slice(0, 100) },
+      detail: { stringValue: String(orderPayload.detail || '').slice(0, 300) },
+      propertyType: { stringValue: String(orderPayload.propertyType || '').slice(0, 80) },
+      paymentMethod: { stringValue: String(orderPayload.paymentMethod || '').slice(0, 80) },
+      estimatedUsd: hasEst ? { doubleValue: estNum } : { nullValue: null },
+      status: { stringValue: 'nuevo' },
+      source: { stringValue: 'inmosec_web_bot' },
+      targetNumber: { stringValue: String(orderPayload.targetNumber || '584121089607') },
+      client: {
+        mapValue: {
+          fields: {
+            name: { stringValue: String(c.name || '').slice(0, 80) },
+            phone: { stringValue: String(c.phone || '').slice(0, 20) },
+            sector: { stringValue: String(c.sector || '').slice(0, 100) },
+            address: { stringValue: String(c.address || '').slice(0, 240) },
+            mapsUrl: { stringValue: String(c.mapsUrl || '').slice(0, 300) },
+            notes: { stringValue: String(c.notes || '').slice(0, 160) }
+          }
+        }
+      }
+    }
+  };
+}
+
 function dispatchInmobotOrderReport(orderPayload) {
+  const enriched = {
+    ...orderPayload,
+    createdAtMs: orderPayload.createdAtMs || Date.now(),
+    status: 'nuevo',
+    source: 'inmosec_web_bot'
+  };
+
   try {
     const raw = localStorage.getItem('inmosec_bot_orders');
     const existing = raw ? JSON.parse(raw) : [];
     const list = Array.isArray(existing) ? existing : [];
-    list.unshift(orderPayload);
+    list.unshift(enriched);
     localStorage.setItem('inmosec_bot_orders', JSON.stringify(list.slice(0, 20)));
   } catch (e) {}
 
-  // Hook listo para Fase 2 (App de Reportes en nube / Supabase / Google Apps Script)
+  // 1. Envío directo a Cloud Firestore (Plan Spark $0 vía REST createDocument)
+  const fbCfg = (window.INMOBOT_FIREBASE_CONFIG && typeof window.INMOBOT_FIREBASE_CONFIG === 'object')
+    ? window.INMOBOT_FIREBASE_CONFIG
+    : INMOBOT_FIREBASE_CONFIG;
+  const projectId = String(fbCfg.projectId || '').trim();
+  const apiKey = String(fbCfg.apiKey || '').trim();
+
+  if (projectId && apiKey && projectId !== 'TU_PROJECT_ID' && apiKey !== 'TU_API_KEY' && typeof fetch === 'function') {
+    const firestoreUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents/bot_orders?documentId=${encodeURIComponent(enriched.orderId)}&key=${encodeURIComponent(apiKey)}`;
+    try {
+      fetch(firestoreUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(buildFirestoreFieldsFromOrder(enriched)),
+        keepalive: true
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
+  // 2. Hook genérico opcional para backend propio / Cloud Function / Apps Script
   const reportEndpoint = typeof window.INMOBOT_REPORT_ENDPOINT === 'string'
     ? window.INMOBOT_REPORT_ENDPOINT.trim()
     : '';
@@ -2785,7 +2854,7 @@ function dispatchInmobotOrderReport(orderPayload) {
       fetch(reportEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(orderPayload),
+        body: JSON.stringify(enriched),
         keepalive: true
       }).catch(() => {});
     } catch (e) {}
@@ -3287,6 +3356,7 @@ function appendInmobotClientForm() {
     const orderPayload = {
       orderId,
       createdAt: new Date().toISOString(),
+      createdAtMs: Date.now(),
       branch: inmobotWizard.branch || 'Presupuesto',
       category: inmobotWizard.category || 'Consulta General',
       detail: inmobotWizard.detail || '',
