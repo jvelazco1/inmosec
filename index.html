@@ -613,20 +613,19 @@
         class="text-cyan-300 hover:text-white font-semibold underline underline-offset-2 decoration-cyan-500/40 hover:decoration-cyan-300 transition-colors cursor-pointer hidden sm:inline">Inspección
         técnica en sitio sin costo</button>
       <span class="hidden md:inline text-slate-600">•</span>
-      <a href="https://wa.me/584121089607?text=Hola%20Inmosec,%20solicito%20atenci%C3%B3n%20con%20t%C3%A9cnico%20de%20guardia%20en%20mi%20zona"
-        target="_blank" rel="noopener noreferrer"
-        class="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-bold underline underline-offset-2 decoration-emerald-500/50 hover:decoration-emerald-400 transition-colors">
+      <button type="button" onclick="openInmobot()"
+        class="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-bold underline underline-offset-2 decoration-emerald-500/50 hover:decoration-emerald-400 transition-colors cursor-pointer">
         Respuesta en 15 min por WhatsApp &rarr;
-      </a>
+      </button>
     </div>
   </aside>
 
 
   <!-- TOP BAR CON UBICACIÓN MARACAIBO Y WHATSAPP -->
   <div
-    class="bg-slate-950 border-b border-slate-800/80 text-xs py-2 px-4 sticky top-0 z-40 backdrop-blur-md bg-opacity-95">
-    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-3">
-      <div class="flex items-center gap-3 text-slate-300">
+    class="bg-slate-950 border-b border-slate-800/80 text-xs py-1.5 lg:py-0 lg:h-8 px-3 sm:px-4 lg:sticky lg:top-0 z-40 backdrop-blur-md bg-opacity-95 lg:flex lg:items-center">
+    <div class="max-w-7xl mx-auto w-full flex flex-wrap lg:flex-nowrap justify-between items-center gap-x-3 gap-y-1">
+      <div class="flex flex-wrap items-center gap-x-2.5 sm:gap-x-3 gap-y-1 text-slate-300">
         <span class="inline-flex items-center gap-1.5 text-brand-emerald font-semibold">
           <span class="relative flex h-2 w-2">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -646,7 +645,7 @@
         <span class="hidden md:inline text-slate-500 font-mono text-[11px]">(RIF: J-408040522)</span>
       </div>
 
-      <div class="flex items-center gap-4 font-mono">
+      <div class="flex flex-wrap items-center gap-x-2.5 sm:gap-x-4 gap-y-1 font-mono">
         <a href="https://www.instagram.com/inmosecc.a/" target="_blank" rel="noopener noreferrer"
           class="hover:text-pink-400 text-slate-300 transition-colors flex items-center gap-1.5 font-sans font-medium text-[11px]">
           <svg class="w-3.5 h-3.5 text-pink-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -773,7 +772,8 @@
   <!-- ======================================================== -->
   <!-- BARRA DE NAVEGACIÓN Y MENÚS (AJUSTADA Y SIN DESBORDE) -->
   <!-- ======================================================== -->
-  <header class="bg-slate-950/95 border-b border-slate-800 sticky top-8 z-30 backdrop-blur-lg shadow-2xl">
+  <div class="sticky top-0 lg:top-8 z-30">
+  <header class="relative bg-slate-950/95 border-b border-slate-800 backdrop-blur-lg shadow-2xl">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-2 sm:gap-4">
 
       <!-- Logo mini solo para móvil al hacer scroll -->
@@ -875,14 +875,14 @@
         </button>
 
         <!-- Pedir Presupuesto (en 2 líneas) -->
-        <a href="https://wa.me/584121089607?text=Hola%20Inmosec,%20solicito%20presupuesto" target="_blank" rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white px-2.5 sm:px-3.5 py-1.5 rounded-xl transition-all shadow-lg shadow-emerald-950/40 shrink-0 text-left active:scale-95">
+        <button type="button" onclick="startInmobotBranch('Presupuesto')"
+          class="inline-flex items-center gap-1.5 sm:gap-2 bg-emerald-600 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white px-2.5 sm:px-3.5 py-1.5 rounded-xl transition-all shadow-lg shadow-emerald-950/40 shrink-0 text-left active:scale-95 cursor-pointer">
           <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
           <span class="flex flex-col leading-tight">
             <span class="text-[10px] text-emerald-100 font-medium">Pedir</span>
             <span class="text-xs font-bold text-white whitespace-nowrap">Presupuesto</span>
           </span>
-        </a>
+        </button>
       </div>
 
     </div>
@@ -896,7 +896,7 @@
 
   <!-- Sub-barra de Navegación Rápida Mobile -->
   <div id="mobileQuickNav"
-    class="lg:hidden flex items-center gap-3 overflow-x-auto px-4 py-2.5 bg-slate-950/95 border-b border-slate-800 text-xs text-slate-300 font-medium whitespace-nowrap sticky top-[62px] z-20 backdrop-blur-md custom-scrollbar">
+    class="lg:hidden flex items-center gap-3 overflow-x-auto px-4 py-2.5 bg-slate-950/95 border-b border-slate-800 text-xs text-slate-300 font-medium whitespace-nowrap backdrop-blur-md custom-scrollbar">
     <a href="#packs" data-spy-section="packs"
       class="mobile-spy-link px-2.5 py-1 rounded-lg border border-transparent text-emerald-400 font-bold flex items-center gap-1.5 transition-all">
       <i data-lucide="package-check" class="w-3.5 h-3.5"></i> Packs
@@ -931,6 +931,7 @@
     </a>
     <a href="#faq" data-spy-section="faq"
       class="mobile-spy-link px-2.5 py-1 rounded-lg border border-transparent hover:text-brand-cyan transition-all">Preguntas</a>
+  </div>
   </div>
 
   <!-- BANNER HERO DINÁMICO SPLIT (TEXTO LIMPIO A LA IZQUIERDA + IMAGEN DESTACADA A LA DERECHA) -->
@@ -971,17 +972,10 @@
             </p>
 
             <div class="pt-3 flex flex-wrap items-center gap-3.5">
-              <!-- Botón ocultado (invisible) a petición del usuario -->
-              <a href="#catalogo" onclick="filterCatalog('cctv')"
-                class="hidden bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm transition-all shadow-lg items-center gap-2"
-                style="display: none;">
-                <i data-lucide="eye" class="w-4 h-4"></i> Ver Kits de Cámaras
-              </a>
-              <a href="https://wa.me/584121089607?text=Deseo%20cotizar%20instalación%20de%20cámaras%20CCTV"
-                target="_blank" rel="noopener noreferrer"
-                class="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm transition-all shadow-lg">
+              <button type="button" onclick="startInmobotBudgetCategory('cctv')"
+                class="bg-cyan-500 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm transition-all shadow-lg cursor-pointer">
                 Cotizar Instalación
-              </a>
+              </button>
             </div>
           </div>
 
@@ -1029,14 +1023,8 @@
 
             <div class="pt-3 flex flex-wrap items-center gap-3.5">
               <a href="#centro-cotizacion" onclick="switchQuoteTab('cercos', true); return false;"
-                class="bg-gradient-to-r from-brand-blue to-brand-cyan hover:from-cyan-500 hover:to-blue-600 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm transition-all shadow-lg flex items-center gap-2">
+                class="bg-brand-cyan bg-gradient-to-r from-brand-blue to-brand-cyan hover:from-cyan-500 hover:to-blue-600 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm transition-all shadow-lg flex items-center gap-2">
                 <i data-lucide="calculator" class="w-4 h-4"></i> Calcular Mi Cerco
-              </a>
-              <!-- Botón ocultado (invisible) a petición del usuario -->
-              <a href="#catalogo"
-                class="hidden bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-all"
-                style="display: none;">
-                Ver Equipos Linseg
               </a>
             </div>
           </div>
@@ -1082,16 +1070,10 @@
             </p>
 
             <div class="pt-3 flex flex-wrap items-center gap-3.5">
-              <!-- Botón ocultado (invisible) a petición del usuario -->
-              <a href="#catalogo" onclick="filterCatalog('portones')"
-                class="hidden bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm transition-all shadow-lg items-center gap-2"
-                style="display: none;">
-                <i data-lucide="check" class="w-4 h-4"></i> Ver Motores
-              </a>
-              <a href="https://wa.me/584246130418?text=Consulta%20sobre%20motores%20de%20portón" target="_blank" rel="noopener noreferrer"
-                class="bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm transition-all shadow-lg">
+              <button type="button" onclick="startInmobotBudgetCategory('porton')"
+                class="bg-emerald-500 bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm transition-all shadow-lg cursor-pointer">
                 Asesoría Técnica
-              </a>
+              </button>
             </div>
           </div>
 
@@ -1136,16 +1118,10 @@
             </p>
 
             <div class="pt-3 flex flex-wrap items-center gap-3.5">
-              <!-- Botón ocultado (invisible) a petición del usuario -->
-              <a href="#catalogo" onclick="filterCatalog('alarmas')"
-                class="hidden bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-500 hover:to-pink-400 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition-all shadow-lg items-center gap-2"
-                style="display: none;">
-                <i data-lucide="activity" class="w-4 h-4"></i> Planes de Monitoreo
-              </a>
-              <a href="https://wa.me/584121089607?text=Información%20sobre%20monitoreo%2024/7" target="_blank" rel="noopener noreferrer"
-                class="bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-500 hover:to-pink-400 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition-all shadow-lg">
+              <button type="button" onclick="startInmobotBudgetCategory('alarma')"
+                class="bg-purple-600 bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-500 hover:to-pink-400 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition-all shadow-lg cursor-pointer">
                 Contactar Central
-              </a>
+              </button>
             </div>
           </div>
 
@@ -1391,20 +1367,18 @@
               class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 border border-cyan-500/50 hover:border-brand-cyan text-cyan-300 hover:text-white font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95">
               <i data-lucide="calendar-check" class="w-4 h-4 text-brand-cyan"></i> Agendar Inspección Gratis
             </button>
-            <a href="https://wa.me/584121089607?text=Hola%20Inmosec,%20solicito%20servicio%20técnico%20de%20emergencia%20en%20mi%20propiedad%20(falla%20urgente)"
-              target="_blank" rel="noopener noreferrer"
-              class="w-full sm:w-auto bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-black text-xs sm:text-sm px-6 py-3.5 rounded-xl transition-all shadow-xl shadow-red-950/50 flex items-center justify-center gap-2 active:scale-95">
+            <button type="button" onclick="openInmobotFault()"
+              class="w-full sm:w-auto bg-red-600 bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-black text-xs sm:text-sm px-6 py-3.5 rounded-xl transition-all shadow-xl shadow-red-950/50 flex items-center justify-center gap-2 active:scale-95 cursor-pointer">
               <i data-lucide="phone-call" class="w-4 h-4"></i> Asistencia Técnica Inmediata
-            </a>
+            </button>
           </div>
         </div>
 
-        <!-- 4 Opciones Rápidas de Emergencia con 1 Solo Clic a WhatsApp -->
+        <!-- 4 Opciones Rápidas de Emergencia hacia InmoBot + Registro Firebase + WhatsApp -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
 
-          <a href="https://wa.me/584121089607?text=Hola%20Inmosec,%20emergencia:%20el%20cerco%20eléctrico%20de%20mi%20propiedad%20se%20disparó%20y%20la%20sirena%20no%20para%20de%20sonar.%20¿Pueden%20venir%20a%20revisarlo?"
-            target="_blank" rel="noopener noreferrer"
-            class="bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-red-500/60 p-4 rounded-2xl transition-all group hover:scale-[1.02] flex flex-col justify-between cursor-pointer">
+          <button type="button" onclick="openInmobotFault('Cerco Eléctrico disparado / Sirena activa')"
+            class="text-left bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-red-500/60 p-4 rounded-2xl transition-all group hover:scale-[1.02] flex flex-col justify-between cursor-pointer">
             <div class="space-y-2">
               <div
                 class="w-9 h-9 rounded-xl bg-red-950/80 border border-red-800/60 flex items-center justify-center text-red-400 group-hover:text-red-300">
@@ -1420,11 +1394,10 @@
               <span>Reportar Urgencia</span>
               <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
             </div>
-          </a>
+          </button>
 
-          <a href="https://wa.me/584121089607?text=Hola%20Inmosec,%20emergencia:%20el%20motor%20de%20mi%20portón%20se%20quedó%20trabado/no%20abre%20y%20no%20puedo%20entrar/salir.%20¿Tienen%20técnico%20disponible?"
-            target="_blank" rel="noopener noreferrer"
-            class="bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-amber-500/60 p-4 rounded-2xl transition-all group hover:scale-[1.02] flex flex-col justify-between cursor-pointer">
+          <button type="button" onclick="openInmobotFault('Motor de Portón trabado o sin respuesta')"
+            class="text-left bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-amber-500/60 p-4 rounded-2xl transition-all group hover:scale-[1.02] flex flex-col justify-between cursor-pointer">
             <div class="space-y-2">
               <div
                 class="w-9 h-9 rounded-xl bg-amber-950/80 border border-amber-800/60 flex items-center justify-center text-amber-400 group-hover:text-amber-300">
@@ -1440,11 +1413,10 @@
               <span>Pedir Técnico</span>
               <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
             </div>
-          </a>
+          </button>
 
-          <a href="https://wa.me/584121089607?text=Hola%20Inmosec,%20solicito%20revisión%20técnica:%20mis%20cámaras%20de%20seguridad%20perdieron%20video/señal%20o%20el%20DVR%20no%20graba."
-            target="_blank" rel="noopener noreferrer"
-            class="bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-cyan-500/60 p-4 rounded-2xl transition-all group hover:scale-[1.02] flex flex-col justify-between cursor-pointer">
+          <button type="button" onclick="openInmobotFault('Cámaras CCTV sin señal / Falla DVR')"
+            class="text-left bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-cyan-500/60 p-4 rounded-2xl transition-all group hover:scale-[1.02] flex flex-col justify-between cursor-pointer">
             <div class="space-y-2">
               <div
                 class="w-9 h-9 rounded-xl bg-cyan-950/80 border border-cyan-800/60 flex items-center justify-center text-brand-cyan group-hover:text-cyan-300">
@@ -1460,11 +1432,10 @@
               <span>Revisión CCTV</span>
               <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
             </div>
-          </a>
+          </button>
 
-          <a href="https://wa.me/584121089607?text=Hola%20Inmosec,%20solicito%20servicio%20técnico%20para%20central%20de%20alarma:%20emite%20pitidos%20continuos%20o%20marca%20falla%20de%20batería."
-            target="_blank" rel="noopener noreferrer"
-            class="bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-purple-500/60 p-4 rounded-2xl transition-all group hover:scale-[1.02] flex flex-col justify-between cursor-pointer">
+          <button type="button" onclick="openInmobotFault('Central de Alarma pitando / Batería')"
+            class="text-left bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-purple-500/60 p-4 rounded-2xl transition-all group hover:scale-[1.02] flex flex-col justify-between cursor-pointer">
             <div class="space-y-2">
               <div
                 class="w-9 h-9 rounded-xl bg-purple-950/80 border border-purple-800/60 flex items-center justify-center text-purple-400 group-hover:text-purple-300">
@@ -1480,7 +1451,7 @@
               <span>Asistencia Alarma</span>
               <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
             </div>
-          </a>
+          </button>
 
         </div>
 
@@ -1559,17 +1530,16 @@
           <div class="p-5 pt-0 space-y-3">
             <div class="flex items-baseline justify-between pt-3 border-t border-slate-800">
               <span class="text-xs text-slate-400 font-mono">Inversión Llave en Mano:</span>
-              <span class="text-2xl font-black text-brand-cyan font-mono">$260.00</span>
+              <span data-pack-price="pack-hogar-seguro" class="text-2xl font-black text-brand-cyan font-mono">$260.00</span>
             </div>
             <button type="button" onclick="addPackToCart('pack-hogar-seguro')"
               class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer">
               <i data-lucide="shopping-cart" class="w-4 h-4"></i> Añadir Pack al Carrito
             </button>
-            <a href="https://wa.me/584121089607?text=Hola%20Inmosec,%20solicito%20el%20Pack%20Hogar%20Seguro%20CCTV%20($260)%20para%20mi%20propiedad"
-              target="_blank" rel="noopener noreferrer"
-              class="w-full bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all">
+            <button type="button" onclick="requestPackViaInmobot('pack-hogar-seguro')"
+              class="w-full bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer">
               <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400"></i> Pedir por WhatsApp
-            </a>
+            </button>
           </div>
         </div>
 
@@ -1620,17 +1590,16 @@
           <div class="p-5 pt-0 space-y-3">
             <div class="flex items-baseline justify-between pt-3 border-t border-slate-800">
               <span class="text-xs text-slate-400 font-mono">Inversión Llave en Mano:</span>
-              <span class="text-2xl font-black text-emerald-400 font-mono">$340.00</span>
+              <span data-pack-price="pack-cerco-linseg" class="text-2xl font-black text-emerald-400 font-mono">$345.00</span>
             </div>
             <button type="button" onclick="addPackToCart('pack-cerco-linseg')"
               class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer">
               <i data-lucide="shopping-cart" class="w-4 h-4"></i> Añadir Pack al Carrito
             </button>
-            <a href="https://wa.me/584121089607?text=Hola%20Inmosec,%20solicito%20el%20Pack%20Perímetro%20Cerco%20Linseg%20($340)%20para%20mi%20propiedad"
-              target="_blank" rel="noopener noreferrer"
-              class="w-full bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all">
+            <button type="button" onclick="requestPackViaInmobot('pack-cerco-linseg')"
+              class="w-full bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer">
               <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400"></i> Pedir por WhatsApp
-            </a>
+            </button>
           </div>
         </div>
 
@@ -1677,17 +1646,16 @@
           <div class="p-5 pt-0 space-y-3">
             <div class="flex items-baseline justify-between pt-3 border-t border-slate-800">
               <span class="text-xs text-slate-400 font-mono">Inversión Llave en Mano:</span>
-              <span class="text-2xl font-black text-amber-400 font-mono">$295.00</span>
+              <span data-pack-price="pack-porton-confort" class="text-2xl font-black text-amber-400 font-mono">$295.00</span>
             </div>
             <button type="button" onclick="addPackToCart('pack-porton-confort')"
               class="w-full bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer">
               <i data-lucide="shopping-cart" class="w-4 h-4"></i> Añadir Pack al Carrito
             </button>
-            <a href="https://wa.me/584121089607?text=Hola%20Inmosec,%20solicito%20el%20Pack%20Portón%20Automático%20($295)%20para%20mi%20propiedad"
-              target="_blank" rel="noopener noreferrer"
-              class="w-full bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all">
+            <button type="button" onclick="requestPackViaInmobot('pack-porton-confort')"
+              class="w-full bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer">
               <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400"></i> Pedir por WhatsApp
-            </a>
+            </button>
           </div>
         </div>
 
@@ -1733,17 +1701,16 @@
           <div class="p-5 pt-0 space-y-3">
             <div class="flex items-baseline justify-between pt-3 border-t border-slate-800">
               <span class="text-xs text-slate-400 font-mono">Inversión Llave en Mano:</span>
-              <span class="text-2xl font-black text-purple-400 font-mono">$590.00</span>
+              <span data-pack-price="pack-comercio-total" class="text-2xl font-black text-purple-400 font-mono">$590.00</span>
             </div>
             <button type="button" onclick="addPackToCart('pack-comercio-total')"
               class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer">
               <i data-lucide="shopping-cart" class="w-4 h-4"></i> Añadir Pack al Carrito
             </button>
-            <a href="https://wa.me/584121089607?text=Hola%20Inmosec,%20solicito%20el%20Pack%20Comercio%20y%20Condominio%20Total%20($590)%20para%20mi%20empresa"
-              target="_blank" rel="noopener noreferrer"
-              class="w-full bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all">
+            <button type="button" onclick="requestPackViaInmobot('pack-comercio-total')"
+              class="w-full bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer">
               <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400"></i> Pedir por WhatsApp
-            </a>
+            </button>
           </div>
         </div>
 
@@ -1794,59 +1761,6 @@
             class="bg-slate-900 border border-slate-700/80 text-amber-300 px-3 py-1.5 rounded-xl flex items-center gap-1.5 font-bold shadow-sm">
             <span class="w-2 h-2 rounded-full bg-amber-400"></span> Binance USDT
           </div>
-        </div>
-      </div>
-
-      <!-- Barra de Respaldo y Garantía Oficial Inmosec -->
-      <div
-        class="mt-8 bg-gradient-to-r from-slate-900 via-brand-navy to-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center sm:text-left">
-
-          <div class="flex items-center gap-3.5">
-            <div
-              class="w-11 h-11 rounded-xl bg-emerald-950/80 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0">
-              <i data-lucide="shield-check" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <div class="text-xs font-bold text-white uppercase tracking-wider"><span class="stat-counter"
-                  data-target="12" data-suffix=" Meses">12 Meses</span> de Garantía</div>
-              <p class="text-[11px] text-slate-400 mt-0.5">Por escrito en equipos Linseg y sistemas CCTV</p>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-3.5">
-            <div
-              class="w-11 h-11 rounded-xl bg-cyan-950/80 border border-cyan-500/40 flex items-center justify-center text-brand-cyan shrink-0">
-              <i data-lucide="battery-charging" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <div class="text-xs font-bold text-white uppercase tracking-wider">Respaldo ante Apagones</div>
-              <p class="text-[11px] text-slate-400 mt-0.5">Baterías auxiliares incluidas para operación continua</p>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-3.5">
-            <div
-              class="w-11 h-11 rounded-xl bg-amber-950/80 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
-              <i data-lucide="wrench" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <div class="text-xs font-bold text-white uppercase tracking-wider">Cero Cables Expuestos</div>
-              <p class="text-[11px] text-slate-400 mt-0.5">Canalización en tubería metálica y cajetines estancos</p>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-3.5">
-            <div
-              class="w-11 h-11 rounded-xl bg-purple-950/80 border border-purple-500/40 flex items-center justify-center text-purple-400 shrink-0">
-              <i data-lucide="map-pin" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <div class="text-xs font-bold text-white uppercase tracking-wider">Visita en Sitio 100% Gratis</div>
-              <p class="text-[11px] text-slate-400 mt-0.5">Diagnóstico y asesoría sin costo en Maracaibo</p>
-            </div>
-          </div>
-
         </div>
       </div>
 
@@ -2140,11 +2054,11 @@
                     class="w-full bg-gradient-to-r from-brand-blue to-brand-cyan hover:from-cyan-500 hover:to-blue-600 text-slate-950 font-black py-3 rounded-xl transition-all shadow-lg active:scale-95 text-sm flex items-center justify-center gap-2 cursor-pointer">
                     <i data-lucide="plus-circle" class="w-4 h-4"></i> Añadir este Kit al Carrito
                   </button>
-                  <a id="cctvWhatsAppQuoteBtn" href="https://wa.me/584121089607" target="_blank" rel="noopener noreferrer"
-                    class="w-full bg-slate-900 hover:bg-slate-800 border border-emerald-500/50 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 font-bold py-2.5 rounded-xl transition-all text-xs flex items-center justify-center gap-2 shadow-sm">
+                  <button type="button" id="cctvWhatsAppQuoteBtn" onclick="requestCctvViaInmobot()"
+                    class="w-full bg-slate-900 hover:bg-slate-800 border border-emerald-500/50 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 font-bold py-2.5 rounded-xl transition-all text-xs flex items-center justify-center gap-2 shadow-sm cursor-pointer">
                     <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i> Cotizar Kit Personalizado en
                     WhatsApp
-                  </a>
+                  </button>
                 </div>
               </div>
 
@@ -2258,7 +2172,7 @@
               <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 space-y-2 text-xs font-mono">
                 <div class="flex items-center justify-between text-slate-300">
                   <span>Kit Energizador + Batería + Sirena:</span>
-                  <span class="text-white font-bold">$150.00</span>
+                  <span id="fenceBasePriceLabel" class="text-white font-bold">$150.00</span>
                 </div>
                 <div class="flex items-center justify-between text-slate-300">
                   <span id="fenceMetersCostLabel">Metraje (30m × $6.50):</span>
@@ -2280,13 +2194,11 @@
                   class="w-full bg-gradient-to-r from-brand-blue to-brand-cyan hover:from-cyan-500 hover:to-blue-600 text-slate-950 font-black py-3 rounded-xl transition-all shadow-lg active:scale-95 text-sm flex items-center justify-center gap-2 cursor-pointer">
                   <i data-lucide="plus-circle" class="w-4 h-4"></i> Añadir Cerco al Carrito
                 </button>
-                <a id="fenceWhatsAppBtn"
-                  href="https://wa.me/584121089607?text=Hola%20Inmosec,%20calcul%C3%A9%20un%20cerco%20el%C3%A9ctrico%20Linseg%20de%2030%20metros%20lineales%20($345.00).%20Deseo%20coordinar%20la%20inspecci%C3%B3n%20t%C3%A9cnica%20gratuita%20en%20mi%20propiedad."
-                  target="_blank" rel="noopener noreferrer"
-                  class="w-full bg-slate-900 hover:bg-slate-800 border border-emerald-500/50 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 font-bold py-2.5 rounded-xl transition-all text-xs flex items-center justify-center gap-2 shadow-sm">
+                <button id="fenceWhatsAppBtn" type="button" onclick="requestFenceViaInmobot()"
+                  class="w-full bg-slate-900 hover:bg-slate-800 border border-emerald-500/50 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 font-bold py-2.5 rounded-xl transition-all text-xs flex items-center justify-center gap-2 shadow-sm cursor-pointer">
                   <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i> <span>Cotizar estos
                     <span id="fenceMetersBtnTxt">30</span>m por WhatsApp</span>
-                </a>
+                </button>
               </div>
 
               <div class="bg-cyan-950/40 border border-cyan-500/20 rounded-xl p-3 text-center">
@@ -2408,7 +2320,7 @@
                   class="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 flex items-center justify-between font-mono">
                   <div>
                     <span class="text-[10px] text-slate-500 block uppercase">Inversión Llave en Mano</span>
-                    <span class="text-2xl font-black text-white" id="gateResultPrice">$320.00</span>
+                    <span class="text-2xl font-black text-white" id="gateResultPrice">$295.00</span>
                   </div>
                   <div class="text-right text-[11px] text-emerald-400">
                     <span>Mano de obra y</span><br>
@@ -2422,12 +2334,10 @@
                   class="w-full bg-gradient-to-r from-brand-blue to-brand-cyan hover:from-cyan-500 hover:to-blue-600 text-slate-950 font-black py-3 rounded-xl transition-all shadow-lg active:scale-95 text-sm flex items-center justify-center gap-2 cursor-pointer">
                   <i data-lucide="plus-circle" class="w-4 h-4"></i> Añadir Motor al Carrito
                 </button>
-                <a id="gateWhatsAppBtn"
-                  href="https://wa.me/584121089607?text=Hola%20Inmosec,%20solicito%20cotizaci%C3%B3n%20para%20Motor%20Corredizo%20600Kg%20($320.00)%20en%20Maracaibo"
-                  target="_blank" rel="noopener noreferrer"
-                  class="w-full bg-slate-900 hover:bg-slate-800 border border-emerald-500/50 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-sm">
+                <button id="gateWhatsAppBtn" type="button" onclick="requestGateViaInmobot()"
+                  class="w-full bg-slate-900 hover:bg-slate-800 border border-emerald-500/50 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer">
                   <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i> Cotizar este Motor por WhatsApp
-                </a>
+                </button>
                 <span class="text-[10px] text-slate-500 text-center block">
                   Inspección en sitio y medición de portón sin costo en Maracaibo y San Francisco.
                 </span>
@@ -2554,7 +2464,7 @@
         <div
           class="trabajo-card bg-slate-900 border border-slate-800 hover:border-cyan-500/60 hover:shadow-xl hover:shadow-cyan-950/30 rounded-2xl overflow-hidden group cursor-pointer transition-all">
           <div class="h-64 overflow-hidden relative">
-            <img loading="lazy" decoding="async" src="assets/post_1.jpg" alt="Instalación Cámara PTZ en Comercio"
+            <img loading="lazy" decoding="async" src="assets/trabajo_real_1.jpg" alt="Instalación Cámara PTZ en Comercio"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div
               class="trabajo-badge absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] text-brand-cyan font-mono font-bold">
@@ -2577,7 +2487,7 @@
         <div
           class="trabajo-card bg-slate-900 border border-slate-800 hover:border-cyan-500/60 hover:shadow-xl hover:shadow-cyan-950/30 rounded-2xl overflow-hidden group cursor-pointer transition-all">
           <div class="h-64 overflow-hidden relative">
-            <img loading="lazy" decoding="async" src="assets/post_5.jpg" alt="Instalación Cerco Eléctrico Maracaibo"
+            <img loading="lazy" decoding="async" src="assets/trabajo_real_5.jpg" alt="Instalación Cerco Eléctrico Maracaibo"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div
               class="trabajo-badge absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] text-yellow-400 font-mono font-bold">
@@ -2596,11 +2506,11 @@
           </div>
         </div>
 
-        <!-- Foto 3: Motor Portón Eléctrico -->
+        <!-- Foto 3: Técnico Instalando Motor Portón Eléctrico -->
         <div
           class="trabajo-card bg-slate-900 border border-slate-800 hover:border-cyan-500/60 hover:shadow-xl hover:shadow-cyan-950/30 rounded-2xl overflow-hidden group cursor-pointer transition-all">
           <div class="h-64 overflow-hidden relative">
-            <img loading="lazy" decoding="async" src="assets/post_3.jpg" alt="Motor Portón Eléctrico Corredizo"
+            <img loading="lazy" decoding="async" src="assets/trabajo_real_8.jpg" alt="Instalación Técnica de Motor de Portón Eléctrico"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div
               class="trabajo-badge absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] text-emerald-400 font-mono font-bold">
@@ -2612,10 +2522,10 @@
             </span>
           </div>
           <div class="p-4">
-            <h4 class="text-sm font-bold text-white group-hover:text-brand-cyan transition-colors">Motor para Portón
-              Eléctrico Corredizo</h4>
-            <p class="text-xs text-slate-400 mt-1">Base metálica nivelada y soldada con cremalleras de acero de alta
-              resistencia.</p>
+            <h4 class="text-sm font-bold text-white group-hover:text-brand-cyan transition-colors">Motor de Portón
+              Corredizo en Obra</h4>
+            <p class="text-xs text-slate-400 mt-1">Ajuste eléctrico en sitio, cremallera soldada, tubería conduit y
+              calibración de finales de carrera.</p>
           </div>
         </div>
 
@@ -2623,7 +2533,7 @@
         <div
           class="trabajo-card bg-slate-900 border border-slate-800 hover:border-cyan-500/60 hover:shadow-xl hover:shadow-cyan-950/30 rounded-2xl overflow-hidden group cursor-pointer transition-all">
           <div class="h-64 overflow-hidden relative">
-            <img loading="lazy" decoding="async" src="assets/post_4.jpg" alt="CCTV Exterior Doble Esquina"
+            <img loading="lazy" decoding="async" src="assets/trabajo_real_4.jpg" alt="CCTV Exterior Doble Esquina"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div
               class="trabajo-badge absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] text-blue-400 font-mono font-bold">
@@ -2646,7 +2556,7 @@
         <div
           class="trabajo-card bg-slate-900 border border-slate-800 hover:border-cyan-500/60 hover:shadow-xl hover:shadow-cyan-950/30 rounded-2xl overflow-hidden group cursor-pointer transition-all">
           <div class="h-64 overflow-hidden relative">
-            <img loading="lazy" decoding="async" src="assets/post_6.jpg" alt="Energizador Linseg MAX 1 RF"
+            <img loading="lazy" decoding="async" src="assets/trabajo_real_6.jpg" alt="Energizador Linseg MAX 1 RF"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div
               class="trabajo-badge absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] text-brand-cyan font-mono font-bold">
@@ -2665,15 +2575,15 @@
           </div>
         </div>
 
-        <!-- Foto 6: Equipo Inmosec -->
+        <!-- Foto 6: Control de Acceso Biométrico Hikvision -->
         <div
           class="trabajo-card bg-slate-900 border border-slate-800 hover:border-cyan-500/60 hover:shadow-xl hover:shadow-cyan-950/30 rounded-2xl overflow-hidden group cursor-pointer transition-all">
           <div class="h-64 overflow-hidden relative">
-            <img loading="lazy" decoding="async" src="assets/post_2.jpg" alt="Equipo Técnico Inmosec C.A."
+            <img loading="lazy" decoding="async" src="assets/trabajo_real_7.jpg" alt="Control de Acceso Biométrico y Teclado Hikvision"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div
               class="trabajo-badge absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] text-purple-400 font-mono font-bold">
-              Personal Certificado
+              Control de Acceso
             </div>
             <span
               class="absolute bottom-3 right-3 bg-slate-950/85 backdrop-blur-md border border-slate-700/80 group-hover:border-cyan-500/60 text-slate-200 group-hover:text-brand-cyan text-[10px] font-mono font-bold px-2.5 py-1 rounded-full flex items-center gap-1 transition-all shadow-md">
@@ -2681,10 +2591,10 @@
             </span>
           </div>
           <div class="p-4">
-            <h4 class="text-sm font-bold text-white group-hover:text-brand-cyan transition-colors">Equipo Técnico y
-              Asesores de Inmosec</h4>
-            <p class="text-xs text-slate-400 mt-1">Personal capacitado y con amplia trayectoria en seguridad electrónica
-              en Maracaibo.</p>
+            <h4 class="text-sm font-bold text-white group-hover:text-brand-cyan transition-colors">Control de Acceso
+              Biométrico Hikvision</h4>
+            <p class="text-xs text-slate-400 mt-1">Teclado numérico exterior con lector de huella y tarjeta RFID para
+              accesos peatonales y oficinas.</p>
           </div>
         </div>
       </div>
@@ -2925,11 +2835,10 @@
           </p>
         </div>
 
-        <a href="https://wa.me/584121089607?text=Hola%20Inmosec,%20solicito%20una%20revisión/diagnóstico%20técnico%20gratuito%20en%20sitio%20para%20mi%20propiedad"
-          target="_blank" rel="noopener noreferrer"
-          class="bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition-all shadow-lg shadow-emerald-950/40 flex items-center gap-2 shrink-0 active:scale-95">
+        <button type="button" onclick="openInspectionModal('Reparación / Mantenimiento')"
+          class="bg-emerald-600 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition-all shadow-lg shadow-emerald-950/40 flex items-center gap-2 shrink-0 active:scale-95 cursor-pointer">
           <i data-lucide="message-circle" class="w-4 h-4"></i> Agendar Diagnóstico Gratis en Sitio
-        </a>
+        </button>
       </div>
 
     </div>
@@ -3203,33 +3112,11 @@
           <span class="text-xs text-slate-400 text-center sm:text-left">
             ¿Tu sector no está en la lista? Atendemos todo el estado Zulia bajo previa coordinación.
           </span>
-          <a href="https://wa.me/584121089607?text=Hola%20Inmosec,%20solicito%20visita%20de%20inspecci%C3%B3n%20gratuita%20en%20mi%20sector%20en%20el%20Zulia"
-            target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md active:scale-95 shrink-0">
+          <button type="button" onclick="openInspectionModal()"
+            class="inline-flex items-center gap-2 bg-emerald-600 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md active:scale-95 shrink-0 cursor-pointer">
             <i data-lucide="calendar" class="w-4 h-4"></i> Agendar Inspección en mi Sector
-          </a>
+          </button>
         </div>
-      </div>
-
-      <!-- Barra Inferior de Confianza y Respaldo Técnico -->
-      <div
-        class="mt-12 bg-gradient-to-r from-brand-card via-slate-900 to-brand-card border border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
-        <div class="space-y-1 text-center md:text-left">
-          <h4 class="text-lg sm:text-xl font-bold text-white flex items-center justify-center md:justify-start gap-2">
-            <i data-lucide="award" class="w-5 h-5 text-amber-400"></i>
-            Más de 10 Años Protegiendo Hogares y Empresas en el Zulia
-          </h4>
-          <p class="text-xs sm:text-sm text-slate-400">
-            Únete a cientos de clientes que duermen con verdadera tranquilidad gracias a instalaciones profesionales
-            certificadas.
-          </p>
-        </div>
-
-        <a href="https://wa.me/584121089607?text=Hola%20Inmosec,%20solicito%20asesoría%20y%20presupuesto%20para%20mi%20propiedad%20en%20Maracaibo"
-          target="_blank" rel="noopener noreferrer"
-          class="bg-gradient-to-r from-brand-blue to-brand-cyan hover:from-cyan-500 hover:to-blue-600 text-slate-950 font-black text-xs sm:text-sm px-6 py-3.5 rounded-xl transition-all shadow-lg active:scale-95 shrink-0">
-          Solicitar Asesoría para mi Propiedad
-        </a>
       </div>
 
     </div>
@@ -3548,63 +3435,6 @@
 
           </div>
 
-          <!-- Cinta Inferior Oscura con las 3 Credenciales Institucionales -->
-          <div
-            class="bg-slate-950 border border-slate-800 rounded-2xl p-5 sm:p-6 mt-6 grid grid-cols-1 md:grid-cols-3 gap-6 text-center md:text-left">
-
-            <div class="md:border-r border-slate-800 md:pr-6">
-              <span class="text-xs font-mono font-bold text-brand-cyan tracking-wider uppercase block">+<span
-                  class="stat-counter" data-target="10">10</span> AÑOS DE TRAYECTORIA</span>
-              <p class="text-xs text-slate-300 mt-1">Liderazgo y respaldo técnico en Maracaibo y Edo. Zulia</p>
-            </div>
-
-            <div class="md:border-r border-slate-800 md:px-6">
-              <span class="text-xs font-mono font-bold text-brand-cyan tracking-wider uppercase block">LEMA Y COMPROMISO
-                ÉTICO</span>
-              <p class="text-xs text-slate-300 mt-1">«Tu seguridad es nuestra responsabilidad»</p>
-            </div>
-
-            <div class="md:pl-6">
-              <span class="text-xs font-mono font-bold text-brand-cyan tracking-wider uppercase block">ESTÁNDAR DE
-                INSTALACIÓN</span>
-              <p class="text-xs text-slate-300 mt-1">Tubería metálica estanca • Cero cables expuestos</p>
-            </div>
-
-          </div>
-
-        </div>
-      </div>
-
-      <!-- BLOQUE 4: NUESTRO COMPROMISO Y VALOR AGREGADO -->
-      <div
-        class="bg-gradient-to-r from-slate-900 via-brand-card to-slate-900 border border-slate-800 rounded-3xl p-8 sm:p-10 mb-16 shadow-xl relative overflow-hidden">
-        <div
-          class="absolute -right-10 -bottom-10 w-60 h-60 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none">
-        </div>
-
-        <div class="max-w-4xl mx-auto space-y-4">
-          <div
-            class="inline-flex items-center gap-2 bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 text-xs font-mono font-bold px-3.5 py-1.5 rounded-full">
-            <i data-lucide="gift" class="w-4 h-4"></i> VALOR AGREGADO EXCLUSIVO
-          </div>
-
-          <h3 class="text-2xl sm:text-3xl font-black text-white">
-            Nuestro Compromiso: Asesorías y Diagnósticos en Sitio <span class="text-emerald-400">Totalmente
-              GRATIS</span>
-          </h3>
-
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Creemos firmemente en construir relaciones de confianza a largo plazo a través del trabajo bien hecho.
-            Entendemos que cada propiedad es única, por lo que <strong>nuestras asesorías técnicas y diagnósticos de
-              vulnerabilidad en sitio son totalmente GRATIS</strong>.
-          </p>
-
-          <p class="text-slate-400 text-sm leading-relaxed">
-            Nuestro equipo de expertos visita tus espacios, evalúa los puntos críticos, escucha tus requerimientos y
-            diseña la solución más eficiente y equilibrada para tu presupuesto. En INMOSEC C.A., no te abandonamos
-            después de la venta: <strong>garantizamos un soporte técnico continuo y oportuno</strong> para que tus
-            sistemas funcionen siempre al 100%.
-          </p>
         </div>
       </div>
 
@@ -3643,7 +3473,7 @@
             Contáctanos y agenda tu diagnóstico gratuito:
           </h4>
           <p class="text-xs sm:text-sm text-slate-400">
-            📍 Maracaibo, Zulia — Venezuela • Atención inmediata y visitas técnicas programadas.
+            📍 Maracaibo, Zulia — Venezuela • Diagnóstico de vulnerabilidad en sitio gratis y soporte post-venta continuo.
           </p>
         </div>
 
@@ -4143,10 +3973,10 @@
           </div>
 
           <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
-            <a id="modalWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer"
-              class="flex-1 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-95">
+            <button id="modalWhatsAppBtn" type="button"
+              class="flex-1 bg-emerald-600 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer">
               <i data-lucide="message-circle" class="w-4 h-4"></i> Cotizar por WhatsApp
-            </a>
+            </button>
             <button id="modalAddToCartBtn" type="button"
               class="bg-gradient-to-r from-brand-blue to-brand-cyan hover:from-cyan-500 hover:to-blue-600 text-slate-950 font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer">
               <i data-lucide="shopping-cart" class="w-4 h-4"></i> Añadir
@@ -4167,7 +3997,7 @@
       onclick="event.stopPropagation()">
 
       <!-- Barra superior del visor -->
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-800 bg-slate-950/70">
+      <div class="shrink-0 flex items-center justify-between px-5 py-3.5 border-b border-slate-800 bg-slate-950/70">
         <div class="flex items-center gap-2.5">
           <span id="lightboxCategoryBadge"
             class="bg-cyan-950 border border-cyan-500/40 text-brand-cyan text-[11px] font-mono font-bold px-3 py-0.5 rounded-full">
@@ -4184,9 +4014,9 @@
 
       <!-- Visor principal de foto con flechas -->
       <div
-        class="relative bg-slate-950 flex items-center justify-center min-h-[280px] sm:min-h-[420px] max-h-[60vh] overflow-hidden select-none">
-        <img id="lightboxImg" src="assets/logo_ig.jpg" loading="lazy" decoding="async" alt="Instalación Inmosec"
-          class="max-w-full max-h-[60vh] object-contain">
+        class="relative bg-slate-950 flex-1 min-h-0 p-2 flex items-center justify-center overflow-hidden select-none">
+        <img id="lightboxImg" src="assets/logo_ig.jpg" decoding="async" alt="Instalación Inmosec"
+          class="max-w-full max-h-[52vh] sm:max-h-[58vh] w-auto h-auto object-contain">
 
         <button id="lightboxPrevBtn" type="button" onclick="prevTrabajoLightbox()"
           class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-950/80 hover:bg-slate-900 border border-slate-700 hover:border-cyan-500/60 text-white flex items-center justify-center transition-all shadow-lg cursor-pointer active:scale-95"
@@ -4203,129 +4033,19 @@
 
       <!-- Pie del Lightbox con detalles de la obra y WhatsApp -->
       <div
-        class="p-5 sm:p-6 bg-brand-card border-t border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        class="shrink-0 p-4 sm:p-5 bg-brand-card border-t border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 sm:gap-4 max-h-[30vh] overflow-y-auto custom-scrollbar">
         <div class="space-y-1 max-w-xl">
           <h3 id="lightboxTitle" class="text-base sm:text-lg font-bold text-white"></h3>
           <p id="lightboxDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
         </div>
 
-        <a id="lightboxWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer"
-          class="w-full md:w-auto shrink-0 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold px-5 py-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-950/40 active:scale-95">
+        <button id="lightboxWhatsAppBtn" type="button" onclick="requestTrabajoViaInmobot()"
+          class="w-full md:w-auto shrink-0 bg-emerald-600 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold px-5 py-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-950/40 active:scale-95 cursor-pointer">
           <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
           <span>Quiero una instalación igual por WhatsApp</span>
-        </a>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- MINI-ASISTENTE: AGENDAR INSPECCIÓN GRATIS EN 3 CLICS (#inspectionModal) -->
-  <div id="inspectionModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog"
-    aria-modal="true" aria-labelledby="inspectionModalTitle">
-    <div onclick="closeInspectionModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm"></div>
-    <div
-      class="relative z-10 w-full max-w-lg bg-brand-navy border border-slate-800 rounded-3xl shadow-2xl overflow-hidden transition-all duration-200">
-      <div class="px-6 py-4 border-b border-slate-800 bg-slate-950/70 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div
-            class="w-9 h-9 rounded-xl bg-cyan-950 border border-cyan-500/40 flex items-center justify-center text-brand-cyan">
-            <i data-lucide="calendar-check" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h3 id="inspectionModalTitle" class="text-sm sm:text-base font-black text-white leading-tight">Agendar
-              Inspección Técnica Gratis</h3>
-            <p class="text-[11px] text-slate-400">3 pasos rápidos • Maracaibo y San Francisco</p>
-          </div>
-        </div>
-        <button type="button" onclick="closeInspectionModal()"
-          class="p-2 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
-          aria-label="Cerrar asistente">
-          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
-        <!-- Paso 1: Servicio -->
-        <div class="space-y-2">
-          <label class="text-xs font-mono font-bold text-brand-cyan uppercase tracking-wider flex items-center gap-1.5">
-            <span>1. ¿Qué deseas evaluar o instalar?</span>
-          </label>
-          <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" onclick="selectInspectionService('Cámaras CCTV')" data-service="Cámaras CCTV"
-              class="inspection-service-btn py-2.5 px-3 rounded-xl text-xs font-bold border border-brand-cyan bg-cyan-950/60 text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-lg shadow-cyan-950/40">
-              <i data-lucide="camera" class="w-3.5 h-3.5 text-brand-cyan"></i> Cámaras CCTV
-            </button>
-            <button type="button" onclick="selectInspectionService('Cerco Eléctrico')" data-service="Cerco Eléctrico"
-              class="inspection-service-btn py-2.5 px-3 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700 hover:text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer">
-              <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-400"></i> Cerco Eléctrico
-            </button>
-            <button type="button" onclick="selectInspectionService('Portón Automático')"
-              data-service="Portón Automático"
-              class="inspection-service-btn py-2.5 px-3 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700 hover:text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer">
-              <i data-lucide="door-open" class="w-3.5 h-3.5 text-emerald-400"></i> Portón Automático
-            </button>
-            <button type="button" onclick="selectInspectionService('Reparación / Mantenimiento')"
-              data-service="Reparación / Mantenimiento"
-              class="inspection-service-btn py-2.5 px-3 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700 hover:text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer">
-              <i data-lucide="wrench" class="w-3.5 h-3.5 text-rose-400"></i> Reparación
-            </button>
-          </div>
-        </div>
-
-        <!-- Paso 2: Zona / Sector -->
-        <div class="space-y-2">
-          <label for="inspectionSectorSelect"
-            class="text-xs font-mono font-bold text-brand-cyan uppercase tracking-wider block">
-            2. Tu zona o sector
-          </label>
-          <select id="inspectionSectorSelect" onchange="updateInspectionWhatsAppUrl()"
-            class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-brand-cyan focus:outline-none">
-            <option value="Maracaibo Norte / Bella Vista / 5 de Julio">Maracaibo Norte / Bella Vista / 5 de Julio
-            </option>
-            <option value="Tierra Negra / La Lago / Veritas">Tierra Negra / La Lago / Veritas</option>
-            <option value="Maracaibo Oeste / La Limpia / Curva">Maracaibo Oeste / La Limpia / Curva</option>
-            <option value="San Francisco / Zona Sur / Coromoto">San Francisco / Zona Sur / Coromoto</option>
-            <option value="Zona Industrial / Comercial">Zona Industrial / Comercial</option>
-            <option value="Otro sector del Zulia (Costa Oriental / Villa)">Otro sector del Zulia</option>
-          </select>
-        </div>
-
-        <!-- Paso 3: Horario y Nombre opcional -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="space-y-2">
-            <span class="text-xs font-mono font-bold text-brand-cyan uppercase tracking-wider block">3. Horario
-              preferido</span>
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="selectInspectionTime('Mañana (8:00 AM - 12:00 PM)')"
-                data-time="Mañana (8:00 AM - 12:00 PM)"
-                class="inspection-time-btn py-2.5 px-3 rounded-xl text-xs font-bold border border-emerald-400 bg-emerald-950/50 text-emerald-300 transition-all cursor-pointer">
-                Mañana
-              </button>
-              <button type="button" onclick="selectInspectionTime('Tarde (1:00 PM - 5:00 PM)')"
-                data-time="Tarde (1:00 PM - 5:00 PM)"
-                class="inspection-time-btn py-2.5 px-3 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700 hover:text-white transition-all cursor-pointer">
-                Tarde
-              </button>
-            </div>
-          </div>
-          <div class="space-y-2">
-            <label for="inspectionNameInput"
-              class="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider block">Nombre
-              (Opcional)</label>
-            <input id="inspectionNameInput" type="text" oninput="updateInspectionWhatsAppUrl()"
-              placeholder="Ej: Carlos Pérez"
-              class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-brand-cyan focus:outline-none">
-          </div>
-        </div>
-
-        <a id="inspectionWhatsAppBtn"
-          href="https://wa.me/584121089607?text=Hola%20Inmosec,%20deseo%20agendar%20una%20inspecci%C3%B3n%20t%C3%A9cnica%20gratuita"
-          target="_blank" rel="noopener noreferrer"
-          class="w-full bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black py-3.5 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-xl shadow-emerald-950/50 active:scale-95">
-          <i data-lucide="send" class="w-4 h-4"></i>
-          <span>Confirmar Inspección Gratis por WhatsApp</span>
-        </a>
-      </div>
     </div>
   </div>
 
@@ -4390,12 +4110,20 @@
           <div class="space-y-2 pt-2 border-t border-slate-800">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">Tu Nombre:</label>
-                <input type="text" id="clientName" placeholder="Ej. Carlos Mendoza"
+                <label for="clientName" class="block text-[11px] text-slate-300 font-semibold mb-1">Nombre completo *</label>
+                <input type="text" id="clientName" maxlength="80" placeholder="Ej. Carlos Mendoza"
                   class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2.5 py-2 focus:outline-none focus:border-brand-cyan">
               </div>
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">Zona / Sector:</label>
+                <label for="cartClientPhone" class="block text-[11px] text-slate-300 font-semibold mb-1">Teléfono celular *</label>
+                <input type="tel" id="cartClientPhone" maxlength="20" placeholder="Ej. 0412-1234567"
+                  class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2.5 py-2 focus:outline-none focus:border-brand-cyan">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label for="clientSector" class="block text-[11px] text-slate-300 font-semibold mb-1">Zona / Sector *</label>
                 <select id="clientSector"
                   class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-2 focus:outline-none focus:border-brand-cyan">
                   <option value="Maracaibo Norte (Bella Vista / La Lago / 5 de Julio)">Mcbo Norte / Bella Vista</option>
@@ -4405,10 +4133,42 @@
                   <option value="Otro sector del Edo. Zulia">Otro sector (Zulia)</option>
                 </select>
               </div>
+              <div>
+                <label for="cartPaymentMethod" class="block text-[11px] text-slate-300 font-semibold mb-1">Pago preferido:</label>
+                <select id="cartPaymentMethod"
+                  class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-2 focus:outline-none focus:border-brand-cyan">
+                  <option value="Por definir / Asesoría">Por definir / Asesoría</option>
+                  <option value="Zelle">Zelle</option>
+                  <option value="Pago Móvil (Tasa Oficial BCV)">Pago Móvil (Tasa BCV)</option>
+                  <option value="Efectivo USD (Fin de obra)">Efectivo USD</option>
+                  <option value="Binance USDT">Binance USDT</option>
+                  <option value="Transferencia Banesco / Mercantil">Transferencia Bancaria</option>
+                </select>
+              </div>
             </div>
 
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Enviar pedido al número Inmosec:</label>
+              <label for="cartClientAddress" class="block text-[11px] text-slate-300 font-semibold mb-1">Dirección exacta y punto de referencia *</label>
+              <textarea id="cartClientAddress" rows="2" maxlength="240" placeholder="Av./Calle, urb., casa/edificio, punto de referencia..."
+                class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-brand-cyan resize-none"></textarea>
+            </div>
+
+            <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-slate-200">Ubicación Google Maps</span>
+                <button id="cartGpsBtn" type="button"
+                  class="px-2.5 py-1 rounded-lg bg-cyan-950 hover:bg-cyan-900 border border-cyan-500/50 text-brand-cyan text-[11px] font-bold transition-colors cursor-pointer shrink-0">
+                  📍 Usar mi GPS
+                </button>
+              </div>
+              <div id="cartGpsStatus" class="hidden text-[11px] font-mono"></div>
+              <label for="cartClientMaps" class="sr-only">Enlace de Google Maps</label>
+              <input id="cartClientMaps" type="url" maxlength="300" placeholder="Opcional: pega enlace https://maps.google.com/..."
+                class="w-full bg-slate-900 border border-slate-700 focus:border-brand-cyan text-white text-xs rounded-lg px-2.5 py-1.5 focus:outline-none">
+            </div>
+
+            <div>
+              <label for="waTargetNumber" class="block text-[11px] text-slate-400 mb-1">Enviar pedido al número Inmosec:</label>
               <select id="waTargetNumber"
                 class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-brand-cyan">
                 <option value="584121089607">0412-1089607 (Línea Principal)</option>
@@ -4417,9 +4177,12 @@
             </div>
           </div>
 
+          <div id="cartFormError" class="hidden text-[11px] text-red-400 bg-red-950/60 border border-red-500/40 rounded-lg px-2.5 py-1.5"></div>
+          <div id="cartOrderConfirmation" class="hidden text-[11px] text-emerald-400 bg-emerald-950/60 border border-emerald-500/40 rounded-lg px-2.5 py-2 flex items-center justify-between gap-2"></div>
+
           <div class="space-y-2">
             <button id="sendWhatsAppOrderBtn" type="button"
-              class="w-full bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold py-3 rounded-xl transition-all shadow-lg shadow-emerald-950/40 flex items-center justify-center gap-2 active:scale-95 text-sm cursor-pointer">
+              class="w-full bg-emerald-600 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold py-3 rounded-xl transition-all shadow-lg shadow-emerald-950/40 flex items-center justify-center gap-2 active:scale-95 text-sm cursor-pointer">
               <i data-lucide="message-circle" class="w-5 h-5"></i> Completar Pedido por WhatsApp
             </button>
             <button id="copyQuoteBtn" type="button"
@@ -4452,15 +4215,6 @@
     title="Subir al inicio">
     <i data-lucide="arrow-up" class="w-5 h-5 group-hover:-translate-y-0.5 transition-transform text-brand-cyan"></i>
   </button>
-
-  <!-- BOTÓN FLOTANTE DE EMERGENCIA TÉCNICA (Oculto en móvil pequeño para evitar saturación de pantalla) -->
-  <a href="https://wa.me/584121089607?text=Hola%20Inmosec,%20solicito%20servicio%20t%C3%A9cnico%20de%20emergencia%20en%20mi%20propiedad%20(falla%20urgente)"
-    target="_blank" rel="noopener noreferrer"
-    class="hidden md:flex fixed bottom-20 left-6 z-40 bg-red-600 hover:bg-red-500 text-white text-xs font-bold px-3.5 py-2 rounded-full shadow-2xl items-center gap-2 transition-all hover:scale-105 active:scale-95 shadow-red-950/60 group"
-    title="Servicio Técnico Urgente">
-    <i data-lucide="alert-triangle" class="w-4 h-4 text-white"></i>
-    <span>Servicio Urgente 24/7</span>
-  </a>
 
   <!-- BOTÓN FLOTANTE WHATSAPP -->
   <a href="https://wa.me/584121089607?text=Hola%20Inmosec,%20solicito%20información" target="_blank" rel="noopener noreferrer"
@@ -4630,7 +4384,7 @@
   </div>
 
   <!-- LOGICA JS -->
-  <script src="app.js?v=5.0"></script>
+  <script src="app.js?v=5.4"></script>
 </body>
 
 </html>

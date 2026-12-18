@@ -1,8 +1,110 @@
 // ==========================================
 // INMOSEC C.A. - RIF: J-408040522
-// Catálogo Oficial basado en Instagram @inmosecc.a
+// Fuente Única de Verdad: Tarifas, Catálogo Oficial y Packs
 // Maracaibo, Venezuela
 // ==========================================
+
+const FENCE_PRICING = {
+  basePrice: 150.00,
+  perMeter: 6.50,
+  minMeters: 5,
+  maxMeters: 500,
+  defaultMeters: 30
+};
+
+function clampFenceMeters(raw) {
+  let meters = parseInt(raw, 10);
+  if (isNaN(meters) || meters < FENCE_PRICING.minMeters) meters = FENCE_PRICING.minMeters;
+  if (meters > FENCE_PRICING.maxMeters) meters = FENCE_PRICING.maxMeters;
+  return meters;
+}
+
+function calculateFenceTotal(meters) {
+  const m = clampFenceMeters(meters);
+  return FENCE_PRICING.basePrice + (m * FENCE_PRICING.perMeter);
+}
+
+const CCTV_PRICING = {
+  basePrices: { 2: 160, 4: 235, 8: 395, 16: 740 },
+  techAddons: {
+    fhd: { 2: 0, 4: 0, 8: 0, 16: 0 },
+    colorvu: { 2: 25, 4: 40, 8: 75, 16: 140 },
+    ptz: { 2: 40, 4: 55, 8: 85, 16: 150 }
+  },
+  storageAddons: { '500gb': 0, '1tb': 25, '2tb': 55 },
+  laborByCameras: { 2: 60, 4: 90, 8: 160, 16: 280 },
+  techNames: {
+    fhd: 'Full HD 1080p',
+    colorvu: 'Full Color 24/7',
+    ptz: 'Híbrido PTZ 360° + HD'
+  },
+  propNames: {
+    hogar: 'Residencial',
+    negocio: 'Comercial',
+    galpon: 'Industrial'
+  },
+  storageDays: {
+    '500gb': '~15 días continuos',
+    '1tb': '~30 días continuos',
+    '2tb': '~60 días continuos'
+  }
+};
+
+function calculateCctvPrice(cameras = 4, tech = 'fhd', storage = '500gb') {
+  const base = CCTV_PRICING.basePrices[cameras] || CCTV_PRICING.basePrices[4];
+  const techCost = (CCTV_PRICING.techAddons[tech] && CCTV_PRICING.techAddons[tech][cameras]) || 0;
+  const storageCost = CCTV_PRICING.storageAddons[storage] || 0;
+  return base + techCost + storageCost;
+}
+
+const GATE_DATA = {
+  corredizo: {
+    '400': {
+      title: 'Motor Corredizo 400Kg Silencioso',
+      badge: 'Residencial Liviano',
+      desc: 'Ideal para portones deslizantes livianos en casas de una sola hoja.',
+      price: 280.00,
+      image: 'assets/motor_corredizo.jpg'
+    },
+    '600': {
+      title: 'Motor Corredizo 600Kg Uso Continuo',
+      badge: 'Recomendado Zulia',
+      desc: 'Apertura suave y potente para residencias, quintas y comercios.',
+      price: 295.00,
+      image: 'assets/motor_corredizo.jpg'
+    },
+    '1200': {
+      title: 'Motor Corredizo 1200Kg Industrial / Condominio',
+      badge: 'Uso Rudo 24/7',
+      desc: 'Alto tráfico para portones pesados en conjuntos residenciales y galpones.',
+      price: 490.00,
+      image: 'assets/motor_corredizo.jpg'
+    }
+  },
+  batiente: {
+    '400': {
+      title: 'Kit Motor Batiente 1 Brazo Electromecánico',
+      badge: '1 Hoja • Casa',
+      desc: 'Accionamiento suave para portones de 1 hoja de hasta 3 metros.',
+      price: 350.00,
+      image: 'assets/motor_batiente.jpg'
+    },
+    '600': {
+      title: 'Kit Motor Batiente Doble Brazo Electromecánico',
+      badge: '2 Hojas • Silencioso',
+      desc: '2 Brazos reforzados para portones residenciales de 2 hojas en quintas.',
+      price: 460.00,
+      image: 'assets/motor_batiente.jpg'
+    },
+    '1200': {
+      title: 'Kit Batiente Hidráulico Alto Tráfico Condominio',
+      badge: 'Condominio / Rudo',
+      desc: 'Pistones de alto desempeño para condominios y accesos principales pesados.',
+      price: 620.00,
+      image: 'assets/motor_batiente.jpg'
+    }
+  }
+};
 
 const PRODUCTS = [
   // --- CERCOS ELÉCTRICOS ---
@@ -20,13 +122,13 @@ const PRODUCTS = [
   {
     id: 'cerco-instalacion-mantenimiento',
     category: 'cercos',
-    name: 'Instalación y Mantenimiento de Cerco Eléctrico',
-    description: 'Postes templadores reforzados, aisladores UV negros de alta resistencia, alambre acerado y aviso de PELIGRO RIESGO ELÉCTRICO.',
-    price: 295.00,
-    unit: 'Kit estándar hasta 30m',
+    name: 'Cerco Eléctrico Linseg Completo (Kit 30m)',
+    description: 'Energizador Linseg 10k-12kV, postes templadores, aisladores UV, alambre acerado, sirena 30W, batería 12V y aviso reglamentario.',
+    price: calculateFenceTotal(30),
+    unit: 'Kit llave en mano 30m',
     badge: 'Trabajo Garantizado',
     image: 'assets/post_5.jpg',
-    specs: ['Postes galvanizados anticorrosivos', 'Aisladores de paso y templadores', 'Avisos reglamentarios de advertencia', 'Tensado y calibración técnica en sitio']
+    specs: ['Postes galvanizados anticorrosivos cada 3m', 'Aisladores UV y tensado técnico en sitio', 'Incluye batería 12V 7Ah y sirena 30W', 'Avisos reglamentarios de advertencia']
   },
   {
     id: 'cerco-bateria-respaldo',
@@ -44,13 +146,13 @@ const PRODUCTS = [
   {
     id: 'cctv-instalacion-exterior',
     category: 'cctv',
-    name: 'Sistema CCTV Exterior con Tubería Conduit',
-    description: 'Instalación técnica certificada como en nuestras publicaciones de Instagram. Cámaras bullet de alta definición con cajetines estancos.',
-    price: 220.00,
-    unit: 'Kit 4 Cámaras instaladas',
+    name: 'Sistema CCTV Exterior 4 Cámaras + DVR 500GB',
+    description: 'Instalación técnica certificada en tubería conduit rígida. 4 cámaras bullet Full HD 1080p, cajetines estancos, DVR y disco 500GB.',
+    price: calculateCctvPrice(4, 'fhd', '500gb'),
+    unit: 'Kit 4 Cámaras + DVR 500GB',
     badge: 'Cero Cables Expuestos',
     image: 'assets/post_4.jpg',
-    specs: ['Resolución Full HD 1080p Día/Noche', 'Tubería metálica / PVC conduit rígido', 'Cajetines estancos contra agua y sol', 'Monitoreo en vivo desde tu celular']
+    specs: ['Resolución Full HD 1080p Día/Noche', 'Tubería metálica / PVC conduit rígido', 'DVR + Disco 500GB (~15 días) + cajetines IP66', 'Monitoreo en vivo desde tu celular']
   },
   {
     id: 'cctv-camara-ptz-comercial',
@@ -66,23 +168,23 @@ const PRODUCTS = [
   {
     id: 'cctv-kit-8cam-dvr',
     category: 'cctv',
-    name: 'Kit de 8 Cámaras CCTV de Alta Definición + DVR + 2TB',
-    description: 'Solución perimetral integral para galpones, quintas y locales comerciales en Maracaibo y Zulia.',
-    price: 360.00,
-    unit: 'Kit 8 Canales',
+    name: 'Kit de 8 Cámaras CCTV Full HD + DVR + 2TB',
+    description: 'Solución perimetral integral con disco duro de 2TB (~60 días continuos) para galpones, quintas y comercios en Maracaibo y Zulia.',
+    price: calculateCctvPrice(8, 'fhd', '2tb'),
+    unit: 'Kit 8 Canales + 2TB',
     badge: 'Empresarial',
     image: 'assets/kit_8_camaras.jpg',
-    specs: ['8 Cámaras para interior y exterior IP67', 'Grabador DVR con disco 2TB instalado', 'Visualización remota sin costo mensual', 'Detección inteligente de movimiento']
+    specs: ['8 Cámaras Full HD interior/exterior IP67', 'Grabador DVR con disco 2TB instalado (~60 días)', 'Visualización remota sin costo mensual', 'Detección inteligente de movimiento']
   },
 
   // --- PORTONES ELÉCTRICOS ---
   {
     id: 'porton-motor-corredizo-inmosec',
     category: 'portones',
-    name: 'Instalación de Motor para Portón Corredizo',
+    name: 'Instalación de Motor para Portón Corredizo (600Kg)',
     description: 'Fijación profesional con base metálica nivelada, cremalleras de acero soldadas y final de carrera como en nuestros proyectos de Instagram.',
-    price: 295.00,
-    unit: 'Kit motor con instalación base',
+    price: GATE_DATA.corredizo['600'].price,
+    unit: 'Kit motor 600Kg llave en mano',
     badge: 'Instalación Limpia',
     image: 'assets/post_3.jpg',
     specs: ['Para portones de hasta 600 kg', 'Incluye 3 metros de cremallera metálica', '2 Controles remotos programados', 'Destrabe manual de emergencia con llave']
@@ -92,7 +194,7 @@ const PRODUCTS = [
     category: 'portones',
     name: 'Kit Motor Batiente Doble Brazo Electromecánico',
     description: 'Brazos reforzados para portones de 2 hojas en conjuntos residenciales y quintas. Apertura suave y silenciosa.',
-    price: 460.00,
+    price: GATE_DATA.batiente['600'].price,
     unit: 'Kit 2 Brazos',
     badge: 'Alta Resistencia',
     image: 'assets/motor_batiente.jpg',
@@ -158,6 +260,67 @@ const PRODUCTS = [
     specs: ['Verificación con cámaras CCTV', 'Aviso inmediato a dueños y policía', 'Inspección técnica periódica', 'Bitácora de seguridad mensual']
   }
 ];
+
+const PACKS_DATA = {
+  'pack-hogar-seguro': {
+    id: 'pack-hogar-seguro',
+    name: 'Pack Hogar Seguro CCTV (4 Cámaras Full HD + DVR + Disco 1TB + Instalación)',
+    shortName: 'Hogar Seguro CCTV (4 cám. + 1TB)',
+    price: calculateCctvPrice(4, 'fhd', '1tb'),
+    image: 'assets/post_1.jpg',
+    quantity: 1
+  },
+  'pack-cerco-linseg': {
+    id: 'pack-cerco-linseg',
+    name: 'Pack Perímetro Cerco Linseg (Energizador 10k-12kV + 30m + Sirena + Batería)',
+    shortName: 'Perímetro Cerco Linseg (30m + batería + sirena)',
+    price: calculateFenceTotal(30),
+    image: 'assets/post_5.jpg',
+    quantity: 1
+  },
+  'pack-porton-confort': {
+    id: 'pack-porton-confort',
+    name: 'Pack Portón Automático Confort (Motor 600kg + 3m Cremalleras + 2 Controles)',
+    shortName: 'Portón Automático Confort (600kg + 3m + 2 controles)',
+    price: GATE_DATA.corredizo['600'].price,
+    image: 'assets/motor_corredizo.jpg',
+    quantity: 1
+  },
+  'pack-comercio-total': {
+    id: 'pack-comercio-total',
+    name: 'Pack Comercio & Condominio (Cerco Linseg 40m + 8 Cámaras CCTV + Disco 2TB)',
+    shortName: 'Comercio & Condominio (Cerco 40m + 8 cám. + 2TB)',
+    price: 590.00,
+    image: 'assets/post_4.jpg',
+    quantity: 1
+  }
+};
+
+function getProductPrice(productId, fallback = 0) {
+  const p = PRODUCTS.find(item => item.id === productId);
+  return p ? p.price : fallback;
+}
+
+function getPacksPriceRangeText() {
+  const prices = Object.values(PACKS_DATA).map(p => p.price).filter(Number.isFinite);
+  if (prices.length === 0) return '';
+  return `$${Math.min(...prices).toFixed(0)}-$${Math.max(...prices).toFixed(0)}`;
+}
+
+function formatBotPrice(val) {
+  const num = Number(val);
+  if (!Number.isFinite(num)) return '';
+  return Number.isInteger(num) ? `$${num}` : `$${num.toFixed(2)}`;
+}
+
+function hydratePricingInDOM() {
+  document.querySelectorAll('[data-pack-price]').forEach(el => {
+    const pack = PACKS_DATA[el.getAttribute('data-pack-price')];
+    if (pack) el.textContent = `$${pack.price.toFixed(2)}`;
+  });
+  const fenceBaseEl = document.getElementById('fenceBasePriceLabel');
+  if (fenceBaseEl) fenceBaseEl.textContent = `$${FENCE_PRICING.basePrice.toFixed(2)}`;
+}
 
 // Estado del Carrito
 function escapeHtml(value) {
@@ -234,25 +397,8 @@ window.filterCatalog = filterCatalog;
 // ==========================================
 
 // ==========================================
-// ENLACES CONTEXTUALES DE WHATSAPP
+// ENLACES DE COTIZACIÓN UNIFICADOS (CON REGISTRO EN FIREBASE + WHATSAPP)
 // ==========================================
-function getWhatsAppProductUrl(product) {
-  let message = '';
-  if (product.category === 'portones') {
-    message = 'Hola Inmosec, solicito presupuesto para la instalación/mantenimiento de un Motor de Portón en mi propiedad.';
-  } else if (product.category === 'cercos') {
-    message = 'Hola Inmosec, solicito presupuesto para la instalación/mantenimiento de un Cerco Eléctrico Linseg en mi propiedad.';
-  } else if (product.category === 'cctv') {
-    message = 'Hola Inmosec, solicito presupuesto para la instalación/mantenimiento de un Sistema de Cámaras CCTV en mi propiedad.';
-  } else if (product.category === 'alarmas') {
-    message = 'Hola Inmosec, solicito presupuesto para Sistema de Alarmas Monitoreadas en mi propiedad.';
-  } else if (product.category === 'monitoreo') {
-    message = `Hola Inmosec, solicito información y contratación del ${product.name} en Maracaibo.`;
-  } else {
-    message = `Hola Inmosec, solicito cotización para ${product.name} ($${product.price.toFixed(2)}) en mi propiedad en Maracaibo.`;
-  }
-  return `https://wa.me/584121089607?text=${encodeURIComponent(message)}`;
-}
 
 function renderProducts() {
   const grid = document.getElementById('productsGrid');
@@ -348,11 +494,11 @@ function renderProducts() {
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <a href="${getWhatsAppProductUrl(product)}" target="_blank" rel="noopener noreferrer" class="bg-slate-900 hover:bg-slate-800 border border-emerald-500/50 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-sm active:scale-95" title="Cotizar por WhatsApp">
+            <button type="button" onclick="requestProductViaInmobot('${product.id}')" class="bg-slate-900 hover:bg-slate-800 border border-emerald-500/50 hover:border-emerald-400 text-emerald-400 hover:text-emerald-300 py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-sm active:scale-95 cursor-pointer" title="Solicitar y registrar pedido por WhatsApp">
               <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
               <span>Cotizar</span>
-            </a>
-            <button type="button" onclick="addToCart('${product.id}')" class="bg-gradient-to-r from-brand-blue to-brand-cyan hover:from-cyan-500 hover:to-blue-600 text-slate-950 font-bold py-2 px-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer">
+            </button>
+            <button type="button" onclick="addToCart('${product.id}')" class="bg-brand-cyan bg-gradient-to-r from-brand-blue to-brand-cyan hover:from-cyan-500 hover:to-blue-600 text-slate-950 font-bold py-2 px-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer">
               <i data-lucide="shopping-cart" class="w-3.5 h-3.5 shrink-0"></i>
               <span>Añadir</span>
             </button>
@@ -441,6 +587,11 @@ function renderCartDrawer() {
   if (!list || !emptyView || !footer || !totalPriceElem) return;
   list.innerHTML = '';
 
+  const errorBox = document.getElementById('cartFormError');
+  const confirmBox = document.getElementById('cartOrderConfirmation');
+  if (errorBox) errorBox.classList.add('hidden');
+  if (confirmBox) confirmBox.classList.add('hidden');
+
   if (cart.length === 0) {
     emptyView.classList.remove('hidden');
     footer.classList.add('hidden');
@@ -522,7 +673,7 @@ function updateCartBcvDisplay(totalOverride = null) {
 }
 
 function syncBodyScrollLock() {
-  const modalIds = ['productDetailModal', 'trabajoLightboxModal', 'inspectionModal', 'cartDrawer'];
+  const modalIds = ['productDetailModal', 'trabajoLightboxModal', 'cartDrawer'];
   const anyOpen = modalIds.some(id => {
     const el = document.getElementById(id);
     return el && !el.classList.contains('hidden');
@@ -585,17 +736,83 @@ ${itemsListText}
   );
 }
 
+function setupCartCheckoutForm() {
+  const gpsBtn = document.getElementById('cartGpsBtn');
+  const gpsStatus = document.getElementById('cartGpsStatus');
+  const mapsInput = document.getElementById('cartClientMaps');
+  if (gpsBtn && gpsStatus && mapsInput && typeof bindGpsCapture === 'function') {
+    bindGpsCapture(gpsBtn, gpsStatus, mapsInput);
+  }
+}
+
 function checkoutViaWhatsApp() {
+  const errorBox = document.getElementById('cartFormError');
+  const confirmBox = document.getElementById('cartOrderConfirmation');
+  if (confirmBox) confirmBox.classList.add('hidden');
+
   if (cart.length === 0) {
-    alert('Tu carrito está vacío.');
+    if (errorBox) {
+      errorBox.textContent = 'Tu carrito está vacío. Agrega al menos un producto o servicio.';
+      errorBox.classList.remove('hidden');
+    }
     return;
   }
 
+  const nameEl = document.getElementById('clientName');
+  const phoneEl = document.getElementById('cartClientPhone');
+  const sectorEl = document.getElementById('clientSector');
+  const addrEl = document.getElementById('cartClientAddress');
+  const mapsEl = document.getElementById('cartClientMaps');
+  const payEl = document.getElementById('cartPaymentMethod');
   const waSelect = document.getElementById('waTargetNumber');
-  const targetNumber = waSelect ? waSelect.value : '584121089607';
-  const message = buildCartQuoteText();
-  const encodedUrl = `https://wa.me/${targetNumber}?text=${encodeURIComponent(message)}`;
-  window.open(encodedUrl, '_blank', 'noopener,noreferrer');
+  const bcvInput = document.getElementById('bcvRateInput');
+
+  const totalUsd = getCartUsdTotal();
+  const rate = bcvInput ? parseFloat(bcvInput.value) : NaN;
+  const itemsSummary = cart.map(i => `${i.quantity}x ${i.name}`).join(', ');
+  const extraWhatsappLines = ['📦 *PRODUCTOS / SERVICIOS:*'];
+  cart.forEach(item => {
+    extraWhatsappLines.push(`▪️ *${item.quantity}x* ${item.name} — $${(item.price * item.quantity).toFixed(2)}`);
+  });
+  if (!isNaN(rate) && rate > 0) {
+    extraWhatsappLines.push(`🇻🇪 *Equivalente BCV:* Bs. ${(totalUsd * rate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (Tasa ref: ${rate.toFixed(2)} Bs/USD)`);
+  }
+
+  const result = submitUnifiedOrder({
+    name: nameEl ? nameEl.value : '',
+    phone: phoneEl ? phoneEl.value : '',
+    sector: sectorEl ? sectorEl.value : 'Maracaibo, Zulia',
+    address: addrEl ? addrEl.value : '',
+    mapsRaw: mapsEl ? mapsEl.value : '',
+    notes: (!isNaN(rate) && rate > 0) ? `Tasa BCV ref: ${rate.toFixed(2)}` : '',
+    targetNumber: waSelect ? waSelect.value : '584121089607',
+    branch: 'Compra',
+    category: 'Pedido de Carrito Web',
+    detail: itemsSummary,
+    propertyType: '',
+    paymentMethod: payEl ? payEl.value : 'Por definir',
+    estimatedUsd: totalUsd,
+    extraWhatsappLines
+  });
+
+  if (!result.ok) {
+    if (errorBox) {
+      errorBox.textContent = result.error;
+      errorBox.classList.remove('hidden');
+      errorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    return;
+  }
+
+  if (errorBox) errorBox.classList.add('hidden');
+  if (confirmBox) {
+    confirmBox.innerHTML = `
+      <span>✓ Orden <strong class="font-mono text-white">${escapeHtml(result.orderPayload.orderId)}</strong> registrada.</span>
+      <a href="${escapeHtml(result.waUrl)}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-emerald-300 hover:text-white">Reabrir WhatsApp</a>
+    `;
+    confirmBox.classList.remove('hidden');
+  }
+  showToast(`¡Orden ${result.orderPayload.orderId} registrada en sistema!`);
 }
 
 function copyQuoteToClipboard() {
@@ -682,7 +899,6 @@ function setupFenceCalculator() {
   const rangeInput = document.getElementById('fenceMetersRange');
   const priceDisplay = document.getElementById('fenceEstimatedPrice');
   const addBtn = document.getElementById('addFenceToCartBtn');
-  const waBtn = document.getElementById('fenceWhatsAppBtn');
   const metersBtnTxt = document.getElementById('fenceMetersBtnTxt');
   const postsCountElem = document.getElementById('fencePostsCount');
   const metersCostElem = document.getElementById('fenceMetersCost');
@@ -702,15 +918,13 @@ function setupFenceCalculator() {
   }
 
   function calculate() {
-    let meters = parseInt(input.value, 10);
-    if (isNaN(meters) || meters < 5) meters = 5;
-    if (meters > 500) meters = 500;
+    const meters = clampFenceMeters(input.value);
 
     syncRangeVisual(meters);
 
-    // Energizador Linseg base ($150) + $6.50 por metro lineal instalado con postes y alambre
-    const perMeterCost = meters * 6.50;
-    const total = 150 + perMeterCost;
+    // Energizador Linseg base + metraje lineal instalado con postes y alambre
+    const perMeterCost = meters * FENCE_PRICING.perMeter;
+    const total = calculateFenceTotal(meters);
     const formattedPrice = `$${total.toFixed(2)}`;
     const estimatedPosts = Math.ceil(meters / 3) + 1;
 
@@ -718,7 +932,7 @@ function setupFenceCalculator() {
     if (metersBtnTxt) metersBtnTxt.textContent = meters;
     if (postsCountElem) postsCountElem.textContent = `~${estimatedPosts} postes incluidos (cada 3m)`;
     if (metersCostElem) metersCostElem.textContent = `$${perMeterCost.toFixed(2)}`;
-    if (metersCostLabel) metersCostLabel.textContent = `Metraje (${meters}m × $6.50):`;
+    if (metersCostLabel) metersCostLabel.textContent = `Metraje (${meters}m × $${FENCE_PRICING.perMeter.toFixed(2)}):`;
 
     presetBtns.forEach(btn => {
       const presetVal = parseInt(btn.getAttribute('data-fence-preset'), 10);
@@ -728,11 +942,6 @@ function setupFenceCalculator() {
         btn.className = 'fence-preset-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold border transition-all cursor-pointer bg-slate-900 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white';
       }
     });
-
-    if (waBtn) {
-      const msg = `Hola Inmosec, calculé un cerco eléctrico Linseg de ${meters} metros lineales (${formattedPrice}). Deseo coordinar la inspección técnica gratuita en mi propiedad en Maracaibo.`;
-      waBtn.href = `https://wa.me/584121089607?text=${encodeURIComponent(msg)}`;
-    }
   }
 
   input.addEventListener('input', calculate);
@@ -746,9 +955,8 @@ function setupFenceCalculator() {
 
   if (addBtn) {
     addBtn.addEventListener('click', () => {
-      let meters = parseInt(input.value, 10) || 30;
-      if (meters < 5) meters = 5;
-      const total = 150 + (meters * 6.50);
+      const meters = clampFenceMeters(input.value || FENCE_PRICING.defaultMeters);
+      const total = calculateFenceTotal(meters);
 
       const customFenceItem = {
         id: `cerco-linseg-${meters}m`,
@@ -890,40 +1098,6 @@ function setupCarousel() {
 // ==========================================
 
 
-// ==========================================
-// PACKS «TODO INCLUIDO» CON GARANTÍA OFICIAL
-// ==========================================
-const PACKS_DATA = {
-  'pack-hogar-seguro': {
-    id: 'pack-hogar-seguro',
-    name: 'Pack Hogar Seguro CCTV (4 Cámaras Full HD + DVR + Disco 1TB + Instalación)',
-    price: 260.00,
-    image: 'assets/post_1.jpg',
-    quantity: 1
-  },
-  'pack-cerco-linseg': {
-    id: 'pack-cerco-linseg',
-    name: 'Pack Perímetro Cerco Linseg (Energizador 10k-12kV + 30m + Sirena + Batería)',
-    price: 340.00,
-    image: 'assets/post_5.jpg',
-    quantity: 1
-  },
-  'pack-porton-confort': {
-    id: 'pack-porton-confort',
-    name: 'Pack Portón Automático Confort (Motor 600kg + 3m Cremalleras + 2 Controles)',
-    price: 295.00,
-    image: 'assets/motor_corredizo.jpg',
-    quantity: 1
-  },
-  'pack-comercio-total': {
-    id: 'pack-comercio-total',
-    name: 'Pack Comercio & Condominio (Cerco Linseg 40m + 8 Cámaras CCTV + Disco 2TB)',
-    price: 590.00,
-    image: 'assets/post_4.jpg',
-    quantity: 1
-  }
-};
-
 function addPackToCart(packId) {
   const pack = PACKS_DATA[packId];
   if (!pack) return;
@@ -967,6 +1141,26 @@ function selectCctvTech(tech) {
 function selectCctvStorage(storage) {
   cctvState.storage = storage;
   updateCctvPlannerUI();
+}
+
+function getCurrentCctvConfig() {
+  const { prop, cameras, tech, storage } = cctvState;
+  const total = calculateCctvPrice(cameras, tech, storage);
+  const labor = CCTV_PRICING.laborByCameras[cameras] || CCTV_PRICING.laborByCameras[4];
+  const equip = Math.max(0, total - labor);
+
+  return {
+    prop,
+    cameras,
+    tech,
+    storage,
+    techName: CCTV_PRICING.techNames[tech] || CCTV_PRICING.techNames.fhd,
+    propName: CCTV_PRICING.propNames[prop] || CCTV_PRICING.propNames.hogar,
+    storageLabel: CCTV_PRICING.storageDays[storage] || CCTV_PRICING.storageDays['1tb'],
+    total,
+    labor,
+    equip
+  };
 }
 
 function updateCctvPlannerUI() {
@@ -1081,137 +1275,52 @@ function updateCctvPlannerUI() {
     }
   });
 
-  // Re-crear iconos de Lucide tras cambiar innerHTML
   refreshIcons();
 
   // 5. CÁLCULO DE PRECIO Y DESGLOSE
-  const basePrices = { 2: 160, 4: 235, 8: 395, 16: 740 };
-  const techAddons = {
-    fhd: { 2: 0, 4: 0, 8: 0, 16: 0 },
-    colorvu: { 2: 25, 4: 40, 8: 75, 16: 140 },
-    ptz: { 2: 40, 4: 55, 8: 85, 16: 150 }
-  };
-  const storageAddons = { '500gb': 0, '1tb': 25, '2tb': 55 };
-
-  const techNames = {
-    fhd: 'Full HD 1080p',
-    colorvu: 'Full Color 24/7',
-    ptz: 'Híbrido PTZ 360° + HD'
-  };
-
-  const propNames = {
-    hogar: 'Residencial',
-    negocio: 'Comercial',
-    galpon: 'Industrial'
-  };
-
-  const storageDays = {
-    '500gb': '~15 días continuos',
-    '1tb': '~30 días continuos',
-    '2tb': '~60 días continuos'
-  };
-
-  const base = basePrices[cameras] || 235;
-  const techCost = techAddons[tech][cameras] || 0;
-  const storageCost = storageAddons[storage] || 0;
-  const total = base + techCost + storageCost;
-
-  // Actualizar textos en la tarjeta de resumen
+  const cfg = getCurrentCctvConfig();
   const countLabel = document.getElementById('cctvCameraCountLabel');
   const summaryTitle = document.getElementById('cctvSummaryTitle');
   const summaryImg = document.getElementById('cctvSummaryImg');
   const detailCameras = document.getElementById('cctvDetailCameras');
   const detailStorage = document.getElementById('cctvDetailStorage');
   const priceDisplay = document.getElementById('cctvTotalPrice');
-  const waQuoteBtn = document.getElementById('cctvWhatsAppQuoteBtn');
 
-  if (countLabel) countLabel.textContent = `${cameras} Cámaras seleccionadas`;
-  if (summaryTitle) summaryTitle.textContent = `Kit ${cameras} Cámaras ${techNames[tech]} (${propNames[prop]})`;
-  if (priceDisplay) priceDisplay.textContent = `$${total.toFixed(2)}`;
-
-  // Desglose transparente Equipos vs Mano de Obra
-  const laborByCameras = { 2: 60, 4: 90, 8: 160, 16: 280 };
-  const labor = laborByCameras[cameras] || 90;
-  const equip = Math.max(0, total - labor);
+  if (countLabel) countLabel.textContent = `${cfg.cameras} Cámaras seleccionadas`;
+  if (summaryTitle) summaryTitle.textContent = `Kit ${cfg.cameras} Cámaras ${cfg.techName} (${cfg.propName})`;
+  if (priceDisplay) priceDisplay.textContent = `$${cfg.total.toFixed(2)}`;
 
   const equipPriceElem = document.getElementById('cctvEquipPrice');
   const laborPriceElem = document.getElementById('cctvLaborPrice');
-  if (equipPriceElem) equipPriceElem.textContent = `$${equip.toFixed(2)}`;
-  if (laborPriceElem) laborPriceElem.textContent = `$${labor.toFixed(2)}`;
+  if (equipPriceElem) equipPriceElem.textContent = `$${cfg.equip.toFixed(2)}`;
+  if (laborPriceElem) laborPriceElem.textContent = `$${cfg.labor.toFixed(2)}`;
 
   if (summaryImg) {
-    summaryImg.src = (tech === 'ptz') ? 'assets/post_1.jpg' : 'assets/post_4.jpg';
+    summaryImg.src = (cfg.tech === 'ptz') ? 'assets/post_1.jpg' : 'assets/post_4.jpg';
   }
 
   if (detailCameras) {
-    if (tech === 'colorvu') {
-      detailCameras.innerHTML = `<strong class="text-white">${cameras} Cámaras Full Color 24/7</strong> con visión a color nocturna y luz cálida disuasiva.`;
-    } else if (tech === 'ptz') {
-      detailCameras.innerHTML = `<strong class="text-white">${cameras - 1} Cámaras Full HD fijas + 1 Domo PTZ 360°</strong> motorizado con control desde el celular.`;
+    if (cfg.tech === 'colorvu') {
+      detailCameras.innerHTML = `<strong class="text-white">${cfg.cameras} Cámaras Full Color 24/7</strong> con visión a color nocturna y luz cálida disuasiva.`;
+    } else if (cfg.tech === 'ptz') {
+      detailCameras.innerHTML = `<strong class="text-white">${cfg.cameras - 1} Cámaras Full HD fijas + 1 Domo PTZ 360°</strong> motorizado con control desde el celular.`;
     } else {
-      detailCameras.innerHTML = `<strong class="text-white">${cameras} Cámaras Full HD 1080p</strong> con infrarrojo de alta definición hasta 20m.`;
+      detailCameras.innerHTML = `<strong class="text-white">${cfg.cameras} Cámaras Full HD 1080p</strong> con infrarrojo de alta definición hasta 20m.`;
     }
   }
 
   if (detailStorage) {
-    detailStorage.innerHTML = `DVR Pentahíbrido + <strong class="text-white">Disco Duro ${storage.toUpperCase()}</strong> (almacena ${storageDays[storage]}).`;
-  }
-
-  // Actualizar enlace directo de WhatsApp
-  const waText = encodeURIComponent(
-    `Hola Inmosec C.A., configuré este kit en la web y deseo cotizarlo para mi propiedad en Maracaibo:
-
-` +
-    `📦 *Kit ${cameras} Cámaras ${techNames[tech]}*
-` +
-    `🏢 Tipo de Espacio: ${propNames[prop]}
-` +
-    `💾 Almacenamiento: Disco Duro ${storage.toUpperCase()} (${storageDays[storage]})
-` +
-    `🛠️ Estándar: Tubería metálica EMT + Cajetines estancos contra agua
-` +
-    `💵 Inversión Estimada: $${total.toFixed(2)} USD
-
-` +
-    `¿Podemos agendar el diagnóstico e inspección gratuita en sitio?`
-  );
-  if (waQuoteBtn) {
-    waQuoteBtn.href = `https://wa.me/584121089607?text=${waText}`;
+    detailStorage.innerHTML = `DVR Pentahíbrido + <strong class="text-white">Disco Duro ${cfg.storage.toUpperCase()}</strong> (almacena ${cfg.storageLabel}).`;
   }
 }
 
 function addCurrentCctvKitToCart() {
-  const { prop, cameras, tech, storage } = cctvState;
-  const basePrices = { 2: 160, 4: 235, 8: 395, 16: 740 };
-  const techAddons = {
-    fhd: { 2: 0, 4: 0, 8: 0, 16: 0 },
-    colorvu: { 2: 25, 4: 40, 8: 75, 16: 140 },
-    ptz: { 2: 40, 4: 55, 8: 85, 16: 150 }
-  };
-  const storageAddons = { '500gb': 0, '1tb': 25, '2tb': 55 };
-
-  const techNames = {
-    fhd: 'Full HD 1080p',
-    colorvu: 'Full Color 24/7',
-    ptz: 'Híbrido PTZ 360°'
-  };
-
-  const propNames = {
-    hogar: 'Residencial',
-    negocio: 'Comercial',
-    galpon: 'Industrial'
-  };
-
-  const base = basePrices[cameras] || 235;
-  const techCost = techAddons[tech][cameras] || 0;
-  const storageCost = storageAddons[storage] || 0;
-  const total = base + techCost + storageCost;
-
+  const cfg = getCurrentCctvConfig();
   const item = {
-    id: `kit-cctv-${cameras}cam-${tech}-${storage}-${prop}`,
-    name: `Kit ${cameras} Cámaras ${techNames[tech]} (${propNames[prop]}) + Disco ${storage.toUpperCase()}`,
-    price: total,
-    image: (tech === 'ptz') ? 'assets/post_1.jpg' : 'assets/post_4.jpg',
+    id: `kit-cctv-${cfg.cameras}cam-${cfg.tech}-${cfg.storage}-${cfg.prop}`,
+    name: `Kit ${cfg.cameras} Cámaras ${cfg.techName} (${cfg.propName}) + Disco ${cfg.storage.toUpperCase()}`,
+    price: cfg.total,
+    image: (cfg.tech === 'ptz') ? 'assets/post_1.jpg' : 'assets/post_4.jpg',
     quantity: 1
   };
 
@@ -1349,55 +1458,6 @@ function setupBackToTop() {
 let currentGateType = 'corredizo';
 let currentGateWeight = '600';
 
-const GATE_DATA = {
-  corredizo: {
-    '400': {
-      title: 'Motor Corredizo 400Kg Silencioso',
-      badge: 'Residencial Liviano',
-      desc: 'Ideal para portones deslizantes livianos en casas de una sola hoja.',
-      price: 280.00,
-      image: 'assets/motor_corredizo.jpg'
-    },
-    '600': {
-      title: 'Motor Corredizo 600Kg Uso Continuo',
-      badge: 'Recomendado Zulia',
-      desc: 'Apertura suave y potente para residencias, quintas y comercios.',
-      price: 320.00,
-      image: 'assets/motor_corredizo.jpg'
-    },
-    '1200': {
-      title: 'Motor Corredizo 1200Kg Industrial / Condominio',
-      badge: 'Uso Rudo 24/7',
-      desc: 'Alto tráfico para portones pesados en conjuntos residenciales y galpones.',
-      price: 490.00,
-      image: 'assets/motor_corredizo.jpg'
-    }
-  },
-  batiente: {
-    '400': {
-      title: 'Kit Motor Batiente 1 Brazo Electromecánico',
-      badge: '1 Hoja • Casa',
-      desc: 'Accionamiento suave para portones de 1 hoja de hasta 3 metros.',
-      price: 350.00,
-      image: 'assets/motor_batiente.jpg'
-    },
-    '600': {
-      title: 'Kit Motor Batiente Doble Brazo Electromecánico',
-      badge: '2 Hojas • Silencioso',
-      desc: '2 Brazos reforzados para portones residenciales de 2 hojas en quintas.',
-      price: 460.00,
-      image: 'assets/motor_batiente.jpg'
-    },
-    '1200': {
-      title: 'Kit Batiente Hidráulico Alto Tráfico Condominio',
-      badge: 'Condominio / Rudo',
-      desc: 'Pistones de alto desempeño para condominios y accesos principales pesados.',
-      price: 620.00,
-      image: 'assets/motor_batiente.jpg'
-    }
-  }
-};
-
 function selectGateType(type) {
   currentGateType = type;
   
@@ -1443,7 +1503,6 @@ function updateGateQuote() {
   const descEl = document.getElementById('gateResultDesc');
   const priceEl = document.getElementById('gateResultPrice');
   const imgEl = document.getElementById('gateResultImg');
-  const btnEl = document.getElementById('gateWhatsAppBtn');
 
   if (titleEl) titleEl.textContent = data.title;
   if (badgeEl) badgeEl.textContent = data.badge;
@@ -1452,13 +1511,6 @@ function updateGateQuote() {
   if (imgEl) {
     imgEl.src = data.image;
     imgEl.alt = data.title;
-  }
-
-  if (btnEl) {
-    const typeLabel = currentGateType === 'corredizo' ? 'Corredizo' : 'Batiente';
-    const weightLabel = currentGateWeight === '400' ? 'Liviano (400Kg)' : (currentGateWeight === '600' ? 'Medio (600-800Kg)' : 'Pesado (1200+Kg)');
-    const msg = `Hola Inmosec, solicito cotización para ${data.title} ($${data.price.toFixed(2)}) para portón ${typeLabel} de peso ${weightLabel} con instalación en Maracaibo.`;
-    btnEl.href = `https://wa.me/584121089607?text=${encodeURIComponent(msg)}`;
   }
 }
 
@@ -1714,7 +1766,7 @@ function openProductModal(productId) {
   }
 
   if (waBtn) {
-    waBtn.href = getWhatsAppProductUrl(product);
+    waBtn.onclick = () => requestProductViaInmobot(product.id);
   }
 
   if (addBtn) {
@@ -1752,20 +1804,14 @@ function renderTrabajoLightbox() {
   const counter = document.getElementById('lightboxCounter');
   const title = document.getElementById('lightboxTitle');
   const desc = document.getElementById('lightboxDesc');
-  const waBtn = document.getElementById('lightboxWhatsAppBtn');
-
   if (img) {
-    img.src = item.src;
+    img.src = safeImagePath(item.src);
     img.alt = item.title;
   }
   if (badge) badge.textContent = item.badge;
   if (counter) counter.textContent = `${currentTrabajoIndex + 1} / ${trabajosGalleryItems.length}`;
   if (title) title.textContent = item.title;
   if (desc) desc.textContent = item.desc;
-  if (waBtn) {
-    const msg = `Hola Inmosec C.A., vi el trabajo "${item.title}" (${item.badge}) en su galería web y quiero una instalación igual para mi propiedad en Maracaibo.`;
-    waBtn.href = `https://wa.me/584121089607?text=${encodeURIComponent(msg)}`;
-  }
 }
 
 function openTrabajoLightbox(index) {
@@ -1826,7 +1872,6 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     closeProductModal();
     closeTrabajoLightbox();
-    closeInspectionModal();
     closeCart();
     if (typeof closeInmobot === 'function') closeInmobot();
   } else if (isLightboxOpen && e.key === 'ArrowRight') {
@@ -2084,72 +2129,180 @@ function setupCalidadComparator() {
 }
 
 // ==========================================
-// MINI-ASISTENTE AGENDAR INSPECCIÓN GRATIS (3.3)
+// ENLACES UNIFICADOS DE INSPECCIÓN, EMERGENCIAS Y COTIZACIÓN -> INMOBOT + FIREBASE
 // ==========================================
-let inspectionState = {
-  service: 'Cámaras CCTV',
-  time: 'Mañana (8:00 AM - 12:00 PM)'
-};
+function selectInspectionServiceForBot(service) {
+  inmobotWizard.branch = 'Presupuesto';
+  inmobotWizard.category = `Inspección Gratis: ${service}`.slice(0, 100);
+  appendInmobotMessage('user', service);
+  appendInmobotMessage('bot', '¿En qué horario prefieres la visita de inspección gratuita?', [
+    { label: '🌅 Mañana (8:00 AM - 12:00 PM)', onSelect: () => selectDirectDetailAndForm(`${service} • Mañana (8:00 AM - 12:00 PM)`, null) },
+    { label: '☀️ Tarde (1:00 PM - 5:00 PM)', onSelect: () => selectDirectDetailAndForm(`${service} • Tarde (1:00 PM - 5:00 PM)`, null) },
+    { label: '⚡ Lo antes posible (Hoy)', onSelect: () => selectDirectDetailAndForm(`${service} • Prioridad Hoy`, null) }
+  ], 'list');
+}
 
 function openInspectionModal(prefillService) {
-  const modal = document.getElementById('inspectionModal');
-  if (!modal) return;
+  const win = document.getElementById('inmobotWindow');
+  if (win && win.classList.contains('hidden')) {
+    openInmobot();
+  }
+  resetInmobotWizardState();
+  inmobotWizard.branch = 'Presupuesto';
+  inmobotWizard.category = 'Inspección Técnica Gratuita';
+  setInmobotVisualState('replying');
+
   if (prefillService) {
-    selectInspectionService(prefillService);
+    selectInspectionServiceForBot(prefillService);
+    return;
   }
-  updateInspectionWhatsAppUrl();
-  modal.classList.remove('hidden');
-  syncBodyScrollLock();
-  refreshIcons();
+
+  appendInmobotMessage('user', '📅 Agendar Inspección Técnica Gratis');
+  appendInmobotMessage('bot', '¿Qué sistema deseas evaluar sin costo en Maracaibo o San Francisco?', [
+    { label: '🎥 Cámaras CCTV', onSelect: () => selectInspectionServiceForBot('Cámaras CCTV') },
+    { label: '⚡ Cerco Eléctrico', onSelect: () => selectInspectionServiceForBot('Cerco Eléctrico') },
+    { label: '🚪 Portón Automático', onSelect: () => selectInspectionServiceForBot('Portón Automático') },
+    { label: '🔧 Reparación / Mantenimiento', onSelect: () => selectInspectionServiceForBot('Reparación / Mantenimiento') },
+    { label: '🛡️ Sistema Integral / Varios', onSelect: () => selectInspectionServiceForBot('Sistema Integral') }
+  ], 'list');
 }
 
-function closeInspectionModal() {
-  const modal = document.getElementById('inspectionModal');
-  if (!modal) return;
-  modal.classList.add('hidden');
-  syncBodyScrollLock();
-}
-
-function selectInspectionService(service) {
-  inspectionState.service = service;
-  document.querySelectorAll('.inspection-service-btn').forEach(btn => {
-    const active = btn.getAttribute('data-service') === service;
-    btn.className = active
-      ? 'inspection-service-btn py-2.5 px-3 rounded-xl text-xs font-bold border border-brand-cyan bg-cyan-950/60 text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-lg shadow-cyan-950/40'
-      : 'inspection-service-btn py-2.5 px-3 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700 hover:text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer';
-  });
-  updateInspectionWhatsAppUrl();
-}
-
-function selectInspectionTime(timeSlot) {
-  inspectionState.time = timeSlot;
-  document.querySelectorAll('.inspection-time-btn').forEach(btn => {
-    const active = btn.getAttribute('data-time') === timeSlot;
-    btn.className = active
-      ? 'inspection-time-btn py-2.5 px-3 rounded-xl text-xs font-bold border border-emerald-400 bg-emerald-950/50 text-emerald-300 transition-all cursor-pointer'
-      : 'inspection-time-btn py-2.5 px-3 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700 hover:text-white transition-all cursor-pointer';
-  });
-  updateInspectionWhatsAppUrl();
-}
-
-function updateInspectionWhatsAppUrl() {
-  const btn = document.getElementById('inspectionWhatsAppBtn');
-  if (!btn) return;
-  const sectorEl = document.getElementById('inspectionSectorSelect');
-  const nameEl = document.getElementById('inspectionNameInput');
-  const sector = sectorEl ? sectorEl.value : 'Maracaibo (Centro / Norte)';
-  const name = nameEl ? nameEl.value.trim() : '';
-
-  let msg = 'Hola Inmosec, deseo agendar una *Inspección Técnica Gratuita*:\n';
-  msg += `• *Servicio:* ${inspectionState.service}\n`;
-  msg += `• *Zona / Sector:* ${sector}\n`;
-  msg += `• *Horario preferido:* ${inspectionState.time}\n`;
-  if (name) {
-    msg += `• *Nombre:* ${name}\n`;
+function openInmobotFault(faultCategory) {
+  const win = document.getElementById('inmobotWindow');
+  if (win && win.classList.contains('hidden')) {
+    openInmobot();
   }
-  msg += 'Quedo atento para confirmar disponibilidad del técnico.';
+  if (!faultCategory) {
+    startInmobotBranch('Falla');
+    return;
+  }
+  resetInmobotWizardState();
+  inmobotWizard.branch = 'Falla';
+  setInmobotVisualState('replying');
+  selectFaultPriority(faultCategory);
+}
 
-  btn.href = `https://wa.me/584121089607?text=${encodeURIComponent(msg)}`;
+function startInmobotBudgetCategory(catKey) {
+  const win = document.getElementById('inmobotWindow');
+  if (win && win.classList.contains('hidden')) {
+    openInmobot();
+  }
+  resetInmobotWizardState();
+  inmobotWizard.branch = 'Presupuesto';
+  setInmobotVisualState('replying');
+  if (typeof openBudgetCategoryOptions === 'function') {
+    openBudgetCategoryOptions(catKey);
+  } else {
+    startInmobotBranch('Presupuesto');
+  }
+}
+
+function requestPresetViaInmobot({ branch = 'Presupuesto', category, detail = '', propertyType = '', estimatedUsd = null, askPayment = false, askProperty = false, userPrompt = '' }) {
+  const win = document.getElementById('inmobotWindow');
+  if (win && win.classList.contains('hidden')) {
+    openInmobot();
+  }
+  resetInmobotWizardState();
+  inmobotWizard.branch = ['Presupuesto', 'Falla', 'Compra'].includes(branch) ? branch : 'Presupuesto';
+  inmobotWizard.category = String(category || 'Consulta General').slice(0, 100);
+  inmobotWizard.detail = String(detail || '').slice(0, 300);
+  inmobotWizard.propertyType = String(propertyType || '').slice(0, 80);
+  inmobotWizard.estimatedUsd = (estimatedUsd !== null && estimatedUsd !== undefined && Number.isFinite(Number(estimatedUsd))) ? Number(estimatedUsd) : null;
+  setInmobotVisualState('replying');
+
+  if (askPayment) {
+    selectPaymentMethodStep(inmobotWizard.detail || inmobotWizard.category, inmobotWizard.estimatedUsd);
+    return;
+  }
+  if (askProperty) {
+    selectBudgetPropertyStep(inmobotWizard.detail || inmobotWizard.category, inmobotWizard.estimatedUsd);
+    return;
+  }
+  appendInmobotMessage('user', userPrompt || inmobotWizard.detail || inmobotWizard.category);
+  proceedToInmobotClientForm('Completa tus datos y ubicación (opcional GPS/Maps) para registrar tu orden y enviarla por WhatsApp:');
+}
+
+function requestPackViaInmobot(packId) {
+  const pack = PACKS_DATA[packId];
+  if (!pack) {
+    startInmobotBranch('Compra');
+    return;
+  }
+  requestPresetViaInmobot({
+    branch: 'Compra',
+    category: 'Compra de Pack Todo Incluido',
+    detail: pack.name,
+    estimatedUsd: pack.price,
+    askPayment: true
+  });
+}
+
+function requestProductViaInmobot(productId) {
+  closeProductModal();
+  const product = PRODUCTS.find(p => p.id === productId);
+  if (!product) {
+    startInmobotBranch('Compra');
+    return;
+  }
+  requestPresetViaInmobot({
+    branch: 'Compra',
+    category: 'Cotización / Compra Catálogo',
+    detail: product.name,
+    estimatedUsd: product.price,
+    askPayment: true
+  });
+}
+
+function requestCctvViaInmobot() {
+  const cfg = getCurrentCctvConfig();
+  requestPresetViaInmobot({
+    branch: 'Presupuesto',
+    category: 'Cámaras CCTV',
+    detail: `Kit ${cfg.cameras} Cámaras ${cfg.techName} • Disco ${cfg.storage.toUpperCase()}`,
+    propertyType: cfg.propName,
+    estimatedUsd: cfg.total,
+    userPrompt: `🎥 Cotizar Kit ${cfg.cameras} Cámaras ${cfg.techName} ($${cfg.total.toFixed(2)})`
+  });
+}
+
+function requestFenceViaInmobot() {
+  const input = document.getElementById('fenceMeters');
+  const meters = clampFenceMeters(input ? input.value : FENCE_PRICING.defaultMeters);
+  const total = calculateFenceTotal(meters);
+  requestPresetViaInmobot({
+    branch: 'Presupuesto',
+    category: 'Cerco Eléctrico Linseg',
+    detail: `${meters} metros lineales instalados`,
+    estimatedUsd: total,
+    askProperty: true
+  });
+}
+
+function requestGateViaInmobot() {
+  const data = (GATE_DATA[currentGateType] && GATE_DATA[currentGateType][currentGateWeight]) || GATE_DATA.corredizo['600'];
+  const typeLabel = currentGateType === 'corredizo' ? 'Corredizo' : 'Batiente';
+  requestPresetViaInmobot({
+    branch: 'Presupuesto',
+    category: 'Motor de Portón Eléctrico',
+    detail: `${data.title} (${typeLabel})`,
+    estimatedUsd: data.price,
+    askProperty: true
+  });
+}
+
+function requestTrabajoViaInmobot() {
+  const item = trabajosGalleryItems[currentTrabajoIndex];
+  closeTrabajoLightbox();
+  if (!item) {
+    startInmobotBranch('Presupuesto');
+    return;
+  }
+  requestPresetViaInmobot({
+    branch: 'Presupuesto',
+    category: `Instalación similar (${item.badge})`,
+    detail: `Referencia galería: ${item.title}`,
+    askProperty: true
+  });
 }
 
 // ==========================================
@@ -2208,9 +2361,9 @@ const INMOBOT_KB = [
     id: 'faq-apagones',
     phrases: ['se va la luz', 'sin luz', 'corte electrico', 'cortes electricos', 'racionamiento', 'bateria de respaldo', 'sin electricidad'],
     keywords: ['luz', 'apagon', 'apagones', 'racionamiento', 'corte', 'cortes', 'bateria', 'baterias', 'respaldo', 'autonomia', 'electrico', '12v', '7ah'],
-    answer: 'Tu sistema **sigue activo cuando se va la luz**. Nuestros cercos Linseg y centrales de alarma incluyen **batería de gel 12V 7Ah** de ciclo profundo con conmutación automática ante apagones. *(La batería adicional en catálogo cuesta **$24.00** y en portones tienes llave de destrabe manual).*',
+    answer: `Tu sistema **sigue activo cuando se va la luz**. Nuestros cercos Linseg y centrales de alarma incluyen **batería de gel 12V 7Ah** de ciclo profundo con conmutación automática ante apagones. *(La batería adicional en catálogo cuesta **$${getProductPrice('cerco-bateria-respaldo', 24).toFixed(2)}** y en portones tienes llave de destrabe manual).*`,
     actions: [
-      { label: 'Ver Batería 12V 7Ah ($24)', type: 'openProduct', productId: 'cerco-bateria-respaldo' },
+      { label: `Ver Batería 12V 7Ah (${formatBotPrice(getProductPrice('cerco-bateria-respaldo', 24))})`, type: 'openProduct', productId: 'cerco-bateria-respaldo' },
       { label: '¿Cómo abro el portón sin luz?', type: 'ask', query: '¿Cómo abro mi portón eléctrico si se va la luz?' }
     ]
   },
@@ -2240,7 +2393,7 @@ const INMOBOT_KB = [
     keywords: ['reparacion', 'reparaciones', 'reparar', 'mantenimiento', 'rescate', 'reactivacion', 'terceros', 'danado', 'partido', 'trancado', 'falsa', 'falsas', 'senal'],
     answer: '**Sí, rescatamos e intervenimos instalaciones hechas por terceros.** Diagnosticamos y reparamos cercos con alambres rotos o falsas alarmas, motores de portón trabados, cámaras sin señal y cambio de cableado dañado a tubería metálica EMT.',
     actions: [
-      { label: 'Solicitar Revisión Urgente', type: 'scroll', target: 'emergencias' },
+      { label: '🚨 Reportar Falla / Urgencia', type: 'branch', branch: 'Falla', style: 'danger' },
       { label: 'Agendar Diagnóstico Gratis', type: 'openInspection', service: 'Reparación / Mantenimiento' }
     ]
   },
@@ -2257,17 +2410,17 @@ const INMOBOT_KB = [
     id: 'faq-porton-destrabe-controles',
     phrases: ['abro mi porton', 'porton sin luz', 'abrir porton sin luz', 'porton si se va la luz', 'porton electrico si se va la luz', 'destrabe manual', 'controles remotos', 'control adicional', 'agregar control'],
     keywords: ['destrabe', 'manual', 'llave', 'porton', 'abro', 'abrir', 'control', 'controles', 'remoto', 'remotos', 'programar', 'codificar', '433', 'mhz', 'repuesto'],
-    answer: 'Cada motor incluye su **llave de destrabe manual** para desacoplar el piñón y abrir suavemente a mano si falla la luz. También suministramos y codificamos en sitio **controles remotos anti-clonación 433.92 MHz (4 canales)** por **$15.00 c/u**.',
+    answer: `Cada motor incluye su **llave de destrabe manual** para desacoplar el piñón y abrir suavemente a mano si falla la luz. También suministramos y codificamos en sitio **controles remotos anti-clonación 433.92 MHz (4 canales)** por **$${getProductPrice('porton-controles-adicionales', 15).toFixed(2)} c/u**.`,
     actions: [
       { label: 'Cotizar Motor de Portón', type: 'quoteTab', tab: 'porton' },
-      { label: 'Ver Controles ($15)', type: 'openProduct', productId: 'porton-controles-adicionales' }
+      { label: `Ver Controles (${formatBotPrice(getProductPrice('porton-controles-adicionales', 15))})`, type: 'openProduct', productId: 'porton-controles-adicionales' }
     ]
   },
   {
     id: 'site-packs',
     phrases: ['packs todo incluido', 'paquetes', 'combos', 'pack hogar', 'pack cerco', 'pack porton', 'pack comercio'],
-    keywords: ['pack', 'packs', 'paquete', 'paquetes', 'combo', 'combos', 'llave', 'incluido', '260', '340', '295', '590'],
-    answer: 'Nuestros **Packs «Todo Incluido»** (con equipos + instalación EMT + garantía 12 meses) son:\n• **Hogar Seguro CCTV (4 cám. + 1TB):** **$260.00**\n• **Perímetro Cerco Linseg (hasta 30m + batería + sirena):** **$340.00**\n• **Portón Automático Confort (600kg + 3m + 2 controles):** **$295.00**\n• **Comercio & Condominio (Cerco 40m + 8 cám. + 2TB):** **$590.00**',
+    keywords: ['pack', 'packs', 'paquete', 'paquetes', 'combo', 'combos', 'llave', 'incluido', ...Object.values(PACKS_DATA).map(p => String(Math.round(p.price)))],
+    answer: `Nuestros **Packs «Todo Incluido»** (con equipos + instalación EMT + garantía 12 meses) son:\n${Object.values(PACKS_DATA).map(p => `• **${p.shortName || p.name}:** **$${p.price.toFixed(2)}**`).join('\n')}`,
     actions: [
       { label: 'Ver Packs en la Página', type: 'scroll', target: 'packs' },
       { label: 'Configurar a medida', type: 'quoteTab', tab: 'cctv' }
@@ -2277,7 +2430,7 @@ const INMOBOT_KB = [
     id: 'site-cotizador-cctv',
     phrases: ['cuanto cuesta un kit de camaras', 'precio de camaras', 'kit cctv', 'full color', 'colorvu', 'camara ptz'],
     keywords: ['cctv', 'camara', 'camaras', 'colorvu', 'ptz', '360', 'fullhd', '1080p', 'dvr', '500gb', '1tb', '2tb', 'kit', 'kits'],
-    answer: 'En el **Cotizador CCTV** puedes armar kits de **2, 4, 8 o 16 cámaras** (Full HD desde **$160**, Full Color 24/7 desde **$185**, o Híbrido PTZ 360° desde **$200**) con discos de **500GB (~15 días), 1TB (~30 días) o 2TB (~60 días)**, tubería metálica EMT y cajetines estancos.',
+    answer: `En el **Cotizador CCTV** puedes armar kits de **2, 4, 8 o 16 cámaras** (Full HD desde **${formatBotPrice(calculateCctvPrice(2, 'fhd', '500gb'))}**, Full Color 24/7 desde **${formatBotPrice(calculateCctvPrice(2, 'colorvu', '500gb'))}**, o Híbrido PTZ 360° desde **${formatBotPrice(calculateCctvPrice(2, 'ptz', '500gb'))}**) con discos de **500GB (~15 días), 1TB (~30 días) o 2TB (~60 días)**, tubería metálica EMT y cajetines estancos.`,
     actions: [
       { label: 'Abrir Cotizador CCTV', type: 'quoteTab', tab: 'cctv' },
       { label: 'Ver Catálogo CCTV', type: 'filterCatalog', category: 'cctv' }
@@ -2287,17 +2440,17 @@ const INMOBOT_KB = [
     id: 'site-cotizador-cerco',
     phrases: ['precio cerco electrico', 'metro lineal', 'cuanto sale el metro', 'calcular cerco', 'cerco linseg'],
     keywords: ['cerco', 'cercos', 'metro', 'metros', 'lineal', 'lineales', 'energizador', 'linseg', 'postes', 'alambre', 'aisladores'],
-    answer: 'El **Cerco Eléctrico Linseg** se calcula con **$150.00 base** (Energizador 10k-12kV con control + batería 12V + sirena 30W) + **$6.50 por metro lineal** instalado con postes cada 3m, aisladores UV y avisos. Ejemplo: **30 metros = $345.00** llave en mano.',
+    answer: `El **Cerco Eléctrico Linseg** se calcula con **$${FENCE_PRICING.basePrice.toFixed(2)} base** (Energizador 10k-12kV con control + batería 12V + sirena 30W) + **$${FENCE_PRICING.perMeter.toFixed(2)} por metro lineal** instalado con postes cada 3m, aisladores UV y avisos. Ejemplo: **30 metros = $${calculateFenceTotal(30).toFixed(2)}** llave en mano.`,
     actions: [
       { label: 'Abrir Calculadora de Cerco', type: 'quoteTab', tab: 'cercos' },
-      { label: 'Ver Energía Linseg ($135)', type: 'openProduct', productId: 'cerco-energizador-linseg' }
+      { label: `Ver Energía Linseg (${formatBotPrice(getProductPrice('cerco-energizador-linseg', 135))})`, type: 'openProduct', productId: 'cerco-energizador-linseg' }
     ]
   },
   {
     id: 'site-cotizador-porton',
     phrases: ['motor de porton', 'motores para portones', 'motores para porton', 'porton corredizo', 'porton batiente', 'automatizar porton', 'precio motor'],
     keywords: ['porton', 'portones', 'motor', 'motores', 'corredizo', 'deslizante', 'batiente', 'brazos', 'hidraulico', 'cremallera', '400kg', '600kg', '1200kg'],
-    answer: 'Precios de **Motores para Portón (Llave en Mano + 2 controles + llave de destrabe manual sin luz)**:\n• **Corredizo:** 400Kg **$280** • 600Kg **$320** • Industrial 1200Kg **$490**\n• **Batiente:** 1 Brazo **$350** • Doble Brazo **$460** • Hidráulico Condominio **$620**',
+    answer: `Precios de **Motores para Portón (Llave en Mano + 2 controles + llave de destrabe manual sin luz)**:\n• **Corredizo:** 400Kg **${formatBotPrice(GATE_DATA.corredizo['400'].price)}** • 600Kg **${formatBotPrice(GATE_DATA.corredizo['600'].price)}** • Industrial 1200Kg **${formatBotPrice(GATE_DATA.corredizo['1200'].price)}**\n• **Batiente:** 1 Brazo **${formatBotPrice(GATE_DATA.batiente['400'].price)}** • Doble Brazo **${formatBotPrice(GATE_DATA.batiente['600'].price)}** • Hidráulico Condominio **${formatBotPrice(GATE_DATA.batiente['1200'].price)}**`,
     actions: [
       { label: 'Abrir Cotizador de Portón', type: 'quoteTab', tab: 'porton' },
       { label: 'Ver Catálogo Portones', type: 'filterCatalog', category: 'portones' }
@@ -2307,7 +2460,7 @@ const INMOBOT_KB = [
     id: 'site-alarmas-monitoreo',
     phrases: ['alarma monitoreada', 'plan de monitoreo', 'planes de monitoreo', 'monitoreo 24 7', 'sensor antimascotas', 'central de alarma'],
     keywords: ['alarma', 'alarmas', 'sensor', 'sensores', 'movimiento', 'pir', 'antimascotas', 'monitoreo', 'plan', 'planes', 'mensual', 'mensualidad', 'central', 'gsm'],
-    answer: 'Contamos con **Central de Alarma GSM/Wi-Fi ($150.00)**, **Sensores PIR antimascotas hasta 20 kg ($20.00)** y planes de **Monitoreo 24/7** desde nuestra central en Maracaibo: **Residencial $25/mes** y **Comercial/Galpones $45/mes**.',
+    answer: `Contamos con **Central de Alarma GSM/Wi-Fi ($${getProductPrice('alarma-central-monitoreada', 150).toFixed(2)})**, **Sensores PIR antimascotas hasta 20 kg ($${getProductPrice('alarma-sensores-movimiento', 20).toFixed(2)})** y planes de **Monitoreo 24/7** desde nuestra central en Maracaibo: **Residencial ${formatBotPrice(getProductPrice('monitoreo-residencial-maracaibo', 25))}/mes** y **Comercial/Galpones ${formatBotPrice(getProductPrice('monitoreo-comercial-maracaibo', 45))}/mes**.`,
     actions: [
       { label: 'Ver Alarmas y Sensores', type: 'filterCatalog', category: 'alarmas' },
       { label: 'Ver Planes Monitoreo 24/7', type: 'filterCatalog', category: 'monitoreo' }
@@ -2329,8 +2482,8 @@ const INMOBOT_KB = [
     keywords: ['urgente', 'emergencia', 'emergencias', 'disparado', 'disparo', 'suena', 'sonando', 'sirena', 'pitando', 'pitidos', 'trabado', 'atascado', 'trancado', 'falla', 'hoy'],
     answer: 'Atendemos **emergencias técnicas el mismo día** en Maracaibo y San Francisco: silenciado de sirenas, rescate de portones trabados, fallas de DVR o alarmas pitando continuamente.',
     actions: [
-      { label: 'Ir a Emergencias 24/7', type: 'scroll', target: 'emergencias' },
-      { label: 'Pedir Técnico Urgente (WhatsApp)', type: 'whatsapp', text: 'Hola Inmosec, solicito servicio técnico de emergencia urgente en mi propiedad.' }
+      { label: '🚨 Reportar Emergencia Ahora', type: 'branch', branch: 'Falla', style: 'danger' },
+      { label: 'Ir a Emergencias 24/7', type: 'scroll', target: 'emergencias' }
     ]
   },
   {
@@ -2366,14 +2519,109 @@ const INMOBOT_KB = [
 
 let inmobotHistory = [];
 
+function createDefaultInmobotContext() {
+  return {
+    lastTopic: null,
+    cctv: { prop: 'hogar', cameras: 4, tech: 'colorvu', storage: '1tb' },
+    fence: { meters: FENCE_PRICING.defaultMeters },
+    gate: { type: 'corredizo', weight: '600' }
+  };
+}
+
+let inmobotContext = createDefaultInmobotContext();
+
+const INMOBOT_SYNONYMS = {
+  mobil: 'movil',
+  cel: 'celular',
+  tfno: 'telefono',
+  telf: 'telefono',
+  lus: 'luz',
+  apagon: 'apagones',
+  electricidad: 'luz',
+  baterya: 'bateria',
+  pila: 'bateria',
+  pilas: 'bateria',
+  cam: 'camara',
+  cams: 'camaras',
+  camarita: 'camaras',
+  camaritas: 'camaras',
+  cerca: 'cerco',
+  serco: 'cerco',
+  cerka: 'cerco',
+  alambrado: 'cerco',
+  garaje: 'porton',
+  portones: 'porton',
+  santamaria: 'porton',
+  tera: 'tb',
+  teras: 'tb',
+  terabyte: 'tb',
+  terabytes: 'tb',
+  giga: 'gb',
+  gigas: 'gb',
+  gigabytes: 'gb',
+  valen: 'vale',
+  cuestan: 'cuesta',
+  presupuestar: 'presupuesto',
+  cotizacion: 'cotizar',
+  instalaciones: 'instalacion'
+};
+
 function normalizeBotText(str) {
-  return String(str || '')
+  let clean = String(str || '')
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9\s]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+
+  // Normaliza unidades combinadas y variantes locales frecuentes
+  clean = clean
+    .replace(/\b(\d+)\s*(?:tb|tera|teras|terabyte|terabytes)\b/g, '$1tb')
+    .replace(/\b(\d+)\s*(?:gb|giga|gigas|gigabyte|gigabytes)\b/g, '$1gb')
+    .replace(/\bfull\s*color\b/g, 'colorvu')
+    .replace(/\ba\s+color\b/g, 'colorvu')
+    .replace(/\bpago\s+mobil\b/g, 'pago movil');
+
+  return clean
+    .split(' ')
+    .map(tok => INMOBOT_SYNONYMS[tok] || tok)
+    .join(' ');
+}
+
+function isOneEditAway(a, b) {
+  const la = a.length;
+  const lb = b.length;
+  if (Math.abs(la - lb) > 1) return false;
+  let i = 0;
+  let j = 0;
+  let edits = 0;
+  while (i < la && j < lb) {
+    if (a[i] === b[j]) {
+      i++;
+      j++;
+    } else {
+      edits++;
+      if (edits > 1) return false;
+      if (la > lb) {
+        i++;
+      } else if (lb > la) {
+        j++;
+      } else {
+        i++;
+        j++;
+      }
+    }
+  }
+  return true;
+}
+
+function isFuzzyTokenMatch(queryTok, targetTok) {
+  if (!queryTok || !targetTok) return false;
+  if (queryTok === targetTok) return true;
+  if (queryTok.length >= 4 && (targetTok.startsWith(queryTok) || queryTok.startsWith(targetTok))) return true;
+  if (queryTok.length >= 5 && targetTok.length >= 5 && isOneEditAway(queryTok, targetTok)) return true;
+  return false;
 }
 
 function formatBotRichText(text) {
@@ -2406,46 +2654,317 @@ function setInmobotVisualState(mode) {
   }
 }
 
+function parseCctvQuoteFromText(normQuery) {
+  const mentionsCctvTopic = /\b(cctv|camara|camaras|dvr|nvr|colorvu|ptz)\b/.test(normQuery);
+  const isFaqTechQuestion = /\b(internet|fibra|wifi|aba|exterior|venezuela|viaje|p2p|app|celular|remoto|sin senal|no graba|pantalla negra|falla|reparar|reparacion|atascado)\b/.test(normQuery);
+  if (isFaqTechQuestion) return null;
+
+  const isFollowupCctv = inmobotContext.lastTopic === 'cctv'
+    && !/\b(cerco|cercos|perimetro|alambre|linseg|porton|corredizo|batiente|hidraulico|alarma|sensor|monitoreo|pago|bcv|zelle|zona|garantia)\b/.test(normQuery);
+
+  const hasCamCountSpec = /\b(\d{1,2})\s*(?:camara|camaras)\b/.test(normQuery)
+    || (isFollowupCctv && /\b(2|4|6|8|10|12|16)\b/.test(normQuery));
+  const hasTechOrStorageSpec = /\b(colorvu|full hd|fhd|1080p|500gb|1tb|2tb|disco|almacenamiento|domo)\b/.test(normQuery);
+  const hasQuoteIntent = /\b(precio|cuesta|vale|cotizar|cotiza|presupuesto|cuanto|kit|armar)\b/.test(normQuery);
+
+  const hasPropSpec = /\b(hogar|casa|quinta|apartamento|residencial|negocio|comercio|local|farmacia|oficina|tienda|galpon|condominio|empresa|industrial)\b/.test(normQuery);
+
+  if (!((mentionsCctvTopic && (hasCamCountSpec || hasTechOrStorageSpec || (hasQuoteIntent && hasPropSpec)))
+    || (isFollowupCctv && (hasCamCountSpec || hasTechOrStorageSpec || hasPropSpec)))) {
+    return null;
+  }
+
+  // Si pregunta específicamente por 1 sola cámara PTZ comercial sin hablar de kit multicanal
+  if (/\bptz\b/.test(normQuery) && !hasCamCountSpec && !/\b(kit|fijas|hibrido|dvr)\b/.test(normQuery)) {
+    return null;
+  }
+
+  const prev = inmobotContext.cctv;
+  let requestedCams = null;
+  const camMatch = normQuery.match(/\b(\d{1,2})\s*(?:camara|camaras)\b/)
+    || (isFollowupCctv ? normQuery.match(/\b(2|4|6|8|10|12|16)\b/) : null);
+  if (camMatch) {
+    requestedCams = parseInt(camMatch[1], 10);
+  }
+
+  let cameras = prev.cameras;
+  let channelNote = '';
+  if (requestedCams !== null && !isNaN(requestedCams) && requestedCams >= 1 && requestedCams <= 16) {
+    if (requestedCams <= 2) cameras = 2;
+    else if (requestedCams <= 4) cameras = 4;
+    else if (requestedCams <= 8) cameras = 8;
+    else cameras = 16;
+
+    if (cameras !== requestedCams) {
+      channelNote = `\n*(Para ${requestedCams} cámaras corresponde un DVR de ${cameras} canales).*`;
+    }
+  }
+
+  let tech = mentionsCctvTopic && !isFollowupCctv ? 'fhd' : prev.tech;
+  if (/\b(colorvu|color)\b/.test(normQuery)) tech = 'colorvu';
+  else if (/\b(ptz|360|hibrido|domo)\b/.test(normQuery)) tech = 'ptz';
+  else if (/\b(fhd|full hd|1080p|infrarrojo|estandar|basico)\b/.test(normQuery)) tech = 'fhd';
+
+  let storage = mentionsCctvTopic && !isFollowupCctv ? '1tb' : prev.storage;
+  if (/\b500gb\b/.test(normQuery)) storage = '500gb';
+  else if (/\b1tb\b/.test(normQuery)) storage = '1tb';
+  else if (/\b2tb\b/.test(normQuery)) storage = '2tb';
+
+  let prop = prev.prop;
+  if (/\b(negocio|comercio|local|farmacia|oficina|tienda)\b/.test(normQuery)) prop = 'negocio';
+  else if (/\b(galpon|industrial|condominio|empresa|deposito|finca)\b/.test(normQuery)) prop = 'galpon';
+  else if (/\b(casa|hogar|quinta|apartamento|residencial)\b/.test(normQuery)) prop = 'hogar';
+
+  inmobotContext.lastTopic = 'cctv';
+  inmobotContext.cctv = { prop, cameras, tech, storage };
+
+  const total = calculateCctvPrice(cameras, tech, storage);
+  const labor = CCTV_PRICING.laborByCameras[cameras] || CCTV_PRICING.laborByCameras[4];
+  const equip = Math.max(0, total - labor);
+  const techName = CCTV_PRICING.techNames[tech];
+  const propName = CCTV_PRICING.propNames[prop];
+  const storageLabel = CCTV_PRICING.storageDays[storage];
+
+  return {
+    sourceType: 'quote',
+    answer: `Estimado **Kit ${cameras} Cámaras ${techName}** (${propName}) con **Disco ${storage.toUpperCase()}** (${storageLabel}): **$${total.toFixed(2)} USD** llave en mano:\n• Equipos + tubería metálica EMT y cajetines: **$${equip.toFixed(2)}**\n• Instalación, configuración móvil y garantía: **$${labor.toFixed(2)}**${channelNote}`,
+    actions: [
+      {
+        label: '📝 Ordenar este Kit ahora',
+        type: 'presetOrder',
+        style: 'success',
+        preset: {
+          branch: 'Presupuesto',
+          category: 'Cámaras CCTV',
+          detail: `Kit ${cameras} Cámaras ${techName} • Disco ${storage.toUpperCase()}`,
+          propertyType: propName,
+          estimatedUsd: total
+        }
+      },
+      { label: 'Aplicar en Cotizador CCTV', type: 'applyCctv', cctv: { prop, cameras, tech, storage } }
+    ]
+  };
+}
+
+function parseGateQuoteFromText(normQuery) {
+  const mentionsGate = /\b(porton|motor|motores|corredizo|deslizante|batiente|hidraulico)\b/.test(normQuery);
+  const isEmergencyOrSpare = /\b(trabado|atascado|trancado|no abre|falla|reparar|reparacion|sin luz|apagon|destrabe|llave|control|controles|433)\b/.test(normQuery);
+  if (isEmergencyOrSpare) return null;
+
+  const isFollowupGate = inmobotContext.lastTopic === 'porton'
+    && !/\b(cerco|cercos|perimetro|alambre|linseg|camara|camaras|cctv|alarma|sensor|monitoreo|pago|bcv|zelle)\b/.test(normQuery);
+
+  const hasWeightOrType = /\b(corredizo|deslizante|batiente|hidraulico|brazo|brazos|hoja|hojas|(?:400|600|800|1200)(?:\s*kg)?)\b/.test(normQuery);
+  const hasQuoteIntent = /\b(precio|cuesta|vale|cotizar|cotiza|presupuesto|cuanto|automatizar|instalar)\b/.test(normQuery);
+
+  if (!((mentionsGate && hasWeightOrType) || (isFollowupGate && hasWeightOrType))) {
+    return null;
+  }
+
+  const prev = inmobotContext.gate;
+  let type = prev.type;
+  if (/\b(batiente|brazo|brazos|hidraulico|2 hojas|dos hojas|1 hoja|una hoja)\b/.test(normQuery)) {
+    type = 'batiente';
+  } else if (/\b(corredizo|deslizante|cremallera)\b/.test(normQuery)) {
+    type = 'corredizo';
+  }
+
+  let weight = prev.weight;
+  if (/\b(?:400(?:\s*kg)?|liviano|una hoja|1 hoja|1 brazo|un brazo)\b/.test(normQuery)) {
+    weight = '400';
+  } else if (/\b(?:1200(?:\s*kg)?|pesado|industrial|condominio|hidraulico|alto trafico)\b/.test(normQuery)) {
+    weight = '1200';
+  } else if (/\b(?:(?:600|800)(?:\s*kg)?|doble brazo|2 brazos|2 hojas|dos hojas|medio|quinta)\b/.test(normQuery)) {
+    weight = '600';
+  }
+
+  const data = (GATE_DATA[type] && GATE_DATA[type][weight]) || GATE_DATA.corredizo['600'];
+  const typeLabel = type === 'corredizo' ? 'Corredizo' : 'Batiente';
+  inmobotContext.lastTopic = 'porton';
+  inmobotContext.gate = { type, weight };
+
+  return {
+    sourceType: 'quote',
+    answer: `**${data.title}** (${typeLabel} • ${data.badge}): **$${data.price.toFixed(2)} USD** llave en mano.\n• ${data.desc}\n• Incluye 2 controles remotos, llave de destrabe manual sin luz y **12 meses de garantía**.`,
+    actions: [
+      {
+        label: '📝 Solicitar este Motor',
+        type: 'presetOrder',
+        style: 'success',
+        preset: {
+          branch: 'Presupuesto',
+          category: 'Motor de Portón Eléctrico',
+          detail: `${data.title} (${typeLabel})`,
+          estimatedUsd: data.price,
+          askProperty: true
+        }
+      },
+      { label: 'Ver en Cotizador Portón', type: 'applyGate', gateType: type, gateWeight: weight }
+    ]
+  };
+}
+
+function findDomFaqAnswer(queryTokens) {
+  if (typeof document === 'undefined' || !document.querySelectorAll || queryTokens.length === 0) return null;
+  const items = Array.from(document.querySelectorAll('#faqAccordion .faq-item'));
+  if (items.length === 0) return null;
+
+  let bestItem = null;
+  let bestScore = 0;
+
+  items.forEach(item => {
+    const headingEl = item.querySelector('h3');
+    const bodyEl = item.querySelector('.faq-content');
+    const title = headingEl ? headingEl.textContent.replace(/\s+/g, ' ').trim() : '';
+    const body = bodyEl ? bodyEl.textContent.replace(/\s+/g, ' ').trim() : '';
+    if (!title || !body) return;
+
+    const titleTokens = normalizeBotText(title).split(' ').filter(t => t.length >= 3 && !INMOBOT_STOPWORDS.has(t));
+    const bodyTokens = normalizeBotText(body).split(' ').filter(t => t.length >= 3 && !INMOBOT_STOPWORDS.has(t));
+
+    let score = 0;
+    queryTokens.forEach(qTok => {
+      if (titleTokens.some(t => isFuzzyTokenMatch(qTok, t))) score += 5;
+      else if (bodyTokens.some(t => isFuzzyTokenMatch(qTok, t))) score += 2;
+    });
+
+    if (score > bestScore) {
+      bestScore = score;
+      bestItem = { title, body };
+    }
+  });
+
+  if (bestItem && bestScore >= 7) {
+    return {
+      answer: `**${bestItem.title}**\n${bestItem.body}`,
+      actions: [
+        { label: 'Agendar Inspección Gratis', type: 'openInspection' },
+        { label: 'Ver en Preguntas Frecuentes', type: 'scroll', target: 'faq' }
+      ]
+    };
+  }
+  return null;
+}
+
 function findDynamicSiteAnswer(normQuery) {
-  // 1. Cálculo dinámico de Cerco Eléctrico si mencionan metraje
-  const fenceMatch = normQuery.match(/\b(\d{1,3})\s*(?:m|mt|mts|metro|metros)\b/);
-  if (fenceMatch && /\b(cerco|cercos|perimetro|alambre|linseg|cerca)\b/.test(normQuery)) {
-    let meters = parseInt(fenceMatch[1], 10);
-    if (meters >= 5 && meters <= 500) {
-      const total = 150 + (meters * 6.50);
+  // 1. Cálculo dinámico de Cerco Eléctrico (directo o repregunta por metraje)
+  const fenceMatch = normQuery.match(/\b(\d{1,3})\s*(?:m|mt|mts|metro|metros)?\b/);
+  const hasFenceWord = /\b(cerco|cercos|perimetro|alambre|linseg)\b/.test(normQuery);
+  const hasMeterUnit = /\b\d{1,3}\s*(?:m|mt|mts|metro|metros)\b/.test(normQuery);
+  const isFollowupFence = inmobotContext.lastTopic === 'cercos'
+    && /\b\d{1,3}\b/.test(normQuery)
+    && !/\b(cctv|camara|camaras|porton|corredizo|batiente|dvr|tb|gb|luz|pago|bcv|v|voltios)\b/.test(normQuery);
+
+  if (fenceMatch && ((hasFenceWord && hasMeterUnit) || (isFollowupFence && (hasMeterUnit || normQuery.split(' ').length <= 5)))) {
+    const meters = parseInt(fenceMatch[1], 10);
+    if (meters >= FENCE_PRICING.minMeters && meters <= FENCE_PRICING.maxMeters) {
+      const total = calculateFenceTotal(meters);
       const posts = Math.ceil(meters / 3) + 1;
+      inmobotContext.lastTopic = 'cercos';
+      inmobotContext.fence = { meters };
       return {
-        answer: `Para un **Cerco Eléctrico Linseg de ${meters} metros lineales** el estimado llave en mano es **$${total.toFixed(2)} USD**:\n• Kit base (Energizador 10k-12kV + batería 12V + sirena 30W): **$150.00**\n• Metraje (${meters}m × $6.50, ~${posts} postes + aisladores UV): **$${(meters * 6.50).toFixed(2)}**`,
+        sourceType: 'quote',
+        answer: `Para un **Cerco Eléctrico Linseg de ${meters} metros lineales** el estimado llave en mano es **$${total.toFixed(2)} USD**:\n• Kit base (Energizador 10k-12kV + batería 12V + sirena 30W): **$${FENCE_PRICING.basePrice.toFixed(2)}**\n• Metraje (${meters}m × $${FENCE_PRICING.perMeter.toFixed(2)}, ~${posts} postes + aisladores UV): **$${(meters * FENCE_PRICING.perMeter).toFixed(2)}**`,
         actions: [
-          { label: `Aplicar ${meters}m en Calculadora`, type: 'fenceMeters', meters },
-          { label: 'Agendar Medición Gratis', type: 'openInspection', service: 'Cerco Eléctrico' }
+          {
+            label: `📝 Solicitar Cerco ${meters}m`,
+            type: 'presetOrder',
+            style: 'success',
+            preset: {
+              branch: 'Presupuesto',
+              category: 'Cerco Eléctrico Linseg',
+              detail: `${meters} metros lineales instalados`,
+              estimatedUsd: total,
+              askProperty: true
+            }
+          },
+          { label: `Aplicar ${meters}m en Calculadora`, type: 'fenceMeters', meters }
         ]
       };
     }
   }
 
-  // 2. Búsqueda dinámica en catálogo PRODUCTS
+  // 2. Cotización dinámica CCTV en lenguaje natural + memoria de contexto
+  const cctvQuote = parseCctvQuoteFromText(normQuery);
+  if (cctvQuote) return cctvQuote;
+
+  // 3. Cotización dinámica Portón Eléctrico en lenguaje natural + memoria
+  const gateQuote = parseGateQuoteFromText(normQuery);
+  if (gateQuote) return gateQuote;
+
+  // 4. Búsqueda directa de Packs «Todo Incluido»
+  if (/\b(pack|packs|paquete|paquetes|combo|combos)\b/.test(normQuery)) {
+    const packs = Object.values(PACKS_DATA);
+    const matchedPack = packs.find(pack => {
+      const hay = normalizeBotText(`${pack.name} ${pack.shortName || ''}`);
+      return (/\bhogar|4\b/.test(normQuery) && pack.id === 'pack-hogar-seguro')
+        || (/\bcerco|linseg|perimetro\b/.test(normQuery) && pack.id === 'pack-cerco-linseg')
+        || (/\bporton|confort|motor\b/.test(normQuery) && pack.id === 'pack-porton-confort')
+        || (/\bcomercio|condominio|dual|8\b/.test(normQuery) && pack.id === 'pack-comercio-total')
+        || hay.includes(normQuery);
+    });
+    if (matchedPack) {
+      inmobotContext.lastTopic = 'packs';
+      return {
+        sourceType: 'pack',
+        answer: `**${matchedPack.name}**: **$${matchedPack.price.toFixed(2)} USD** llave en mano (equipos + instalación EMT + 12 meses de garantía).`,
+        actions: [
+          {
+            label: '🛒 Ordenar este Pack',
+            type: 'presetOrder',
+            style: 'success',
+            preset: {
+              branch: 'Compra',
+              category: 'Compra de Pack Todo Incluido',
+              detail: matchedPack.name,
+              estimatedUsd: matchedPack.price,
+              askPayment: true
+            }
+          },
+          { label: 'Ver Packs en la Página', type: 'scroll', target: 'packs' }
+        ]
+      };
+    }
+  }
+
+  // 5. Búsqueda tolerante en catálogo PRODUCTS
   const tokens = normQuery.split(' ').filter(t => t.length >= 3 && !INMOBOT_STOPWORDS.has(t));
   if (tokens.length > 0 && typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) {
     const scoredProducts = PRODUCTS.map(p => {
-      const hay = normalizeBotText(`${p.name} ${p.description} ${p.badge} ${p.category} ${(p.specs || []).join(' ')}`);
+      const hayText = normalizeBotText(`${p.name} ${p.description} ${p.badge} ${p.category} ${(p.specs || []).join(' ')}`);
+      const hayTokens = hayText.split(' ').filter(Boolean);
       let score = 0;
       tokens.forEach(tok => {
-        if (hay.includes(tok)) score += 3;
+        if (hayTokens.some(ht => isFuzzyTokenMatch(tok, ht))) score += 3;
       });
-      if (hay.includes(normQuery) && normQuery.length >= 4) score += 8;
+      if (hayText.includes(normQuery) && normQuery.length >= 4) score += 8;
       return { product: p, score };
     }).filter(r => r.score >= 6).sort((a, b) => b.score - a.score);
 
-    const hasSpecificModelOrPriceIntent = /\b(linseg|max|rf|bateria|7ah|batiente|corredizo|antimascotas|pir|central|sensor|sensores|8 camaras|dvr|ptz|control|controles|monitoreo|precio|cuesta|vale)\b/.test(normQuery);
+    const hasSpecificModelOrPriceIntent = /\b(linseg|max|rf|bateria|7ah|batiente|corredizo|antimascotas|pir|central|sensor|sensores|8 camaras|dvr|ptz|control|controles|monitoreo|precio|cuesta|vale|comprar|cuesta|vende|venden)\b/.test(normQuery);
     if (scoredProducts.length > 0 && hasSpecificModelOrPriceIntent) {
       const top = scoredProducts.slice(0, 2);
+      const first = top[0].product;
+      inmobotContext.lastTopic = first.category;
       const lines = top.map(({ product }) => `• **${product.name}**: **$${product.price.toFixed(2)}** (${product.unit})`).join('\n');
       return {
+        sourceType: 'product',
+        exactModelMatch: /\b(linseg max|bateria|7ah|antimascotas|pir|central|ptz|robotica|control remoto|controles|8 camaras|monitoreo residencial|monitoreo comercial)\b/.test(normQuery),
         answer: `Encontré esto en nuestro **Catálogo Oficial**:\n${lines}`,
         actions: [
-          { label: `Ver ficha: ${top[0].product.name.slice(0, 24)}…`, type: 'openProduct', productId: top[0].product.id },
-          { label: 'Ver categoría en Catálogo', type: 'filterCatalog', category: top[0].product.category }
+          {
+            label: '🛒 Solicitar / Comprar',
+            type: 'presetOrder',
+            style: 'success',
+            preset: {
+              branch: 'Compra',
+              category: 'Cotización / Compra Catálogo',
+              detail: first.name,
+              estimatedUsd: first.price,
+              askPayment: true
+            }
+          },
+          { label: `Ver ficha (${formatBotPrice(first.price)})`, type: 'openProduct', productId: first.id }
         ]
       };
     }
@@ -2461,7 +2980,7 @@ async function resolveInmobotReply(rawQuery) {
       const resp = await fetch(externalEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: rawQuery, source: 'inmosec_web' })
+        body: JSON.stringify({ message: rawQuery, history: inmobotHistory.slice(-6), source: 'inmosec_web' })
       });
       if (resp.ok) {
         const data = await resp.json();
@@ -2489,7 +3008,7 @@ async function resolveInmobotReply(rawQuery) {
     return {
       answer: '¡Hola! Soy **InmoBot**, el asistente de **INMOSEC C.A.** Te ayudo con precios de packs, cercos Linseg, cámaras CCTV, portones, pagos a tasa BCV, garantías y emergencias 24/7 en Maracaibo y San Francisco.',
       actions: [
-        { label: 'Ver Packs ($260-$590)', type: 'scroll', target: 'packs' },
+        { label: `Ver Packs (${getPacksPriceRangeText()})`, type: 'scroll', target: 'packs' },
         { label: 'Cotizar en Segundos', type: 'quoteTab', tab: 'cctv' }
       ]
     };
@@ -2505,13 +3024,13 @@ async function resolveInmobotReply(rawQuery) {
     };
   }
 
-  // Verificar primero cálculo dinámico (ej. "cerco de 45 metros")
-  const dynamicFenceOrProd = findDynamicSiteAnswer(norm);
-  if (dynamicFenceOrProd && /\b(\d{1,3})\s*(?:m|mt|mts|metro|metros)\b/.test(norm)) {
-    return dynamicFenceOrProd;
+  // 1. Verificar cotizaciones dinámicas exactas (cercos por metro, CCTV/Portón por specs, pack nombrado)
+  const dynamicQuoteOrProd = findDynamicSiteAnswer(norm);
+  if (dynamicQuoteOrProd && (dynamicQuoteOrProd.sourceType === 'quote' || dynamicQuoteOrProd.sourceType === 'pack' || dynamicQuoteOrProd.exactModelMatch)) {
+    return dynamicQuoteOrProd;
   }
 
-  // Puntuación sobre la Base de Conocimiento (FAQ + Secciones)
+  // 2. Puntuación tolerante sobre Base de Conocimiento (FAQ + Secciones)
   const queryTokens = norm.split(' ').filter(t => t.length >= 2 && !INMOBOT_STOPWORDS.has(t));
   const scoredEntries = INMOBOT_KB.map(entry => {
     let score = 0;
@@ -2521,7 +3040,7 @@ async function resolveInmobotReply(rawQuery) {
     entry.keywords.forEach(kw => {
       if (queryTokens.includes(kw)) {
         score += 5;
-      } else if (queryTokens.some(t => t.length >= 4 && (kw.startsWith(t) || t.startsWith(kw)))) {
+      } else if (queryTokens.some(t => isFuzzyTokenMatch(t, kw))) {
         score += 3;
       }
     });
@@ -2532,9 +3051,16 @@ async function resolveInmobotReply(rawQuery) {
   const second = scoredEntries[1];
 
   if (best && best.score >= 5) {
-    if (dynamicFenceOrProd && best.score < 10) {
-      return dynamicFenceOrProd;
+    if (best.entry.id === 'site-cotizador-cctv') inmobotContext.lastTopic = 'cctv';
+    else if (best.entry.id === 'site-cotizador-cerco') inmobotContext.lastTopic = 'cercos';
+    else if (best.entry.id === 'site-cotizador-porton') inmobotContext.lastTopic = 'porton';
+    else if (best.entry.id === 'site-packs') inmobotContext.lastTopic = 'packs';
+    else if (best.entry.id === 'site-alarmas-monitoreo') inmobotContext.lastTopic = 'alarmas';
+
+    if (dynamicQuoteOrProd && best.score < 12) {
+      return dynamicQuoteOrProd;
     }
+
     if (second && second.score >= 12 && (best.score - second.score) <= 6) {
       const mergedActions = [...(best.entry.actions || [])];
       (second.entry.actions || []).forEach(a => {
@@ -2550,8 +3076,14 @@ async function resolveInmobotReply(rawQuery) {
     return { answer: best.entry.answer, actions: best.entry.actions || [] };
   }
 
-  if (dynamicFenceOrProd) {
-    return dynamicFenceOrProd;
+  if (dynamicQuoteOrProd) {
+    return dynamicQuoteOrProd;
+  }
+
+  // 3. Fallback dinámico sobre #faqAccordion en el DOM
+  const domFaqMatch = findDomFaqAnswer(queryTokens);
+  if (domFaqMatch) {
+    return domFaqMatch;
   }
 
   // Fallback general útil con derivación a WhatsApp pre-llenada
@@ -2601,8 +3133,29 @@ function executeInmobotAction(action) {
     return;
   }
   if (action.type === 'openInspection') {
-    closeInmobot();
     openInspectionModal(action.service);
+    return;
+  }
+  if (action.type === 'branch' && action.branch) {
+    startInmobotBranch(action.branch);
+    return;
+  }
+  if (action.type === 'presetOrder' && action.preset) {
+    requestPresetViaInmobot(action.preset);
+    return;
+  }
+  if (action.type === 'applyCctv' && action.cctv) {
+    cctvState = { ...cctvState, ...action.cctv };
+    switchQuoteTab('cctv', true);
+    updateCctvPlannerUI();
+    if (isNarrow) closeInmobot();
+    return;
+  }
+  if (action.type === 'applyGate' && action.gateType && action.gateWeight) {
+    switchQuoteTab('porton', true);
+    selectGateType(action.gateType);
+    selectGateWeight(action.gateWeight);
+    if (isNarrow) closeInmobot();
     return;
   }
   if (action.type === 'openCart') {
@@ -2861,7 +3414,42 @@ function dispatchInmobotOrderReport(orderPayload) {
   }
 }
 
-function buildInmobotWhatsAppText(orderPayload) {
+function bindGpsCapture(gpsBtn, gpsStatus, mapsInput, onCoords) {
+  if (!gpsBtn || !gpsStatus || !mapsInput) return;
+  gpsBtn.addEventListener('click', () => {
+    if (!navigator.geolocation) {
+      gpsStatus.textContent = 'Tu navegador no soporta GPS; pega el enlace manualmente.';
+      gpsStatus.className = 'text-[11px] font-mono text-amber-300';
+      return;
+    }
+    gpsBtn.disabled = true;
+    gpsStatus.textContent = 'Obteniendo ubicación GPS…';
+    gpsStatus.className = 'text-[11px] font-mono text-brand-cyan';
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        gpsBtn.disabled = false;
+        const lat = pos.coords.latitude.toFixed(6);
+        const lng = pos.coords.longitude.toFixed(6);
+        const acc = Math.round(pos.coords.accuracy || 0);
+        if (typeof onCoords === 'function') {
+          onCoords({ lat: Number(lat), lng: Number(lng), accuracy: acc });
+        }
+        mapsInput.value = `https://maps.google.com/?q=${lat},${lng}`;
+        gpsStatus.textContent = `✓ GPS capturado (±${acc}m): ${lat}, ${lng}`;
+        gpsStatus.className = 'text-[11px] font-mono text-emerald-400';
+      },
+      () => {
+        gpsBtn.disabled = false;
+        gpsStatus.textContent = 'No se pudo obtener GPS (permiso denegado o sin señal). Pega el enlace de Maps o escribe tu dirección.';
+        gpsStatus.className = 'text-[11px] font-mono text-amber-300';
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+    );
+  });
+}
+
+function buildInmobotWhatsAppText(orderPayload, extraWhatsappLines = []) {
   const branchTag = (orderPayload.branch || 'SOLICITUD').toUpperCase();
   const lines = [
     `🛡️ *SOLICITUD INMOSEC BOT (${branchTag})*`,
@@ -2875,6 +3463,10 @@ function buildInmobotWhatsAppText(orderPayload) {
   if (orderPayload.estimatedUsd !== null && orderPayload.estimatedUsd !== undefined) {
     lines.push(`💰 *Referencia estimada:* $${Number(orderPayload.estimatedUsd).toFixed(2)} USD`);
   }
+  if (Array.isArray(extraWhatsappLines) && extraWhatsappLines.length > 0) {
+    lines.push('---------------------------------------');
+    extraWhatsappLines.forEach(line => lines.push(line));
+  }
   lines.push('---------------------------------------');
   lines.push(`👤 *Cliente:* ${orderPayload.client.name}`);
   lines.push(`📱 *Teléfono:* ${orderPayload.client.phone}`);
@@ -2885,6 +3477,78 @@ function buildInmobotWhatsAppText(orderPayload) {
   lines.push('---------------------------------------');
   lines.push('✅ *Solicitud generada desde InmoBot Web (Maracaibo / San Francisco).*');
   return lines.join('\n');
+}
+
+function submitUnifiedOrder({
+  name,
+  phone,
+  sector,
+  address,
+  mapsRaw,
+  notes = '',
+  targetNumber = '584121089607',
+  branch = 'Presupuesto',
+  category = 'Consulta General',
+  detail = '',
+  propertyType = '',
+  paymentMethod = '',
+  estimatedUsd = null,
+  extraWhatsappLines = []
+}) {
+  const cleanName = String(name || '').trim().slice(0, 80);
+  const compactPhone = String(phone || '').trim().replace(/[()]/g, '').replace(/\s+/g, ' ');
+  const cleanPhone = compactPhone.length > 20 ? compactPhone.replace(/\D/g, '').slice(0, 20) : compactPhone;
+  const cleanSector = (String(sector || 'Maracaibo').trim() || 'Maracaibo').slice(0, 100);
+  const cleanAddress = String(address || '').trim().slice(0, 240);
+  const cleanNotes = String(notes || '').trim().slice(0, 160);
+  const safeTarget = ['584121089607', '584246130418'].includes(targetNumber) ? targetNumber : '584121089607';
+  const safeBranch = ['Presupuesto', 'Falla', 'Compra'].includes(branch) ? branch : 'Presupuesto';
+  const mapsCheck = sanitizeMapsUrl(mapsRaw);
+
+  const errors = [];
+  if (cleanName.length < 2) errors.push('Ingresa tu nombre (mínimo 2 letras).');
+  if (!validateClientPhone(cleanPhone) || cleanPhone.length < 10) errors.push('Ingresa un teléfono celular válido (10 a 15 dígitos).');
+  if (cleanAddress.length < 5) errors.push('Ingresa tu dirección exacta y punto de referencia.');
+  if (!mapsCheck.valid) errors.push('El enlace de Google Maps debe iniciar con https:// o http://.');
+
+  if (errors.length > 0) {
+    return { ok: false, error: errors[0] };
+  }
+
+  const estNum = Number(estimatedUsd);
+  const safeEst = (estimatedUsd !== null && estimatedUsd !== undefined && Number.isFinite(estNum) && estNum >= 0 && estNum <= 100000)
+    ? estNum
+    : null;
+
+  const orderId = generateInmobotOrderId();
+  const orderPayload = {
+    orderId,
+    createdAt: new Date().toISOString(),
+    createdAtMs: Date.now(),
+    branch: safeBranch,
+    category: (String(category || 'Consulta General').trim() || 'Consulta General').slice(0, 100),
+    detail: String(detail || '').trim().slice(0, 300),
+    propertyType: String(propertyType || '').trim().slice(0, 80),
+    paymentMethod: String(paymentMethod || '').trim().slice(0, 80),
+    estimatedUsd: safeEst,
+    client: {
+      name: cleanName,
+      phone: cleanPhone,
+      sector: cleanSector,
+      address: cleanAddress,
+      mapsUrl: mapsCheck.url.slice(0, 300),
+      notes: cleanNotes
+    },
+    targetNumber: safeTarget
+  };
+
+  dispatchInmobotOrderReport(orderPayload);
+
+  const waText = buildInmobotWhatsAppText(orderPayload, extraWhatsappLines);
+  const waUrl = `https://wa.me/${safeTarget}?text=${encodeURIComponent(waText)}`;
+  window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+  return { ok: true, orderPayload, waUrl };
 }
 
 function showInmobotMainMenu() {
@@ -2930,6 +3594,89 @@ function proceedToInmobotClientForm(introText) {
   setTimeout(() => setInmobotVisualState('idle'), 1400);
 }
 
+function openBudgetCategoryOptions(catKey) {
+  inmobotWizard.branch = 'Presupuesto';
+  if (catKey === 'cctv') {
+    inmobotWizard.category = 'Cámaras CCTV';
+    appendInmobotMessage('user', '🎥 Cámaras CCTV');
+    const p2 = calculateCctvPrice(2, 'fhd', '500gb');
+    const p4 = calculateCctvPrice(4, 'colorvu', '500gb');
+    const p8 = calculateCctvPrice(8, 'colorvu', '500gb');
+    const p16 = calculateCctvPrice(16, 'colorvu', '500gb');
+    appendInmobotMessage('bot', '¿Cuántas cámaras y tecnología necesitas aproximadamente?', [
+      { label: `2 Cámaras Full HD (~${formatBotPrice(p2)}+)`, onSelect: () => selectBudgetPropertyStep('2 Cámaras Full HD 1080p', p2) },
+      { label: `4 Cámaras Full Color 24/7 (~${formatBotPrice(p4)}+)`, onSelect: () => selectBudgetPropertyStep('4 Cámaras Full Color 24/7', p4) },
+      { label: `8 Cámaras Full Color 24/7 (~${formatBotPrice(p8)}+)`, onSelect: () => selectBudgetPropertyStep('8 Cámaras Full Color 24/7', p8) },
+      { label: `16 Cámaras Corporativo (~${formatBotPrice(p16)}+)`, onSelect: () => selectBudgetPropertyStep('16 Cámaras Corporativo', p16) },
+      { label: 'Híbrido con Domo PTZ 360°', onSelect: () => selectBudgetPropertyStep('Kit Híbrido + Domo PTZ 360°', null) },
+      { label: 'No estoy seguro (Asesoría en sitio)', onSelect: () => selectBudgetPropertyStep('Requiere evaluación en sitio', null) }
+    ], 'list');
+    return;
+  }
+  if (catKey === 'cercos') {
+    inmobotWizard.category = 'Cerco Eléctrico Linseg';
+    appendInmobotMessage('user', '⚡ Cerco Eléctrico Linseg');
+    const fencePresets = [
+      { meters: 15, tag: 'Hasta 15 metros' },
+      { meters: 30, tag: '30 metros estándar' },
+      { meters: 50, tag: '50 metros quinta' },
+      { meters: 80, tag: '80 metros o más' }
+    ].map(opt => {
+      const est = calculateFenceTotal(opt.meters);
+      return {
+        label: `${opt.tag} (~$${est.toFixed(2)})`,
+        onSelect: () => selectDirectDetailAndForm(`${opt.meters} metros lineales`, est)
+      };
+    });
+    fencePresets.push({
+      label: 'No sé los metros (Medición Gratis)',
+      onSelect: () => selectDirectDetailAndForm('Medición técnica gratuita en sitio', null)
+    });
+    appendInmobotMessage('bot', '¿Cuál es el metraje aproximado de tu perímetro?', fencePresets, 'list');
+    return;
+  }
+  if (catKey === 'porton') {
+    inmobotWizard.category = 'Motor de Portón Eléctrico';
+    appendInmobotMessage('user', '🚪 Motor de Portón Eléctrico');
+    const gateOpts = [
+      ...Object.entries(GATE_DATA.corredizo).map(([, g]) => ({
+        label: `${g.title} (${formatBotPrice(g.price)})`,
+        onSelect: () => selectDirectDetailAndForm(`${g.title} (Corredizo)`, g.price)
+      })),
+      ...Object.entries(GATE_DATA.batiente).map(([, g]) => ({
+        label: `${g.title} (${formatBotPrice(g.price)})`,
+        onSelect: () => selectDirectDetailAndForm(`${g.title} (Batiente)`, g.price)
+      }))
+    ];
+    appendInmobotMessage('bot', '¿Qué tipo y capacidad de portón necesitas automatizar?', gateOpts, 'list');
+    return;
+  }
+  if (catKey === 'alarma') {
+    inmobotWizard.category = 'Alarmas y Monitoreo';
+    appendInmobotMessage('user', '🔔 Alarma y Monitoreo 24/7');
+    const alarmProducts = PRODUCTS.filter(p => p.category === 'alarmas' || p.category === 'monitoreo');
+    const alarmOpts = alarmProducts.map(p => ({
+      label: `${p.name} (${formatBotPrice(p.price)}${p.category === 'monitoreo' ? '/mes' : ''})`,
+      onSelect: () => selectDirectDetailAndForm(p.name, p.price)
+    }));
+    alarmOpts.splice(1, 0, {
+      label: 'Central + Sensores Antimascotas (A medida)',
+      onSelect: () => selectDirectDetailAndForm('Kit Alarma + Sensores PIR Antimascotas', null)
+    });
+    appendInmobotMessage('bot', 'Elige la solución de alarma o monitoreo:', alarmOpts, 'list');
+    return;
+  }
+  if (catKey === 'packs') {
+    inmobotWizard.category = 'Pack Todo Incluido';
+    appendInmobotMessage('user', '📦 Pack «Todo Incluido»');
+    const packOpts = Object.values(PACKS_DATA).map(pack => ({
+      label: `${pack.shortName || pack.name} (${formatBotPrice(pack.price)})`,
+      onSelect: () => selectDirectDetailAndForm(pack.name, pack.price)
+    }));
+    appendInmobotMessage('bot', 'Selecciona el Pack llave en mano que te interesa:', packOpts, 'list');
+  }
+}
+
 function startInmobotBranch(branch) {
   const win = document.getElementById('inmobotWindow');
   if (win && win.classList.contains('hidden')) {
@@ -2946,76 +3693,11 @@ function startInmobotBranch(branch) {
       'bot',
       '¿Qué sistema deseas presupuestar para tu propiedad?',
       [
-        {
-          label: '🎥 Cámaras CCTV',
-          onSelect: () => {
-            inmobotWizard.category = 'Cámaras CCTV';
-            appendInmobotMessage('user', '🎥 Cámaras CCTV');
-            appendInmobotMessage('bot', '¿Cuántas cámaras y tecnología necesitas aproximadamente?', [
-              { label: '2 Cámaras Full HD (~$160+)', onSelect: () => selectBudgetPropertyStep('2 Cámaras Full HD 1080p', 160) },
-              { label: '4 Cámaras Full Color 24/7 (~$275+)', onSelect: () => selectBudgetPropertyStep('4 Cámaras Full Color 24/7', 275) },
-              { label: '8 Cámaras Full Color 24/7 (~$470+)', onSelect: () => selectBudgetPropertyStep('8 Cámaras Full Color 24/7', 470) },
-              { label: '16 Cámaras Corporativo (~$880+)', onSelect: () => selectBudgetPropertyStep('16 Cámaras Corporativo', 880) },
-              { label: 'Híbrido con Domo PTZ 360°', onSelect: () => selectBudgetPropertyStep('Kit Híbrido + Domo PTZ 360°', null) },
-              { label: 'No estoy seguro (Asesoría en sitio)', onSelect: () => selectBudgetPropertyStep('Requiere evaluación en sitio', null) }
-            ], 'list');
-          }
-        },
-        {
-          label: '⚡ Cerco Eléctrico Linseg',
-          onSelect: () => {
-            inmobotWizard.category = 'Cerco Eléctrico Linseg';
-            appendInmobotMessage('user', '⚡ Cerco Eléctrico Linseg');
-            appendInmobotMessage('bot', '¿Cuál es el metraje aproximado de tu perímetro?', [
-              { label: 'Hasta 15 metros (~$247.50)', onSelect: () => selectDirectDetailAndForm('Hasta 15 metros lineales', 247.5) },
-              { label: '30 metros estándar (~$345.00)', onSelect: () => selectDirectDetailAndForm('30 metros lineales estándar', 345) },
-              { label: '50 metros quinta (~$475.00)', onSelect: () => selectDirectDetailAndForm('50 metros lineales', 475) },
-              { label: '80 metros o más (~$670.00+)', onSelect: () => selectDirectDetailAndForm('80+ metros lineales', 670) },
-              { label: 'No sé los metros (Medición Gratis)', onSelect: () => selectDirectDetailAndForm('Medición técnica gratuita en sitio', null) }
-            ], 'list');
-          }
-        },
-        {
-          label: '🚪 Motor de Portón Eléctrico',
-          onSelect: () => {
-            inmobotWizard.category = 'Motor de Portón Eléctrico';
-            appendInmobotMessage('user', '🚪 Motor de Portón Eléctrico');
-            appendInmobotMessage('bot', '¿Qué tipo y capacidad de portón necesitas automatizar?', [
-              { label: 'Corredizo 400Kg Residencial ($280)', onSelect: () => selectDirectDetailAndForm('Corredizo 400Kg Llave en Mano', 280) },
-              { label: 'Corredizo 600Kg Uso Continuo ($320)', onSelect: () => selectDirectDetailAndForm('Corredizo 600Kg Uso Continuo', 320) },
-              { label: 'Corredizo 1200Kg Industrial ($490)', onSelect: () => selectDirectDetailAndForm('Corredizo 1200Kg Condominio/Industrial', 490) },
-              { label: 'Batiente 1 Brazo / 1 Hoja ($350)', onSelect: () => selectDirectDetailAndForm('Batiente 1 Brazo Electromecánico', 350) },
-              { label: 'Batiente Doble Brazo / 2 Hojas ($460)', onSelect: () => selectDirectDetailAndForm('Batiente Doble Brazo', 460) },
-              { label: 'Batiente Hidráulico Condominio ($620)', onSelect: () => selectDirectDetailAndForm('Batiente Hidráulico Alto Tráfico', 620) }
-            ], 'list');
-          }
-        },
-        {
-          label: '🔔 Alarma y Monitoreo 24/7',
-          onSelect: () => {
-            inmobotWizard.category = 'Alarmas y Monitoreo';
-            appendInmobotMessage('user', '🔔 Alarma y Monitoreo 24/7');
-            appendInmobotMessage('bot', 'Elige la solución de alarma o monitoreo:', [
-              { label: 'Central de Alarma GSM/Wi-Fi ($150)', onSelect: () => selectDirectDetailAndForm('Central de Alarma Monitoreada GSM/Wi-Fi', 150) },
-              { label: 'Central + Sensores Antimascotas', onSelect: () => selectDirectDetailAndForm('Kit Alarma + Sensores PIR Antimascotas', null) },
-              { label: 'Plan Monitoreo Residencial ($25/mes)', onSelect: () => selectDirectDetailAndForm('Plan Monitoreo Residencial 24/7', 25) },
-              { label: 'Plan Monitoreo Comercial ($45/mes)', onSelect: () => selectDirectDetailAndForm('Plan Monitoreo Comercial / Galpones 24/7', 45) }
-            ], 'list');
-          }
-        },
-        {
-          label: '📦 Pack «Todo Incluido»',
-          onSelect: () => {
-            inmobotWizard.category = 'Pack Todo Incluido';
-            appendInmobotMessage('user', '📦 Pack «Todo Incluido»');
-            appendInmobotMessage('bot', 'Selecciona el Pack llave en mano que te interesa:', [
-              { label: 'Hogar Seguro CCTV 4 cám. ($260)', onSelect: () => selectDirectDetailAndForm('Pack Hogar Seguro CCTV', 260) },
-              { label: 'Perímetro Cerco Linseg 30m ($340)', onSelect: () => selectDirectDetailAndForm('Pack Perímetro Cerco Linseg', 340) },
-              { label: 'Portón Automático Confort ($295)', onSelect: () => selectDirectDetailAndForm('Pack Portón Automático Confort', 295) },
-              { label: 'Comercio & Condominio Dual ($590)', onSelect: () => selectDirectDetailAndForm('Pack Comercio & Condominio', 590) }
-            ], 'list');
-          }
-        }
+        { label: '🎥 Cámaras CCTV', onSelect: () => openBudgetCategoryOptions('cctv') },
+        { label: '⚡ Cerco Eléctrico Linseg', onSelect: () => openBudgetCategoryOptions('cercos') },
+        { label: '🚪 Motor de Portón Eléctrico', onSelect: () => openBudgetCategoryOptions('porton') },
+        { label: '🔔 Alarma y Monitoreo 24/7', onSelect: () => openBudgetCategoryOptions('alarma') },
+        { label: '📦 Pack «Todo Incluido»', onSelect: () => openBudgetCategoryOptions('packs') }
       ],
       'list'
     );
@@ -3053,47 +3735,61 @@ function startInmobotBranch(branch) {
       });
     }
 
+    const monitoringPlans = PRODUCTS.filter(p => p.category === 'monitoreo');
+    const catalogEquipment = PRODUCTS.filter(p => p.category !== 'monitoreo');
+    const monMin = monitoringPlans.length ? Math.min(...monitoringPlans.map(p => p.price)) : 25;
+    const monMax = monitoringPlans.length ? Math.max(...monitoringPlans.map(p => p.price)) : 45;
+
     buyOptions.push(
       {
-        label: '📦 Packs Todo Incluido ($260 - $590)',
+        label: `📦 Packs Todo Incluido (${getPacksPriceRangeText()})`,
         style: 'primary',
         onSelect: () => {
           inmobotWizard.category = 'Compra de Pack Todo Incluido';
           appendInmobotMessage('user', '📦 Packs Todo Incluido');
-          appendInmobotMessage('bot', '¿Cuál pack deseas ordenar?', [
-            { label: 'Pack Hogar Seguro CCTV ($260)', onSelect: () => selectPaymentMethodStep('Pack Hogar Seguro CCTV', 260) },
-            { label: 'Pack Perímetro Cerco Linseg ($340)', onSelect: () => selectPaymentMethodStep('Pack Perímetro Cerco Linseg', 340) },
-            { label: 'Pack Portón Confort ($295)', onSelect: () => selectPaymentMethodStep('Pack Portón Automático Confort', 295) },
-            { label: 'Pack Comercio & Condominio ($590)', onSelect: () => selectPaymentMethodStep('Pack Comercio & Condominio', 590) }
-          ], 'list');
+          appendInmobotMessage(
+            'bot',
+            '¿Cuál pack deseas ordenar?',
+            Object.values(PACKS_DATA).map(pack => ({
+              label: `${pack.shortName || pack.name} (${formatBotPrice(pack.price)})`,
+              onSelect: () => selectPaymentMethodStep(pack.name, pack.price)
+            })),
+            'list'
+          );
         }
       },
       {
-        label: '🛠️ Equipos individuales del Catálogo',
+        label: `🛠️ Equipos y Kits del Catálogo (${catalogEquipment.length} disponibles)`,
         style: 'primary',
         onSelect: () => {
           inmobotWizard.category = 'Compra de Equipo Individual';
-          appendInmobotMessage('user', '🛠️ Equipos individuales');
-          appendInmobotMessage('bot', 'Elige el equipo que deseas comprar:', [
-            { label: 'Energizador Linseg MAX 1 RF ($135)', onSelect: () => selectPaymentMethodStep('Energizador Linseg MAX 1 RF con Llave y Control', 135) },
-            { label: 'Batería de Respaldo 12V 7Ah ($24)', onSelect: () => selectPaymentMethodStep('Batería de Respaldo 12V 7Ah', 24) },
-            { label: 'Controles Remotos Portón 433MHz ($15)', onSelect: () => selectPaymentMethodStep('Controles Remotos Programados', 15) },
-            { label: 'Sensor Movimiento Antimascotas ($20)', onSelect: () => selectPaymentMethodStep('Sensor Infrarrojo Antimascotas', 20) },
-            { label: 'Cámara Robótica PTZ 360° ($110)', onSelect: () => selectPaymentMethodStep('Cámara Robótica PTZ 360°', 110) },
-            { label: 'Kit 8 Cámaras + DVR + 2TB ($360)', onSelect: () => selectPaymentMethodStep('Kit 8 Cámaras CCTV + DVR + 2TB', 360) }
-          ], 'list');
+          appendInmobotMessage('user', '🛠️ Equipos y Kits del Catálogo');
+          appendInmobotMessage(
+            'bot',
+            'Elige el equipo o kit que deseas comprar:',
+            catalogEquipment.map(p => ({
+              label: `${p.name} (${formatBotPrice(p.price)})`,
+              onSelect: () => selectPaymentMethodStep(p.name, p.price)
+            })),
+            'list'
+          );
         }
       },
       {
-        label: '📡 Contratar Monitoreo 24/7 ($25-$45/mes)',
+        label: `📡 Contratar Monitoreo 24/7 ($${monMin.toFixed(0)}-$${monMax.toFixed(0)}/mes)`,
         style: 'neutral',
         onSelect: () => {
           inmobotWizard.category = 'Plan de Monitoreo 24/7';
           appendInmobotMessage('user', '📡 Contratar Monitoreo 24/7');
-          appendInmobotMessage('bot', 'Selecciona tu plan de monitoreo:', [
-            { label: 'Plan Monitoreo Residencial ($25/mes)', onSelect: () => selectPaymentMethodStep('Plan de Monitoreo Residencial 24/7', 25) },
-            { label: 'Plan Monitoreo Comercial ($45/mes)', onSelect: () => selectPaymentMethodStep('Plan de Monitoreo Comercial y Galpones 24/7', 45) }
-          ], 'list');
+          appendInmobotMessage(
+            'bot',
+            'Selecciona tu plan de monitoreo:',
+            monitoringPlans.map(p => ({
+              label: `${p.name} (${formatBotPrice(p.price)}/mes)`,
+              onSelect: () => selectPaymentMethodStep(p.name, p.price)
+            })),
+            'list'
+          );
         }
       }
     );
@@ -3288,34 +3984,8 @@ function appendInmobotClientForm() {
   }
 
   if (gpsBtn && gpsStatus && mapsInput) {
-    gpsBtn.addEventListener('click', () => {
-      if (!navigator.geolocation) {
-        gpsStatus.textContent = 'Tu navegador no soporta GPS; pega el enlace manualmente.';
-        gpsStatus.className = 'text-[11px] font-mono text-amber-300';
-        return;
-      }
-      gpsBtn.disabled = true;
-      gpsStatus.textContent = 'Obteniendo ubicación GPS…';
-      gpsStatus.className = 'text-[11px] font-mono text-brand-cyan';
-
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          gpsBtn.disabled = false;
-          const lat = pos.coords.latitude.toFixed(6);
-          const lng = pos.coords.longitude.toFixed(6);
-          const acc = Math.round(pos.coords.accuracy || 0);
-          inmobotWizard.coords = { lat: Number(lat), lng: Number(lng), accuracy: acc };
-          mapsInput.value = `https://maps.google.com/?q=${lat},${lng}`;
-          gpsStatus.textContent = `✓ GPS capturado (±${acc}m): ${lat}, ${lng}`;
-          gpsStatus.className = 'text-[11px] font-mono text-emerald-400';
-        },
-        () => {
-          gpsBtn.disabled = false;
-          gpsStatus.textContent = 'No se pudo obtener GPS (permiso denegado o sin señal). Pega el enlace de Maps o escribe tu dirección.';
-          gpsStatus.className = 'text-[11px] font-mono text-amber-300';
-        },
-        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
-      );
+    bindGpsCapture(gpsBtn, gpsStatus, mapsInput, (coords) => {
+      inmobotWizard.coords = coords;
     });
   }
 
@@ -3328,69 +3998,42 @@ function appendInmobotClientForm() {
     const notesEl = card.querySelector(`#${ids.notes}`);
     const targetEl = card.querySelector(`#${ids.target}`);
 
-    const name = nameEl ? nameEl.value.trim() : '';
-    const phone = phoneEl ? phoneEl.value.trim() : '';
-    const sector = sectorEl ? sectorEl.value : 'Maracaibo';
-    const address = addrEl ? addrEl.value.trim() : '';
-    const notes = notesEl ? notesEl.value.trim() : '';
-    const targetNumber = targetEl ? targetEl.value : '584121089607';
-    const mapsCheck = sanitizeMapsUrl(mapsInput ? mapsInput.value : '');
+    const result = submitUnifiedOrder({
+      name: nameEl ? nameEl.value : '',
+      phone: phoneEl ? phoneEl.value : '',
+      sector: sectorEl ? sectorEl.value : 'Maracaibo',
+      address: addrEl ? addrEl.value : '',
+      mapsRaw: mapsInput ? mapsInput.value : '',
+      notes: notesEl ? notesEl.value : '',
+      targetNumber: targetEl ? targetEl.value : '584121089607',
+      branch: inmobotWizard.branch || 'Presupuesto',
+      category: inmobotWizard.category || 'Consulta General',
+      detail: inmobotWizard.detail || '',
+      propertyType: inmobotWizard.propertyType || '',
+      paymentMethod: inmobotWizard.payment || '',
+      estimatedUsd: inmobotWizard.estimatedUsd
+    });
 
-    const errors = [];
-    if (name.length < 2) errors.push('Ingresa tu nombre.');
-    if (!validateClientPhone(phone)) errors.push('Ingresa un teléfono celular válido (10 a 15 dígitos).');
-    if (address.length < 5) errors.push('Ingresa tu dirección y punto de referencia.');
-    if (!mapsCheck.valid) errors.push('El enlace de Google Maps debe iniciar con https:// o http://.');
-
-    if (errors.length > 0) {
+    if (!result.ok) {
       if (errorBox) {
-        errorBox.textContent = errors[0];
+        errorBox.textContent = result.error;
         errorBox.classList.remove('hidden');
       }
       return;
     }
 
     if (errorBox) errorBox.classList.add('hidden');
-
-    const orderId = generateInmobotOrderId();
-    const orderPayload = {
-      orderId,
-      createdAt: new Date().toISOString(),
-      createdAtMs: Date.now(),
-      branch: inmobotWizard.branch || 'Presupuesto',
-      category: inmobotWizard.category || 'Consulta General',
-      detail: inmobotWizard.detail || '',
-      propertyType: inmobotWizard.propertyType || '',
-      paymentMethod: inmobotWizard.payment || '',
-      estimatedUsd: inmobotWizard.estimatedUsd,
-      client: {
-        name,
-        phone,
-        sector,
-        address,
-        mapsUrl: mapsCheck.url,
-        coords: inmobotWizard.coords,
-        notes
-      },
-      targetNumber
-    };
-
-    dispatchInmobotOrderReport(orderPayload);
-
-    const waText = buildInmobotWhatsAppText(orderPayload);
-    const waUrl = `https://wa.me/${targetNumber}?text=${encodeURIComponent(waText)}`;
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
-
+    const { orderPayload, waUrl } = result;
     const submitBtn = card.querySelector('button[type="submit"]');
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = `✓ Orden ${orderId} generada`;
+      submitBtn.textContent = `✓ Orden ${orderPayload.orderId} generada`;
       submitBtn.className = 'flex-1 bg-slate-800 text-emerald-400 border border-emerald-500/40 font-bold text-xs py-2.5 px-3 rounded-xl cursor-default';
     }
 
     appendInmobotMessage(
       'bot',
-      `✅ **Solicitud ${orderId} lista**\n• **Tipo:** ${orderPayload.branch} (${orderPayload.category})\n• **Cliente:** ${name} (${phone})\n• **Ubicación:** ${sector}${mapsCheck.url ? ' • Con pin Google Maps' : ''}\n\nSi WhatsApp no se abrió automáticamente, usa el botón de abajo:`,
+      `✅ **Solicitud ${orderPayload.orderId} lista**\n• **Tipo:** ${orderPayload.branch} (${orderPayload.category})\n• **Cliente:** ${orderPayload.client.name} (${orderPayload.client.phone})\n• **Ubicación:** ${orderPayload.client.sector}${orderPayload.client.mapsUrl ? ' • Con pin Google Maps' : ''}\n\nSi WhatsApp no se abrió automáticamente, usa el botón de abajo:`,
       [
         {
           label: '📲 Abrir WhatsApp con mi Solicitud',
@@ -3415,6 +4058,7 @@ function resetInmobotChat() {
   if (!container) return;
   container.innerHTML = '';
   inmobotHistory = [];
+  inmobotContext = createDefaultInmobotContext();
   showInmobotMainMenu();
 }
 
@@ -3492,6 +4136,7 @@ function setupInmobot() {
 // INICIALIZACIÓN
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
+  hydratePricingInDOM();
   renderProducts();
   updateCartBadge();
   setupFenceCalculator();
@@ -3500,7 +4145,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupQuoteCenter();
   setupTrabajosLightbox();
   setupCalidadComparator();
-  updateInspectionWhatsAppUrl();
+  setupCartCheckoutForm();
   setupScrollSpyAndProgress();
   setupScrollRevealAndCounters();
   setupBackToTop();
