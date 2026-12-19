@@ -871,7 +871,7 @@
           <i data-lucide="shopping-cart" class="w-4 h-4 text-brand-cyan"></i>
           <span class="text-xs font-semibold hidden md:inline">Carrito</span>
           <span id="cartCountBadge"
-            class="bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-mono text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+            class="bg-slate-700 text-white font-mono text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
         </button>
 
         <!-- Pedir Presupuesto (en 2 líneas) -->
@@ -4054,17 +4054,17 @@
     role="dialog" aria-modal="true">
     <div id="cartBackdrop" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity"></div>
 
-    <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
-      <div class="w-screen max-w-md bg-brand-navy border-l border-slate-800 shadow-2xl flex flex-col">
+    <div class="fixed inset-y-0 right-0 left-0 sm:left-auto max-w-full flex justify-end pl-0 sm:pl-10">
+      <div class="w-full sm:w-screen max-w-md min-w-0 bg-brand-navy border-l border-slate-800 shadow-2xl flex flex-col">
 
         <!-- Header Carrito -->
-        <div class="p-6 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
-          <div class="flex items-center gap-2">
-            <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-cyan"></i>
-            <h2 class="text-lg font-bold text-white">Tu Pedido / Cotización Inmosec</h2>
+        <div class="p-4 sm:p-6 border-b border-slate-800 flex items-center justify-between gap-2 bg-slate-900/60">
+          <div class="flex items-center gap-2 min-w-0">
+            <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-cyan shrink-0"></i>
+            <h2 class="text-base sm:text-lg font-bold text-white truncate">Tu Pedido / Cotización Inmosec</h2>
           </div>
           <button id="closeCartBtn" type="button" aria-label="Cerrar carrito"
-            class="p-1 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-colors">
+            class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-colors shrink-0">
             <i data-lucide="x" class="w-6 h-6"></i>
           </button>
         </div>
@@ -4075,6 +4075,8 @@
         <!-- Vacío -->
         <div id="emptyCartView"
           class="hidden flex-1 flex flex-col items-center justify-center p-6 text-center text-slate-400">
+          <div id="cartOrderConfirmation"
+            class="hidden w-full mb-5 text-left text-[11px] text-emerald-400 bg-emerald-950/60 border border-emerald-500/40 rounded-lg px-3 py-2.5 flex items-center justify-between gap-2"></div>
           <i data-lucide="shopping-cart" class="w-12 h-12 text-slate-600 mb-3"></i>
           <h4 class="text-base font-semibold text-slate-300">Tu carrito está vacío</h4>
           <p class="text-xs text-slate-500 mt-1 mb-4">Agrega productos o calcula tu cerco eléctrico para enviar la
@@ -4178,17 +4180,23 @@
           </div>
 
           <div id="cartFormError" class="hidden text-[11px] text-red-400 bg-red-950/60 border border-red-500/40 rounded-lg px-2.5 py-1.5"></div>
-          <div id="cartOrderConfirmation" class="hidden text-[11px] text-emerald-400 bg-emerald-950/60 border border-emerald-500/40 rounded-lg px-2.5 py-2 flex items-center justify-between gap-2"></div>
 
           <div class="space-y-2">
             <button id="sendWhatsAppOrderBtn" type="button"
               class="w-full bg-emerald-600 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold py-3 rounded-xl transition-all shadow-lg shadow-emerald-950/40 flex items-center justify-center gap-2 active:scale-95 text-sm cursor-pointer">
               <i data-lucide="message-circle" class="w-5 h-5"></i> Completar Pedido por WhatsApp
             </button>
-            <button id="copyQuoteBtn" type="button"
-              class="w-full bg-slate-800/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500/50 text-slate-200 hover:text-brand-cyan font-semibold py-2 rounded-xl transition-all flex items-center justify-center gap-2 active:scale-95 text-xs cursor-pointer">
-              <i data-lucide="copy" class="w-4 h-4 text-brand-cyan"></i> <span>Copiar Presupuesto (Texto)</span>
-            </button>
+            <div class="flex items-center gap-2">
+              <button id="copyQuoteBtn" type="button"
+                class="flex-1 bg-slate-800/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500/50 text-slate-200 hover:text-brand-cyan font-semibold py-2 px-3 rounded-xl transition-all flex items-center justify-center gap-2 active:scale-95 text-xs cursor-pointer">
+                <i data-lucide="copy" class="w-4 h-4 text-brand-cyan shrink-0"></i> <span>Copiar Presupuesto</span>
+              </button>
+              <button id="clearCartBtn" type="button"
+                class="shrink-0 bg-slate-800/90 hover:bg-red-950/70 border border-slate-700 hover:border-red-500/50 text-slate-300 hover:text-red-300 font-semibold py-2 px-3 rounded-xl transition-all flex items-center justify-center gap-1.5 active:scale-95 text-xs cursor-pointer"
+                title="Vaciar carrito">
+                <i data-lucide="trash-2" class="w-4 h-4 shrink-0"></i> <span>Vaciar</span>
+              </button>
+            </div>
           </div>
           <p class="text-[10px] text-center text-slate-500">
             Envía por WhatsApp o copia el resumen para compartir con tu familia o condominio.
@@ -4384,7 +4392,7 @@
   </div>
 
   <!-- LOGICA JS -->
-  <script src="app.js?v=5.4"></script>
+  <script src="app.js?v=5.5"></script>
 </body>
 
 </html>

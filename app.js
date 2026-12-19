@@ -367,6 +367,7 @@ function loadCartFromStorage() {
 }
 
 let cart = loadCartFromStorage();
+let lastCartOrderConfirmation = null;
 let activeCategory = 'todos';
 let searchQuery = '';
 let copyResetTimer = null;
@@ -527,11 +528,17 @@ function updateCartBadge() {
 
   if (totalCount > 0) {
     badge.classList.remove('bg-slate-700');
-    badge.classList.add('from-cyan-500', 'to-blue-600');
+    badge.classList.add('bg-brand-cyan', 'bg-gradient-to-r', 'from-cyan-500', 'to-blue-600');
+  } else {
+    badge.classList.remove('bg-brand-cyan', 'bg-gradient-to-r', 'from-cyan-500', 'to-blue-600');
+    badge.classList.add('bg-slate-700');
   }
 }
 
 function saveCart() {
+  if (cart.length > 0) {
+    lastCartOrderConfirmation = null;
+  }
   try {
     localStorage.setItem('inmosec_cart', JSON.stringify(cart));
   } catch (e) {
@@ -578,6 +585,14 @@ function removeFromCart(productId) {
   saveCart();
 }
 
+function clearCart(keepConfirmation = false) {
+  cart = [];
+  if (!keepConfirmation) {
+    lastCartOrderConfirmation = null;
+  }
+  saveCart();
+}
+
 function renderCartDrawer() {
   const list = document.getElementById('cartItemsList');
   const emptyView = document.getElementById('emptyCartView');
@@ -590,16 +605,34 @@ function renderCartDrawer() {
   const errorBox = document.getElementById('cartFormError');
   const confirmBox = document.getElementById('cartOrderConfirmation');
   if (errorBox) errorBox.classList.add('hidden');
-  if (confirmBox) confirmBox.classList.add('hidden');
 
   if (cart.length === 0) {
+    list.classList.add('hidden');
     emptyView.classList.remove('hidden');
     footer.classList.add('hidden');
     totalPriceElem.textContent = '$0.00';
     updateCartBcvDisplay(0);
+
+    if (confirmBox) {
+      if (lastCartOrderConfirmation && lastCartOrderConfirmation.orderId) {
+        confirmBox.innerHTML = `
+          <span>✓ Orden <strong class="font-mono text-white">${escapeHtml(lastCartOrderConfirmation.orderId)}</strong> registrada.</span>
+          <a href="${escapeHtml(lastCartOrderConfirmation.waUrl)}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-emerald-300 hover:text-white shrink-0">Reabrir WhatsApp</a>
+        `;
+        confirmBox.classList.remove('hidden');
+      } else {
+        confirmBox.innerHTML = '';
+        confirmBox.classList.add('hidden');
+      }
+    }
     return;
   }
 
+  if (confirmBox) {
+    confirmBox.innerHTML = '';
+    confirmBox.classList.add('hidden');
+  }
+  list.classList.remove('hidden');
   emptyView.classList.add('hidden');
   footer.classList.remove('hidden');
 
@@ -805,13 +838,11 @@ function checkoutViaWhatsApp() {
   }
 
   if (errorBox) errorBox.classList.add('hidden');
-  if (confirmBox) {
-    confirmBox.innerHTML = `
-      <span>✓ Orden <strong class="font-mono text-white">${escapeHtml(result.orderPayload.orderId)}</strong> registrada.</span>
-      <a href="${escapeHtml(result.waUrl)}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-emerald-300 hover:text-white">Reabrir WhatsApp</a>
-    `;
-    confirmBox.classList.remove('hidden');
-  }
+  lastCartOrderConfirmation = {
+    orderId: result.orderPayload.orderId,
+    waUrl: result.waUrl
+  };
+  clearCart(true);
   showToast(`¡Orden ${result.orderPayload.orderId} registrada en sistema!`);
 }
 
@@ -3874,6 +3905,15 @@ function appendInmobotClientForm() {
   const container = document.getElementById('inmobotMessages');
   if (!container) return;
 
+  const formContext = {
+    branch: inmobotWizard.branch || 'Presupuesto',
+    category: inmobotWizard.category || 'Consulta General',
+    detail: inmobotWizard.detail || '',
+    propertyType: inmobotWizard.propertyType || '',
+    payment: inmobotWizard.payment || '',
+    estimatedUsd: inmobotWizard.estimatedUsd
+  };
+
   const seq = ++inmobotFormSeq;
   const ids = {
     name: `inmobotClientName_${seq}`,
@@ -4006,12 +4046,12 @@ function appendInmobotClientForm() {
       mapsRaw: mapsInput ? mapsInput.value : '',
       notes: notesEl ? notesEl.value : '',
       targetNumber: targetEl ? targetEl.value : '584121089607',
-      branch: inmobotWizard.branch || 'Presupuesto',
-      category: inmobotWizard.category || 'Consulta General',
-      detail: inmobotWizard.detail || '',
-      propertyType: inmobotWizard.propertyType || '',
-      paymentMethod: inmobotWizard.payment || '',
-      estimatedUsd: inmobotWizard.estimatedUsd
+      branch: formContext.branch,
+      category: formContext.category,
+      detail: formContext.detail,
+      propertyType: formContext.propertyType,
+      paymentMethod: formContext.payment,
+      estimatedUsd: formContext.estimatedUsd
     });
 
     if (!result.ok) {
@@ -4024,6 +4064,13 @@ function appendInmobotClientForm() {
 
     if (errorBox) errorBox.classList.add('hidden');
     const { orderPayload, waUrl } = result;
+    if (formContext.branch === 'Compra' && formContext.category === 'Pedido de Carrito Web') {
+      lastCartOrderConfirmation = {
+        orderId: orderPayload.orderId,
+        waUrl
+      };
+      clearCart(true);
+    }
     const submitBtn = card.querySelector('button[type="submit"]');
     if (submitBtn) {
       submitBtn.disabled = true;
@@ -4179,6 +4226,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const copyQuoteBtn = document.getElementById('copyQuoteBtn');
   if (copyQuoteBtn) {
     copyQuoteBtn.addEventListener('click', copyQuoteToClipboard);
+  }
+  const clearCartBtn = document.getElementById('clearCartBtn');
+  if (clearCartBtn) {
+    clearCartBtn.addEventListener('click', () => {
+      clearCart(false);
+      showToast('Carrito vaciado.');
+    });
   }
 
   const bcvRateInput = document.getElementById('bcvRateInput');
