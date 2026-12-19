@@ -602,9 +602,7 @@ function renderCartDrawer() {
   if (!list || !emptyView || !footer || !totalPriceElem) return;
   list.innerHTML = '';
 
-  const errorBox = document.getElementById('cartFormError');
   const confirmBox = document.getElementById('cartOrderConfirmation');
-  if (errorBox) errorBox.classList.add('hidden');
 
   if (cart.length === 0) {
     list.classList.add('hidden');
@@ -730,13 +728,28 @@ function closeCart() {
 }
 
 // ==========================================
-// COMPLETAR O COPIAR PEDIDO / COTIZACIÓN
+// COMPLETAR O COPIAR PEDIDO / COTIZACIÓN (VÍA INMOBOT)
 // ==========================================
+function getCartCheckoutDetails() {
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const totalUsd = getCartUsdTotal();
+  const itemsSummary = cart.map(item => `${item.quantity}x ${item.name}`).join(', ');
+  const bcvInput = document.getElementById('bcvRateInput');
+  const rate = bcvInput ? parseFloat(bcvInput.value) : NaN;
+  const bcvNote = (!isNaN(rate) && rate > 0 && totalUsd > 0)
+    ? `Tasa BCV ref: ${rate.toFixed(2)} Bs/USD (Bs. ${(totalUsd * rate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })})`
+    : '';
+  const extraWhatsappLines = ['📦 *PRODUCTOS / SERVICIOS:*'];
+  cart.forEach(item => {
+    extraWhatsappLines.push(`▪️ *${item.quantity}x* ${item.name} — $${(item.price * item.quantity).toFixed(2)}`);
+  });
+  if (bcvNote) {
+    extraWhatsappLines.push(`🇻🇪 *${bcvNote}*`);
+  }
+  return { count, totalUsd, itemsSummary, bcvNote, extraWhatsappLines };
+}
+
 function buildCartQuoteText() {
-  const clientNameEl = document.getElementById('clientName');
-  const clientName = (clientNameEl ? clientNameEl.value.trim() : '') || 'Cliente Web';
-  const sectorEl = document.getElementById('clientSector');
-  const clientSector = sectorEl ? sectorEl.value : 'Maracaibo, Zulia';
   const bcvInput = document.getElementById('bcvRateInput');
   const rate = bcvInput ? parseFloat(bcvInput.value) : NaN;
 
@@ -757,8 +770,6 @@ function buildCartQuoteText() {
 `🛡️ *SOLICITUD DE PEDIDO / COTIZACIÓN - INMOSEC C.A.*
 📍 *Maracaibo, Venezuela* (RIF: J-408040522)
 ---------------------------------------
-👤 *Cliente:* ${clientName}
-🏘️ *Sector / Zona:* ${clientSector}
 📅 *Fecha:* ${new Date().toLocaleDateString('es-VE')}
 
 📦 *PRODUCTOS / SERVICIOS SOLICITADOS:*
@@ -769,81 +780,23 @@ ${itemsListText}
   );
 }
 
-function setupCartCheckoutForm() {
-  const gpsBtn = document.getElementById('cartGpsBtn');
-  const gpsStatus = document.getElementById('cartGpsStatus');
-  const mapsInput = document.getElementById('cartClientMaps');
-  if (gpsBtn && gpsStatus && mapsInput && typeof bindGpsCapture === 'function') {
-    bindGpsCapture(gpsBtn, gpsStatus, mapsInput);
-  }
-}
-
-function checkoutViaWhatsApp() {
-  const errorBox = document.getElementById('cartFormError');
-  const confirmBox = document.getElementById('cartOrderConfirmation');
-  if (confirmBox) confirmBox.classList.add('hidden');
-
+function checkoutCartViaInmobot() {
   if (cart.length === 0) {
-    if (errorBox) {
-      errorBox.textContent = 'Tu carrito está vacío. Agrega al menos un producto o servicio.';
-      errorBox.classList.remove('hidden');
-    }
+    showToast('Tu carrito está vacío. Agrega al menos un producto o servicio.');
     return;
   }
 
-  const nameEl = document.getElementById('clientName');
-  const phoneEl = document.getElementById('cartClientPhone');
-  const sectorEl = document.getElementById('clientSector');
-  const addrEl = document.getElementById('cartClientAddress');
-  const mapsEl = document.getElementById('cartClientMaps');
-  const payEl = document.getElementById('cartPaymentMethod');
-  const waSelect = document.getElementById('waTargetNumber');
-  const bcvInput = document.getElementById('bcvRateInput');
-
-  const totalUsd = getCartUsdTotal();
-  const rate = bcvInput ? parseFloat(bcvInput.value) : NaN;
-  const itemsSummary = cart.map(i => `${i.quantity}x ${i.name}`).join(', ');
-  const extraWhatsappLines = ['📦 *PRODUCTOS / SERVICIOS:*'];
-  cart.forEach(item => {
-    extraWhatsappLines.push(`▪️ *${item.quantity}x* ${item.name} — $${(item.price * item.quantity).toFixed(2)}`);
-  });
-  if (!isNaN(rate) && rate > 0) {
-    extraWhatsappLines.push(`🇻🇪 *Equivalente BCV:* Bs. ${(totalUsd * rate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (Tasa ref: ${rate.toFixed(2)} Bs/USD)`);
-  }
-
-  const result = submitUnifiedOrder({
-    name: nameEl ? nameEl.value : '',
-    phone: phoneEl ? phoneEl.value : '',
-    sector: sectorEl ? sectorEl.value : 'Maracaibo, Zulia',
-    address: addrEl ? addrEl.value : '',
-    mapsRaw: mapsEl ? mapsEl.value : '',
-    notes: (!isNaN(rate) && rate > 0) ? `Tasa BCV ref: ${rate.toFixed(2)}` : '',
-    targetNumber: waSelect ? waSelect.value : '584121089607',
+  const info = getCartCheckoutDetails();
+  closeCart();
+  requestPresetViaInmobot({
     branch: 'Compra',
     category: 'Pedido de Carrito Web',
-    detail: itemsSummary,
-    propertyType: '',
-    paymentMethod: payEl ? payEl.value : 'Por definir',
-    estimatedUsd: totalUsd,
-    extraWhatsappLines
+    detail: info.itemsSummary,
+    estimatedUsd: info.totalUsd,
+    askPayment: true,
+    extraWhatsappLines: info.extraWhatsappLines,
+    presetNotes: info.bcvNote
   });
-
-  if (!result.ok) {
-    if (errorBox) {
-      errorBox.textContent = result.error;
-      errorBox.classList.remove('hidden');
-      errorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-    return;
-  }
-
-  if (errorBox) errorBox.classList.add('hidden');
-  lastCartOrderConfirmation = {
-    orderId: result.orderPayload.orderId,
-    waUrl: result.waUrl
-  };
-  clearCart(true);
-  showToast(`¡Orden ${result.orderPayload.orderId} registrada en sistema!`);
 }
 
 function copyQuoteToClipboard() {
@@ -2228,7 +2181,7 @@ function startInmobotBudgetCategory(catKey) {
   }
 }
 
-function requestPresetViaInmobot({ branch = 'Presupuesto', category, detail = '', propertyType = '', estimatedUsd = null, askPayment = false, askProperty = false, userPrompt = '' }) {
+function requestPresetViaInmobot({ branch = 'Presupuesto', category, detail = '', propertyType = '', estimatedUsd = null, askPayment = false, askProperty = false, userPrompt = '', extraWhatsappLines = [], presetNotes = '' }) {
   const win = document.getElementById('inmobotWindow');
   if (win && win.classList.contains('hidden')) {
     openInmobot();
@@ -2239,6 +2192,8 @@ function requestPresetViaInmobot({ branch = 'Presupuesto', category, detail = ''
   inmobotWizard.detail = String(detail || '').slice(0, 300);
   inmobotWizard.propertyType = String(propertyType || '').slice(0, 80);
   inmobotWizard.estimatedUsd = (estimatedUsd !== null && estimatedUsd !== undefined && Number.isFinite(Number(estimatedUsd))) ? Number(estimatedUsd) : null;
+  inmobotWizard.extraWhatsappLines = Array.isArray(extraWhatsappLines) ? extraWhatsappLines : [];
+  inmobotWizard.presetNotes = String(presetNotes || '').slice(0, 160);
   setInmobotVisualState('replying');
 
   if (askPayment) {
@@ -3307,7 +3262,9 @@ let inmobotWizard = {
   propertyType: '',
   payment: '',
   estimatedUsd: null,
-  coords: null
+  coords: null,
+  extraWhatsappLines: [],
+  presetNotes: ''
 };
 let inmobotFormSeq = 0;
 
@@ -3319,7 +3276,9 @@ function resetInmobotWizardState() {
     propertyType: '',
     payment: '',
     estimatedUsd: null,
-    coords: null
+    coords: null,
+    extraWhatsappLines: [],
+    presetNotes: ''
   };
 }
 
@@ -3753,15 +3712,15 @@ function startInmobotBranch(branch) {
 
     const buyOptions = [];
     if (cart.length > 0) {
-      const count = cart.reduce((s, i) => s + i.quantity, 0);
-      const total = getCartUsdTotal();
+      const info = getCartCheckoutDetails();
       buyOptions.push({
-        label: `🛒 Comprar mi Carrito actual (${count} ítem(s) • $${total.toFixed(2)})`,
+        label: `🛒 Comprar mi Carrito actual (${info.count} ítem(s) • $${info.totalUsd.toFixed(2)})`,
         style: 'success',
         onSelect: () => {
           inmobotWizard.category = 'Pedido de Carrito Web';
-          const itemsSummary = cart.map(i => `${i.quantity}x ${i.name}`).join(', ');
-          selectPaymentMethodStep(itemsSummary, total);
+          inmobotWizard.extraWhatsappLines = info.extraWhatsappLines;
+          inmobotWizard.presetNotes = info.bcvNote;
+          selectPaymentMethodStep(info.itemsSummary, info.totalUsd);
         }
       });
     }
@@ -3911,7 +3870,9 @@ function appendInmobotClientForm() {
     detail: inmobotWizard.detail || '',
     propertyType: inmobotWizard.propertyType || '',
     payment: inmobotWizard.payment || '',
-    estimatedUsd: inmobotWizard.estimatedUsd
+    estimatedUsd: inmobotWizard.estimatedUsd,
+    extraWhatsappLines: Array.isArray(inmobotWizard.extraWhatsappLines) ? [...inmobotWizard.extraWhatsappLines] : [],
+    presetNotes: inmobotWizard.presetNotes || ''
   };
 
   const seq = ++inmobotFormSeq;
@@ -4016,6 +3977,10 @@ function appendInmobotClientForm() {
   const gpsBtn = card.querySelector('[data-gps-btn="1"]');
   const gpsStatus = card.querySelector('[data-gps-status="1"]');
   const mapsInput = card.querySelector(`#${ids.maps}`);
+  const notesInputPrefill = card.querySelector(`#${ids.notes}`);
+  if (notesInputPrefill && formContext.presetNotes) {
+    notesInputPrefill.value = formContext.presetNotes;
+  }
   const errorBox = card.querySelector('[data-form-error="1"]');
   const backBtn = card.querySelector('[data-back-menu="1"]');
 
@@ -4051,7 +4016,8 @@ function appendInmobotClientForm() {
       detail: formContext.detail,
       propertyType: formContext.propertyType,
       paymentMethod: formContext.payment,
-      estimatedUsd: formContext.estimatedUsd
+      estimatedUsd: formContext.estimatedUsd,
+      extraWhatsappLines: formContext.extraWhatsappLines
     });
 
     if (!result.ok) {
@@ -4192,7 +4158,6 @@ document.addEventListener('DOMContentLoaded', () => {
   setupQuoteCenter();
   setupTrabajosLightbox();
   setupCalidadComparator();
-  setupCartCheckoutForm();
   setupScrollSpyAndProgress();
   setupScrollRevealAndCounters();
   setupBackToTop();
@@ -4221,7 +4186,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const cartBackdrop = document.getElementById('cartBackdrop');
   if (cartBackdrop) cartBackdrop.addEventListener('click', closeCart);
   const sendWhatsAppOrderBtn = document.getElementById('sendWhatsAppOrderBtn');
-  if (sendWhatsAppOrderBtn) sendWhatsAppOrderBtn.addEventListener('click', checkoutViaWhatsApp);
+  if (sendWhatsAppOrderBtn) sendWhatsAppOrderBtn.addEventListener('click', checkoutCartViaInmobot);
 
   const copyQuoteBtn = document.getElementById('copyQuoteBtn');
   if (copyQuoteBtn) {

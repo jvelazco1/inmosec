@@ -3478,16 +3478,14 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-3">
-          <a href="https://wa.me/584246130418?text=Hola%20Inmosec,%20deseo%20agendar%20mi%20diagnóstico%20gratuito"
-            target="_blank" rel="noopener noreferrer"
-            class="bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all shadow-lg flex items-center gap-2">
-            <i data-lucide="phone" class="w-4 h-4"></i> +58 424-6130418
-          </a>
-          <a href="https://wa.me/584121089607?text=Hola%20Inmosec,%20deseo%20agendar%20mi%20diagnóstico%20gratuito"
-            target="_blank" rel="noopener noreferrer"
-            class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all flex items-center gap-2">
-            <i data-lucide="phone" class="w-4 h-4 text-brand-cyan"></i> +58 412-1089607
-          </a>
+          <button type="button" onclick="openInspectionModal()"
+            class="bg-emerald-600 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all shadow-lg flex items-center gap-2 cursor-pointer active:scale-95">
+            <i data-lucide="calendar-check" class="w-4 h-4 shrink-0"></i> Agendar Diagnóstico Gratis en InmoBot
+          </button>
+          <button type="button" onclick="startInmobotBranch('Falla')"
+            class="bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-red-500/50 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all flex items-center gap-2 cursor-pointer active:scale-95">
+            <i data-lucide="wrench" class="w-4 h-4 text-red-400 shrink-0"></i> Reportar Falla Técnica
+          </button>
           <a href="https://www.instagram.com/inmosecc.a/" target="_blank" rel="noopener noreferrer"
             class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-pink-400 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition-all flex items-center gap-2">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -4087,9 +4085,9 @@
           </button>
         </div>
 
-        <!-- Footer Checkout WhatsApp -->
+        <!-- Footer Checkout (Unificado con InmoBot) -->
         <div id="cartFooter"
-          class="p-5 border-t border-slate-800 bg-slate-900/90 space-y-3.5 max-h-[65vh] overflow-y-auto custom-scrollbar">
+          class="p-4 sm:p-5 border-t border-slate-800 bg-slate-900/90 space-y-3 shrink-0">
           <div class="space-y-2">
             <div class="flex justify-between items-center text-sm">
               <span class="text-slate-400">Total Estimado (USD):</span>
@@ -4109,82 +4107,10 @@
             </div>
           </div>
 
-          <div class="space-y-2 pt-2 border-t border-slate-800">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <div>
-                <label for="clientName" class="block text-[11px] text-slate-300 font-semibold mb-1">Nombre completo *</label>
-                <input type="text" id="clientName" maxlength="80" placeholder="Ej. Carlos Mendoza"
-                  class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2.5 py-2 focus:outline-none focus:border-brand-cyan">
-              </div>
-              <div>
-                <label for="cartClientPhone" class="block text-[11px] text-slate-300 font-semibold mb-1">Teléfono celular *</label>
-                <input type="tel" id="cartClientPhone" maxlength="20" placeholder="Ej. 0412-1234567"
-                  class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2.5 py-2 focus:outline-none focus:border-brand-cyan">
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <div>
-                <label for="clientSector" class="block text-[11px] text-slate-300 font-semibold mb-1">Zona / Sector *</label>
-                <select id="clientSector"
-                  class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-2 focus:outline-none focus:border-brand-cyan">
-                  <option value="Maracaibo Norte (Bella Vista / La Lago / 5 de Julio)">Mcbo Norte / Bella Vista</option>
-                  <option value="Maracaibo Oeste (La Limpia / Delicias / Gallo Verde)">Mcbo Oeste / La Limpia</option>
-                  <option value="San Francisco (Coromoto / Sierra Maestra / El Soler)">San Francisco</option>
-                  <option value="Zona Industrial / Comercio / Galpón">Zona Industrial / Comercio</option>
-                  <option value="Otro sector del Edo. Zulia">Otro sector (Zulia)</option>
-                </select>
-              </div>
-              <div>
-                <label for="cartPaymentMethod" class="block text-[11px] text-slate-300 font-semibold mb-1">Pago preferido:</label>
-                <select id="cartPaymentMethod"
-                  class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2 py-2 focus:outline-none focus:border-brand-cyan">
-                  <option value="Por definir / Asesoría">Por definir / Asesoría</option>
-                  <option value="Zelle">Zelle</option>
-                  <option value="Pago Móvil (Tasa Oficial BCV)">Pago Móvil (Tasa BCV)</option>
-                  <option value="Efectivo USD (Fin de obra)">Efectivo USD</option>
-                  <option value="Binance USDT">Binance USDT</option>
-                  <option value="Transferencia Banesco / Mercantil">Transferencia Bancaria</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label for="cartClientAddress" class="block text-[11px] text-slate-300 font-semibold mb-1">Dirección exacta y punto de referencia *</label>
-              <textarea id="cartClientAddress" rows="2" maxlength="240" placeholder="Av./Calle, urb., casa/edificio, punto de referencia..."
-                class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-brand-cyan resize-none"></textarea>
-            </div>
-
-            <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2 space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-semibold text-slate-200">Ubicación Google Maps</span>
-                <button id="cartGpsBtn" type="button"
-                  class="px-2.5 py-1 rounded-lg bg-cyan-950 hover:bg-cyan-900 border border-cyan-500/50 text-brand-cyan text-[11px] font-bold transition-colors cursor-pointer shrink-0">
-                  📍 Usar mi GPS
-                </button>
-              </div>
-              <div id="cartGpsStatus" class="hidden text-[11px] font-mono"></div>
-              <label for="cartClientMaps" class="sr-only">Enlace de Google Maps</label>
-              <input id="cartClientMaps" type="url" maxlength="300" placeholder="Opcional: pega enlace https://maps.google.com/..."
-                class="w-full bg-slate-900 border border-slate-700 focus:border-brand-cyan text-white text-xs rounded-lg px-2.5 py-1.5 focus:outline-none">
-            </div>
-
-            <div>
-              <label for="waTargetNumber" class="block text-[11px] text-slate-400 mb-1">Enviar pedido al número Inmosec:</label>
-              <select id="waTargetNumber"
-                class="w-full bg-slate-950 border border-slate-700 text-white text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-brand-cyan">
-                <option value="584121089607">0412-1089607 (Línea Principal)</option>
-                <option value="584246130418">0424-6130418 (Línea Secundaria)</option>
-              </select>
-            </div>
-          </div>
-
-          <div id="cartFormError" class="hidden text-[11px] text-red-400 bg-red-950/60 border border-red-500/40 rounded-lg px-2.5 py-1.5"></div>
-
-          <div class="space-y-2">
+          <div class="space-y-2 pt-1">
             <button id="sendWhatsAppOrderBtn" type="button"
               class="w-full bg-emerald-600 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold py-3 rounded-xl transition-all shadow-lg shadow-emerald-950/40 flex items-center justify-center gap-2 active:scale-95 text-sm cursor-pointer">
-              <i data-lucide="message-circle" class="w-5 h-5"></i> Completar Pedido por WhatsApp
+              <i data-lucide="bot" class="w-5 h-5 shrink-0"></i> Finalizar Pedido en InmoBot
             </button>
             <div class="flex items-center gap-2">
               <button id="copyQuoteBtn" type="button"
@@ -4199,7 +4125,7 @@
             </div>
           </div>
           <p class="text-[10px] text-center text-slate-500">
-            Envía por WhatsApp o copia el resumen para compartir con tu familia o condominio.
+            Al finalizar, InmoBot captura tu pago, ubicación GPS y registra la orden en WhatsApp.
           </p>
         </div>
 
@@ -4224,12 +4150,13 @@
     <i data-lucide="arrow-up" class="w-5 h-5 group-hover:-translate-y-0.5 transition-transform text-brand-cyan"></i>
   </button>
 
-  <!-- BOTÓN FLOTANTE WHATSAPP -->
-  <a href="https://wa.me/584121089607?text=Hola%20Inmosec,%20solicito%20información" target="_blank" rel="noopener noreferrer"
-    class="fixed bottom-6 left-6 z-40 bg-emerald-500 hover:bg-emerald-400 text-white p-3.5 rounded-full shadow-2xl hover:scale-110 active:scale-95 transition-all flex items-center justify-center shadow-emerald-950/60"
-    title="Contactar por WhatsApp">
+  <!-- BOTÓN FLOTANTE ATENCIÓN VÍA INMOBOT -->
+  <button id="floatingWhatsappBotBtn" type="button" onclick="openInmobot()"
+    aria-label="Solicitar atención por WhatsApp vía InmoBot"
+    class="fixed bottom-6 left-6 z-40 bg-emerald-500 hover:bg-emerald-400 text-white p-3.5 rounded-full shadow-2xl hover:scale-110 active:scale-95 transition-all flex items-center justify-center shadow-emerald-950/60 cursor-pointer"
+    title="Solicitar atención por WhatsApp vía InmoBot">
     <i data-lucide="phone-call" class="w-6 h-6"></i>
-  </a>
+  </button>
 
   <!-- BOTÓN FLOTANTE ASISTENTE VIRTUAL INMOBOT (ROBOT CÁMARA DE SEGURIDAD) -->
   <button id="inmobotFab" type="button" onclick="toggleInmobot()" aria-expanded="false" aria-controls="inmobotWindow"
@@ -4392,7 +4319,7 @@
   </div>
 
   <!-- LOGICA JS -->
-  <script src="app.js?v=5.5"></script>
+  <script src="app.js?v=5.6"></script>
 </body>
 
 </html>
