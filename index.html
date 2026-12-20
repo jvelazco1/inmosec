@@ -4200,7 +4200,7 @@
 
   <!-- VENTANA FLOTANTE DEL ASISTENTE VIRTUAL INMOBOT -->
   <div id="inmobotWindow"
-    class="fixed bottom-24 right-3 sm:right-6 z-50 w-[calc(100vw-24px)] sm:w-[410px] h-[min(76vh,580px)] bg-brand-navy border border-cyan-500/45 rounded-3xl shadow-[0_20px_60px_rgba(2,6,23,0.9)] flex flex-col overflow-hidden hidden"
+    class="fixed bottom-[84px] right-2.5 sm:bottom-[92px] sm:right-6 z-50 w-[calc(100vw-20px)] sm:w-[480px] lg:w-[520px] h-[min(80vh,660px)] sm:h-[min(84vh,700px)] max-h-[calc(100vh-100px)] sm:max-h-[calc(100vh-108px)] bg-brand-navy border border-cyan-500/45 rounded-3xl shadow-[0_20px_60px_rgba(2,6,23,0.9)] flex flex-col overflow-hidden hidden"
     role="dialog" aria-modal="false" aria-labelledby="inmobotTitle">
 
     <!-- Header con Mascota Animada -->
@@ -4278,7 +4278,7 @@
 
     <!-- Chips de Acceso Rápido a las 4 Ramas -->
     <div id="inmobotQuickChips"
-      class="px-3 py-2 bg-slate-950/80 border-b border-slate-800/90 flex items-center gap-1.5 overflow-x-auto custom-scrollbar shrink-0">
+      class="px-3.5 py-2 bg-slate-950/80 border-b border-slate-800/90 flex flex-wrap sm:flex-nowrap items-center justify-start sm:justify-between gap-1.5 shrink-0">
       <button type="button" onclick="resetInmobotChat()"
         class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-cyan-950 border border-slate-700 hover:border-cyan-500/60 text-[11px] font-semibold text-slate-200 hover:text-brand-cyan whitespace-nowrap transition-colors cursor-pointer">
         🏠 Menú
@@ -4302,15 +4302,15 @@
     </div>
 
     <!-- Mensajes del Chat -->
-    <div id="inmobotMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-brand-dark/95 custom-scrollbar"
+    <div id="inmobotMessages" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5 bg-brand-dark/95 custom-scrollbar"
       aria-live="polite"></div>
 
     <!-- Barra de entrada -->
-    <form id="inmobotForm" class="p-3 bg-slate-950 border-t border-slate-800 flex items-center gap-2 shrink-0">
+    <form id="inmobotForm" class="p-3 sm:p-3.5 bg-slate-950 border-t border-slate-800 flex items-center gap-2 shrink-0">
       <label for="inmobotInput" class="sr-only">Escribe tu pregunta para InmoBot</label>
       <input id="inmobotInput" type="text" autocomplete="off" maxlength="280"
         placeholder="Pregunta sobre precios, luz, pagos, zonas..."
-        class="flex-1 min-w-0 bg-slate-900 border border-slate-700 focus:border-brand-cyan text-white placeholder-slate-500 text-xs rounded-xl px-3.5 py-2.5 focus:outline-none transition-colors">
+        class="flex-1 min-w-0 bg-slate-900 border border-slate-700 focus:border-brand-cyan text-white placeholder-slate-500 text-xs sm:text-[13px] rounded-xl px-3.5 py-2.5 focus:outline-none transition-colors">
       <button type="submit" aria-label="Enviar consulta"
         class="bg-brand-cyan bg-gradient-to-r from-brand-blue to-brand-cyan hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold p-2.5 rounded-xl transition-all shadow-md active:scale-95 shrink-0 cursor-pointer">
         <i data-lucide="send" class="w-4 h-4"></i>
