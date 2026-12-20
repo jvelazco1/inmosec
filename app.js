@@ -996,7 +996,7 @@ function showSlide(index) {
   dots.forEach((dot, i) => {
     if (i === currentSlide) {
       dot.className = 'carousel-dot relative overflow-hidden w-12 h-2.5 rounded-full bg-slate-800 border border-cyan-500/40 transition-all cursor-pointer';
-      dot.innerHTML = '<span class="carousel-dot-fill block w-full h-full bg-gradient-to-r from-brand-blue via-brand-cyan to-emerald-400 rounded-full"></span>';
+      dot.innerHTML = '<span class="carousel-dot-fill block w-full h-full bg-brand-cyan bg-gradient-to-r from-brand-blue via-brand-cyan to-emerald-400 rounded-full"></span>';
     } else {
       dot.className = 'carousel-dot w-2.5 h-2.5 rounded-full bg-slate-700 hover:bg-slate-500 transition-all cursor-pointer';
       dot.innerHTML = '';
@@ -1010,7 +1010,7 @@ function restartCarouselFill() {
   const parent = activeDot.parentElement;
   parent.innerHTML = '';
   void parent.offsetWidth;
-  parent.innerHTML = '<span class="carousel-dot-fill block w-full h-full bg-gradient-to-r from-brand-blue via-brand-cyan to-emerald-400 rounded-full"></span>';
+  parent.innerHTML = '<span class="carousel-dot-fill block w-full h-full bg-brand-cyan bg-gradient-to-r from-brand-blue via-brand-cyan to-emerald-400 rounded-full"></span>';
 }
 
 function nextSlide() {
@@ -1544,7 +1544,7 @@ function switchQuoteTab(tab, shouldScroll = false, instantScroll = false) {
     const isTarget = key === activeTab;
     const iconEl = btn.querySelector('.quote-tab-icon');
     if (isTarget) {
-      btn.className = 'quote-tab-btn flex-1 min-w-[140px] py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer bg-gradient-to-r from-brand-blue to-brand-cyan text-slate-950 shadow-lg shadow-cyan-500/20';
+      btn.className = 'quote-tab-btn flex-1 min-w-[140px] py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer bg-brand-cyan bg-gradient-to-r from-brand-blue to-brand-cyan text-slate-950 shadow-lg shadow-cyan-500/20';
       if (iconEl) iconEl.setAttribute('class', 'quote-tab-icon w-4 h-4 text-slate-950 shrink-0');
     } else {
       btn.className = 'quote-tab-btn flex-1 min-w-[140px] py-3 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer text-slate-300 hover:text-white hover:bg-slate-800/70';
@@ -2496,7 +2496,7 @@ const INMOBOT_KB = [
     id: 'site-carrito',
     phrases: ['como funciona el carrito', 'ver carrito', 'enviar cotizacion', 'copiar presupuesto'],
     keywords: ['carrito', 'pedido', 'cotizacion', 'copiar', 'calculadora', 'agregar', 'anadir'],
-    answer: 'Puedes añadir Packs, productos del catálogo o configuraciones de los cotizadores al **Carrito**. Dentro del Carrito puedes ajustar cantidades, ingresar la **Tasa BCV** para ver el equivalente en Bs., **copiar el presupuesto** en texto o enviarlo directo a WhatsApp.',
+    answer: 'Puedes añadir Packs, productos del catálogo o configuraciones de los cotizadores al **Carrito**. Dentro del Carrito puedes ajustar cantidades, ingresar la **Tasa BCV** para ver el equivalente en Bs., **copiar el presupuesto** en texto o presionar **Finalizar Pedido en InmoBot** para elegir método de pago, capturar GPS y enviar la orden a WhatsApp.',
     actions: [
       { label: 'Abrir mi Carrito', type: 'openCart' }
     ]
